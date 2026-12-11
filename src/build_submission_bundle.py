@@ -400,17 +400,19 @@ def build_comprehensive_word_report(out_path: Path) -> None:
     _add_h1(doc, "五、双形态交互式仪表板实现与工程验收（对标考核三及进阶二、三）")
     _add_para(
         doc,
-        "为兼顾深度分析交互与答辩机房零环境风险，作品实现了双引擎互补形态：① 主作品基于 Streamlit + Plotly 构建 5 页递进式交互 BI 看板（左侧 7 维全局筛选实时联动、单城与单技能下钻、软件技术个人技能栈薪资模拟器、数据清洗审计与 CSV 导出）；② 备用与公网版基于 Python Pyecharts 构建自包含离线交互大屏，主动规避默认 CDN 证书风险、本地捆绑 ECharts 与中国地图脚本，断网双击秒开且同步兼容 Gitee Pages 公网发布。",
+        "为兼顾深度分析交互与答辩机房零环境风险，作品实现了双引擎互补形态：① 主作品基于 Streamlit + Plotly 构建 5 页递进式交互 BI 看板（左侧 7 维全局筛选实时联动、单城与单技能下钻、软件技术个人技能栈薪资模拟器、数据清洗审计与 CSV 导出）；② 公网与离线旗舰版基于 Python Pyecharts 构建 6 页独立互通的多页面 Web 门户（纪实摄影首页、11 图交互 BI 大屏、18 城双雄雷达 PK、离线大专求职模拟器与路线图、300DPI 图集展厅、5 步清洗漏斗与方法论），支持暗夜/投影亮色实时换肤、1–6 快捷键演播与移动端竖屏扫码浏览。",
         indent=True,
     )
     _add_figure(doc, SCREENSHOTS_DIR / "streamlit_tab1_overview.png", "图 7：Streamlit 交互式 BI 主看板实机效果（全局 7 维联动筛选 + 动态 KPI 与洞察卡）", width_inches=6.1)
     _add_figure(doc, SCREENSHOTS_DIR / "streamlit_tab4_career_sim.png", "图 8：软件技术（大专）求职决策与个人技能栈薪资预估模拟器实机截图", width_inches=6.1)
-    _add_figure(doc, SCREENSHOTS_DIR / "pyecharts_tab1_overview.png", "图 9：Pyecharts 本地离线交互大屏实机截图（中国省份下钻地图 + 月度趋势 DataZoom）", width_inches=6.1)
-    _add_figure(doc, SCREENSHOTS_DIR / "pyecharts_tab3_skills.png", "图 10：Pyecharts 交互式三级旭日下钻图与 82 种核心技能高频词云实机截图", width_inches=6.1)
+    _add_figure(doc, SCREENSHOTS_DIR / "web_v3_home.png", "图 9：6 页旗舰多页面 Web 门户首页实机截图（纪实实拍摄影视觉 + 6 维指标 + 主题专栏）", width_inches=6.1)
+    _add_figure(doc, SCREENSHOTS_DIR / "web_v3_cities_radar.png", "图 10：18 城科技生态专题页实机截图（成都 vs 广州 6 维雷达双雄 PK 对比器）", width_inches=6.1)
+    _add_figure(doc, SCREENSHOTS_DIR / "web_v3_heatmaps.png", "图 11：网页 BI 大屏皮尔逊相关性与城市×赛道双热力矩阵实机截图", width_inches=6.1)
+    _add_figure(doc, SCREENSHOTS_DIR / "pyecharts_tab3_skills.png", "图 12：Pyecharts 交互式三级旭日下钻图与 82 种核心技能高频词云实机截图", width_inches=6.1)
 
     _add_para(
         doc,
-        "项目全流程使用 Playwright 驱动 Edge 无头浏览器完成自动化端到端验收（零 JS 控制台报错、零 Streamlit 异常、全局筛选与多 Tab 切换通过断言），并在 Git 仓库保留了 7 次规范语义化分阶段版本迭代记录，支持一键推送 Gitee 与双路线公网部署。",
+        "项目全流程使用 Playwright 驱动 Edge 无头浏览器完成桌面端（1440×920）与移动端（390×844）双端自动化端到端验收（零 JS 控制台报错、零破图、零横向溢出），并在 Git 仓库保留了十余次规范语义化分阶段版本迭代记录，支持一键推送 Gitee 与公网 Pages 部署。",
         bold_prefix="质量验证与版本管理：",
     )
 
@@ -427,7 +429,7 @@ def build_qa_word_doc(out_path: Path) -> None:
     doc = _init_doc()
     p_t = doc.add_paragraph()
     p_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _set_run_font(p_t.add_run("现场演示 5 分钟逐字稿与教师高频追问 15 题应答手册"), size_pt=17, bold=True, color=NAVY)
+    _set_run_font(p_t.add_run("现场演示 5 分钟逐字稿与教师高频追问 18 题应答手册"), size_pt=17, bold=True, color=NAVY)
     p_s = doc.add_paragraph()
     p_s.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_s.paragraph_format.space_after = Pt(12)
@@ -587,11 +589,16 @@ def assemble_teacher_bundle() -> None:
         if asset_file.is_file():
             shutil.copy2(asset_file, assets_dst / asset_file.name)
 
-    # 2. 正式 Word 综合报告
-    _safe_run(
-        "02_课程实践综合报告（含数据清洗与设计洞察）.docx",
-        lambda: build_comprehensive_word_report(BUNDLE_DIR / "02_课程实践综合报告（含数据清洗与设计洞察）.docx"),
-    )
+    # 2. 正式 Word 综合报告（若原文件被 Word/WPS 占用，自动额外输出 v3 最新版副本不丢失更新）
+    word_main = BUNDLE_DIR / "02_课程实践综合报告（含数据清洗与设计洞察）.docx"
+    word_v3 = BUNDLE_DIR / "02_课程实践综合报告（v3最新版_含6页网站与热力图）.docx"
+    try:
+        build_comprehensive_word_report(word_main)
+        if word_v3.exists():
+            word_v3.unlink(missing_ok=True)
+    except PermissionError:
+        print(f"[WARN] {word_main.name} 正被 Word/WPS 打开占用，已输出最新版至：{word_v3.name}")
+        build_comprehensive_word_report(word_v3)
 
     # 3. 12 页高清答辩 PPTX
     _safe_run("03_答辩汇报演示文稿.pptx", lambda: shutil.copy2(PPTX_OUTPUT_PATH, BUNDLE_DIR / "03_答辩汇报演示文稿.pptx"))
@@ -631,6 +638,9 @@ def assemble_teacher_bundle() -> None:
         "streamlit_tab5_audit.png": "05_Streamlit主看板_数据清洗质量审计与明细导出.png",
         "pyecharts_tab1_overview.png": "06_Pyecharts离线大屏_中国省份地图与月度趋势.png",
         "pyecharts_tab3_skills.png": "07_Pyecharts离线大屏_三级旭日图与82种技能词云.png",
+        "web_v3_home.png": "08_6页旗舰网站_纪实实拍视觉首页.png",
+        "web_v3_cities_radar.png": "09_6页旗舰网站_成都vs广州18城雷达PK.png",
+        "web_v3_heatmaps.png": "10_6页旗舰网站_相关性与城市赛道双热力矩阵.png",
     }
     for src_name, dst_name in shot_renames.items():
         p = SCREENSHOTS_DIR / src_name
@@ -645,29 +655,34 @@ def assemble_teacher_bundle() -> None:
 
 【老师阅卷快速导览】本文件夹已集中归档全部可直接查验的最终成品：
 
-  1. 01_交互式离线大屏_双击即看.html
-     → 零环境依赖、断网双击秒开！基于 Python Pyecharts 构建，覆盖全部 7 大
-       可视化类型，支持年份/城市能级/学历/技术群全局联动筛选与省份/赛道点击下钻。
+  1. 01_完整多页面网站作品\index.html  ★ 首选推荐（6 页独立互通旗舰网站）
+     → 零环境依赖、断网双击秒开，亦可直接部署 Gitee/GitHub Pages！
+     → 含 6 个独立页面：项目首页（纪实实拍视觉）/ 11图交互 BI 大屏（含皮尔逊相关性与城市×赛道双热力矩阵）/
+       18城科技生态与双雄雷达 PK / 软件技术大专求职模拟器与学习路线图 / 300DPI 图表展厅 / 5步清洗审计与方法论。
+     → 支持暗夜曜石 / 投影亮色同步换肤（快捷键 T）、1-6 键演播切页、F 键全屏与移动端竖屏扫码适配。
 
-  2. 02_课程实践综合报告（含数据清洗与设计洞察）.docx
+  2. 01_交互式离线大屏_双击即看.html
+     → 单文件紧凑版 Pyecharts 离线交互大屏备份。
+
+  3. 02_课程实践综合报告（含数据清洗与设计洞察）.docx
      → 正式 Word 报告：含数据来源、字段字典、5步可追溯清洗审计、7类图表选型依据、
-       5大核心业务洞察，已直接嵌入 6 张 300DPI 高清图与 4 张实机交互看板截图。
+       5大核心业务洞察，直接嵌入 6 张 300DPI 高清统计图与 6 张双端实机运行截图。
 
-  3. 03_答辩汇报演示文稿.pptx
-     → 12 页 16:9 宽屏高清答辩 PPT（视觉与交互看板同源配色）。
+  4. 03_答辩汇报演示文稿.pptx
+     → 12 页 16:9 宽屏高清答辩 PPT（含 6 页旗舰网站与 18 城雷达 PK 实机展示）。
 
-  4. 04_数据集总表（原始vs清洗vs技能溢价）.xlsx
-     → 4 个精排工作表：清洗审计总览 / 技能溢价排行 / 5,927条清洗全量数据 / 原始脏数据对照。
+  5. 04_数据集总表（原始vs清洗vs技能溢价）.xlsx
+     → 4 个精排工作表：清洗审计总览 / 82技能溢价排行 / 5,927条清洗全量数据 / 原始脏数据对照。
 
-  5. 05_现场演示与答辩逐字稿及15题QA.docx
-     → 5 分钟黄金现场演示动线逐字稿 + 15 道深度问答应答手册。
+  6. 05_现场演示与答辩逐字稿及15题QA.docx
+     → 5 分钟黄金现场演示动线逐字稿 + 18 道深度问答应答手册（含多页前端架构进阶 QA）。
 
-  6. 06_出版级高清图表集（300DPI）\  与  07_交互看板实机运行效果图\
-     → 全部高分辨率图表及主/备双交互看板的实机运行效果截图。
+  7. 06_出版级高清图表集（300DPI）\  与  07_交互看板实机运行效果图\
+     → 6 张 300DPI 出版级统计图 + 10 张双引擎与 6 页网站实机运行高清截图。
 
 【完整可运行 Python 主看板启动方式】
   返回上级根目录，直接双击：
-    - `00_图形界面启动器.pyw`（高颜值桌面一键启动面板）
+    - `00_图形界面启动器.pyw`（HiDPI 暗夜玻璃桌面一键总控台）
     - 或 `00_一键启动_作品演示启动器.bat`（全 Windows 兼容菜单启动器）
   选择「启动 Streamlit 交互式 BI 主看板」即可在浏览器体验完整 5 页联动下钻系统！
 """

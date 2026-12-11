@@ -33,7 +33,9 @@ from src.build_pyecharts_dashboard import (
     _build_compact_client_records,
     build_china_map_option,
     build_city_quadrant_scatter_option,
+    build_city_role_heatmap_option,
     build_cleaning_audit_bar_option,
+    build_correlation_heatmap_option,
     build_experience_boxplot_option,
     build_hierarchy_sunburst_option,
     build_role_comparison_bar_option,
@@ -154,6 +156,8 @@ def build_portal_data_js() -> Dict[str, Any]:
         "wordcloud": build_skill_wordcloud_option(df, df_skills),
         "skillPrem": build_skill_premium_bar_option(df, df_skills),
         "cleanAudit": build_cleaning_audit_bar_option(report),
+        "corrHeat": build_correlation_heatmap_option(df),
+        "cityRoleHeat": build_city_role_heatmap_option(df),
     }
 
     payload = {
@@ -204,36 +208,36 @@ def build_index_page(data: Dict[str, Any]) -> str:
       </div>
     </section>
 
-    <!-- 6 维核心量化指标一览 -->
+    <!-- 6 维核心量化指标一览（带入场缓动递增动画） -->
     <section class="grid-6">
       <div class="kpi-card" style="--kpi-color:#3B82F6;">
         <div class="kpi-label">有效清洗样本</div>
-        <div class="kpi-value">{kpi['total_jobs']:,}</div>
+        <div class="kpi-value" data-countup="{kpi['total_jobs']}" data-comma="1">{kpi['total_jobs']:,}</div>
         <div class="kpi-sub">保留率 92.64% · 缺失 0%</div>
       </div>
       <div class="kpi-card" style="--kpi-color:#14B8A6;">
         <div class="kpi-label">全国中位月薪</div>
-        <div class="kpi-value">{kpi['median_salary']:.1f}K</div>
+        <div class="kpi-value" data-countup="{kpi['median_salary']:.1f}" data-decimals="1" data-suffix="K">{kpi['median_salary']:.1f}K</div>
         <div class="kpi-sub">均值 {kpi['mean_salary']:.1f}K（右偏分布）</div>
       </div>
       <div class="kpi-card" style="--kpi-color:#A78BFA;">
         <div class="kpi-label">AI 相关岗位占比</div>
-        <div class="kpi-value">{kpi['ai_share_pct']:.1f}%</div>
+        <div class="kpi-value" data-countup="{kpi['ai_share_pct']:.1f}" data-decimals="1" data-suffix="%">{kpi['ai_share_pct']:.1f}%</div>
         <div class="kpi-sub">2024→2026 净增 +6.8pp</div>
       </div>
       <div class="kpi-card" style="--kpi-color:#F59E0B;">
         <div class="kpi-label">大专/不限开放率</div>
-        <div class="kpi-value">{kpi['college_share_pct']:.1f}%</div>
+        <div class="kpi-value" data-countup="{kpi['college_share_pct']:.1f}" data-decimals="1" data-suffix="%">{kpi['college_share_pct']:.1f}%</div>
         <div class="kpi-sub">1,996 个专科友好岗位</div>
       </div>
       <div class="kpi-card" style="--kpi-color:#10B981;">
         <div class="kpi-label">成都月净留存</div>
-        <div class="kpi-value">10.3K</div>
+        <div class="kpi-value" data-countup="10.3" data-decimals="1" data-suffix="K">10.3K</div>
         <div class="kpi-sub">性价比 3.45x 反超广州</div>
       </div>
       <div class="kpi-card" style="--kpi-color:#38BDF8;">
         <div class="kpi-label">经验×薪资相关性</div>
-        <div class="kpi-value">r = 0.54</div>
+        <div class="kpi-value" data-countup="0.54" data-decimals="2" data-prefix="r = ">r = 0.54</div>
         <div class="kpi-sub">远高于学历 0.36 与堆砌 0.03</div>
       </div>
     </section>
@@ -420,6 +424,7 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       <button class="tab-btn active" data-tab="t1">① 地理空间与时序趋势</button>
       <button class="tab-btn" data-tab="t2">② 赛道比较、经验分布与性价比四象限</button>
       <button class="tab-btn" data-tab="t3">③ 三级旭日层级、82 技能词云与溢价榜</button>
+      <button class="tab-btn" data-tab="t4">④ 皮尔逊相关性与城市×赛道热力矩阵</button>
     </nav>
 
     <section id="t1" class="tab-panel active">
@@ -449,6 +454,13 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       </div>
       <div class="card"><div id="chartSkillPrem" class="chart-box"></div></div>
     </section>
+
+    <section id="t4" class="tab-panel">
+      <div class="grid-2">
+        <div class="card"><div id="chartCorrHeat" class="chart-box tall"></div></div>
+        <div class="card"><div id="chartCityRoleHeat" class="chart-box tall"></div></div>
+      </div>
+    </section>
   </main>
 
   <footer id="siteFooter"></footer>
@@ -476,6 +488,8 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       charts.sunburst.setOption({ title: titlePatch, tooltip: baseTooltip, series: [{ levels: [{}, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }] }] });
       charts.wordcloud.setOption({ title: titlePatch, tooltip: baseTooltip, series: [{ textStyle: { fontFamily: 'Microsoft YaHei UI', fontWeight: 'bold', color: () => t.wcColors[Math.floor(Math.random() * t.wcColors.length)] } }] });
       charts.skillPrem.setOption({ title: titlePatch, tooltip: baseTooltip, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
+      charts.corrHeat.setOption({ title: titlePatch, tooltip: baseTooltip, visualMap: { inRange: { color: t.corrRange }, textStyle: { color: t.axis } }, xAxis: [{ axisLabel: { color: t.axisLabel } }], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
+      charts.cityRoleHeat.setOption({ title: titlePatch, tooltip: baseTooltip, visualMap: { inRange: { color: t.heatRange }, textStyle: { color: t.axis } }, xAxis: [{ axisLabel: { color: t.axisLabel } }], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
     }
 
     function initDashboard() {
@@ -487,6 +501,8 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       charts.sunburst = echarts.init(document.getElementById('chartSunburst'));
       charts.wordcloud = echarts.init(document.getElementById('chartWordcloud'));
       charts.skillPrem = echarts.init(document.getElementById('chartSkillPrem'));
+      charts.corrHeat = echarts.init(document.getElementById('chartCorrHeat'));
+      charts.cityRoleHeat = echarts.init(document.getElementById('chartCityRoleHeat'));
 
       const mapOpt = structuredClone(INIT_OPTIONS.map);
       mapOpt.tooltip.formatter = (p) => (!p.data || !p.data.cnt) ? `<strong>${p.name}</strong><br/>暂无采样岗位` :
@@ -510,10 +526,27 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       charts.wordcloud.setOption(structuredClone(INIT_OPTIONS.wordcloud));
       charts.skillPrem.setOption(structuredClone(INIT_OPTIONS.skillPrem));
 
+      const corrOpt = structuredClone(INIT_OPTIONS.corrHeat);
+      const corrLabels = corrOpt.xAxis[0].data;
+      corrOpt.tooltip.formatter = (p) => `<strong>${corrLabels[p.value[1]]} × ${corrLabels[p.value[0]]}</strong><br/>皮尔逊相关系数 r = <strong>${p.value[2]}</strong>`;
+      charts.corrHeat.setOption(corrOpt);
+
+      const crOpt = structuredClone(INIT_OPTIONS.cityRoleHeat);
+      const crRoles = crOpt._fullRoles || [];
+      const crCities = crOpt._cities || [];
+      crOpt.tooltip.formatter = (p) => `<strong>${crCities[p.value[1]]} · ${crRoles[p.value[0]]}</strong><br/>中位月薪：<strong>${p.value[2]} K/月</strong>（点击下钻该赛道）`;
+      charts.cityRoleHeat.setOption(crOpt);
+
       charts.map.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'prov', value: p.name }; clearPresets(); updateAll(); });
       charts.roleBar.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'role', value: p.name }; clearPresets(); updateAll(); });
       charts.wordcloud.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'skill', value: p.name }; clearPresets(); updateAll(); });
       charts.skillPrem.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'skill', value: p.name }; clearPresets(); updateAll(); });
+      charts.cityRoleHeat.on('click', (p) => {
+        if (!p.value || !crRoles[p.value[0]]) return;
+        drillFilter = { type: 'role', value: crRoles[p.value[0]] };
+        clearPresets();
+        updateAll();
+      });
 
       applyChartTheme();
       updateAll();
@@ -607,6 +640,23 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       const minSk = Math.max(5, Math.floor(rows.length * 0.012));
       const topPrem = skArr.filter(x => x.value >= minSk).sort((a, b) => b.prem - a.prem).slice(0, 12).reverse();
       charts.skillPrem.setOption({ yAxis: [{ data: topPrem.map(x => x.name) }], series: [{ data: topPrem.map(x => x.prem) }] });
+
+      // 联动城市×赛道热力矩阵
+      const crRoles = INIT_OPTIONS.cityRoleHeat._fullRoles || [];
+      const crCities = INIT_OPTIONS.cityRoleHeat._cities || [];
+      const cellMap = {};
+      rows.forEach(r => {
+        const key = `${r.ct}||${r.rc}`;
+        (cellMap[key] = cellMap[key] || []).push(r.sm);
+      });
+      const crVals = [];
+      crCities.forEach((city, yi) => {
+        crRoles.forEach((role, xi) => {
+          const arr = cellMap[`${city}||${role}`];
+          if (arr && arr.length) crVals.push([xi, yi, Number(PortalCommon.median(arr).toFixed(1))]);
+        });
+      });
+      charts.cityRoleHeat.setOption({ series: [{ data: crVals }] });
 
       const insBox = document.getElementById('dynamicInsights');
       if (rows.length < 5) {
@@ -1225,6 +1275,9 @@ def build_gallery_page() -> str:
       { src: './images/shots/streamlit_tab5_audit.png', tag: 'Streamlit 主看板 · 审计导出', title: '实机图 5 · 数据清洗质量审计页与 CSV 明细导出', desc: '内置 5 步清洗留痕日志展示、相关性热力矩阵及筛选结果一键下载。' },
       { src: './images/shots/pyecharts_tab1_overview.png', tag: 'Pyecharts 升级大屏 · Tab 1', title: '实机图 6 · 暗夜曜石版中国省份地图与趋势大屏', desc: '全新升级的双主题 Pyecharts 离线与公网大屏，支持一键演示场景、三向点击下钻与同步暗/亮换肤。' },
       { src: './images/shots/pyecharts_tab3_skills.png', tag: 'Pyecharts 升级大屏 · Tab 3', title: '实机图 7 · 三级旭日图与 82 种高频技能词云', desc: '点击词云内任意技术关键词即可实时过滤全页关联岗位并刷新 KPI 与城市分布。' },
+      { src: './images/shots/web_v3_home.png', tag: '6 页旗舰网站 · 首页', title: '实机图 8 · 纪实实拍视觉多页面旗舰官网首页', desc: '采用纪实实拍摄影主视觉与 4 大主题图文 Bento 卡片，支持 1-6 快捷键演播切页与移动端扫码适配。' },
+      { src: './images/shots/web_v3_cities_radar.png', tag: '6 页旗舰网站 · 18 城专题', title: '实机图 9 · 成都 vs 广州 6 维雷达双雄 PK 对比器', desc: '直观量化成都凭借 3.45x 性价比与 10.30K 月净留存反超一线广州（10.15K），支持全国 18 城任意两两 PK。' },
+      { src: './images/shots/web_v3_heatmaps.png', tag: '6 页旗舰网站 · 关联热力矩阵', title: '实机图 10 · 皮尔逊相关性与城市×赛道双热力矩阵', desc: '一图实证工作经验 r=0.54 > 学历 0.36 >> 技能数量 0.03，并支持点击城市×赛道格子联动下钻。' },
     ];
 
     const ALL_ITEMS = [...CHARTS, ...SHOTS];

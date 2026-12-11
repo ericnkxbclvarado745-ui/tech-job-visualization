@@ -21,11 +21,12 @@ from typing import Any, Dict, List
 
 import pandas as pd
 from pyecharts import options as opts
-from pyecharts.charts import Bar, Boxplot, Line, Map, Scatter, Sunburst, WordCloud
+from pyecharts.charts import Bar, Boxplot, HeatMap, Line, Map, Scatter, Sunburst, WordCloud
 
 from src.analytics import (
     compute_city_metrics,
     compute_college_breakthrough,
+    compute_correlation_matrix,
     compute_kpi_summary,
     compute_monthly_trend,
     compute_role_metrics,
@@ -524,6 +525,120 @@ def build_cleaning_audit_bar_option(report: Dict[str, Any]) -> Dict[str, Any]:
     )
     opt = json.loads(bar.dump_options())
     opt["grid"] = {"top": 92, "left": 54, "right": 26, "bottom": 40}
+    return opt
+
+
+def build_correlation_heatmap_option(df: pd.DataFrame) -> Dict[str, Any]:
+    """图 10（关联型）：多维因素皮尔逊相关系数矩阵热力图（验证经验 r=0.54 > 学历 0.36 >> 技能数 0.03）。"""
+    corr = compute_correlation_matrix(df)
+    labels = corr.columns.tolist()
+    values = []
+    for i in range(len(labels)):
+        for j in range(len(labels)):
+            values.append([j, i, round(float(corr.iloc[i, j]), 2)])
+
+    hm = (
+        HeatMap()
+        .add_xaxis(labels)
+        .add_yaxis(
+            series_name="皮尔逊相关系数 r",
+            yaxis_data=labels,
+            value=values,
+            label_opts=opts.LabelOpts(is_show=True, position="inside", font_size=11, font_weight="bold", color="#FFFFFF"),
+        )
+        .set_global_opts(
+            title_opts=opts.TitleOpts(
+                title="影响软件岗位月薪的多维特征皮尔逊相关性热力矩阵",
+                subtitle="核心实证：工作经验 r=0.54 > 学历门槛 r=0.36 >> 要求技能数量 r=0.03（盲目堆砌技能不涨薪）",
+                title_textstyle_opts=opts.TextStyleOpts(font_size=15, font_weight="bold", color="#F8FAFC"),
+                subtitle_textstyle_opts=opts.TextStyleOpts(font_size=11.5, color="#94A3B8"),
+            ),
+            legend_opts=opts.LegendOpts(is_show=False),
+            tooltip_opts=opts.TooltipOpts(trigger="item"),
+            xaxis_opts=opts.AxisOpts(
+                axislabel_opts=opts.LabelOpts(rotate=22, color="#CBD5E1", font_size=11),
+                splitarea_opts=opts.SplitAreaOpts(is_show=False),
+            ),
+            yaxis_opts=opts.AxisOpts(
+                axislabel_opts=opts.LabelOpts(color="#CBD5E1", font_size=11),
+                splitarea_opts=opts.SplitAreaOpts(is_show=False),
+            ),
+            visualmap_opts=opts.VisualMapOpts(
+                min_=-0.2,
+                max_=1.0,
+                orient="horizontal",
+                pos_left="center",
+                pos_bottom="4px",
+                range_text=["强正相关 +1.0", "-0.2"],
+                range_color=["#1E3A8A", "#1E293B", "#0D9488", "#38BDF8", "#F59E0B"],
+                textstyle_opts=opts.TextStyleOpts(color="#94A3B8", font_size=11),
+            ),
+        )
+    )
+    opt = json.loads(hm.dump_options())
+    opt["grid"] = {"top": 78, "left": 108, "right": 26, "bottom": 88}
+    return opt
+
+
+def build_city_role_heatmap_option(df: pd.DataFrame) -> Dict[str, Any]:
+    """图 11（关联矩阵型）：TOP 10 热门科技城市 × 十大技术赛道中位月薪热力矩阵。"""
+    top_cities = df["city"].value_counts().head(10).index.tolist()
+    roles = compute_role_metrics(df)["role_category"].tolist()
+    short_roles = [r.replace("开发", "").replace("与", "/") for r in roles]
+
+    pivot = (
+        df[df["city"].isin(top_cities)]
+        .groupby(["city", "role_category"])["salary_mid_k"]
+        .median()
+        .unstack()
+    )
+    values = []
+    for yi, city in enumerate(top_cities):
+        for xi, role in enumerate(roles):
+            val = pivot.loc[city, role] if (city in pivot.index and role in pivot.columns) else float("nan")
+            if pd.notna(val):
+                values.append([xi, yi, round(float(val), 1)])
+
+    hm = (
+        HeatMap()
+        .add_xaxis(short_roles)
+        .add_yaxis(
+            series_name="中位月薪(K)",
+            yaxis_data=top_cities,
+            value=values,
+            label_opts=opts.LabelOpts(is_show=True, position="inside", font_size=10, color="#FFFFFF"),
+        )
+        .set_global_opts(
+            title_opts=opts.TitleOpts(
+                title="全国 TOP 10 科技城市 × 十大技术赛道中位月薪热力矩阵",
+                subtitle="单位：千元/月｜横向比较同城赛道梯队，纵向定位成都/杭州等新一线高薪突破口（点击格子下钻赛道）",
+                title_textstyle_opts=opts.TextStyleOpts(font_size=15, font_weight="bold", color="#F8FAFC"),
+                subtitle_textstyle_opts=opts.TextStyleOpts(font_size=11.5, color="#94A3B8"),
+            ),
+            legend_opts=opts.LegendOpts(is_show=False),
+            tooltip_opts=opts.TooltipOpts(trigger="item"),
+            xaxis_opts=opts.AxisOpts(
+                axislabel_opts=opts.LabelOpts(rotate=24, color="#CBD5E1", font_size=10.5),
+            ),
+            yaxis_opts=opts.AxisOpts(
+                axislabel_opts=opts.LabelOpts(color="#CBD5E1", font_size=11.5),
+            ),
+            visualmap_opts=opts.VisualMapOpts(
+                min_=10,
+                max_=34,
+                orient="horizontal",
+                pos_left="center",
+                pos_bottom="4px",
+                range_text=["34K+", "10K"],
+                range_color=["#111C33", "#1D4ED8", "#0EA5E9", "#14B8A6", "#F59E0B"],
+                textstyle_opts=opts.TextStyleOpts(color="#94A3B8", font_size=11),
+            ),
+        )
+    )
+    opt = json.loads(hm.dump_options())
+    opt["grid"] = {"top": 78, "left": 68, "right": 22, "bottom": 106}
+    opt["_fullRoles"] = roles
+    opt["_cities"] = top_cities
     return opt
 
 

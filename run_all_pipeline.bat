@@ -25,8 +25,12 @@ echo [6/7] 打包 Word 报告、Excel 总表与【01_老师阅卷_作品成品�
 python -m src.build_submission_bundle
 if errorlevel 1 goto :err
 
-echo [7/7] 构建 6 页旗舰多页面交互式网站 (docs/ 与 01_完整多页面网站作品/)...
+echo [7/8] 构建 6 页旗舰多页面交互式网站 (docs/ 与 01_完整多页面网站作品/)...
 python -m src.build_web_portal
+if errorlevel 1 goto :err
+
+echo [8/8] 打包干净的一键上交平台 ZIP 压缩包...
+python -m src.build_release_zip
 if errorlevel 1 goto :err
 
 echo.

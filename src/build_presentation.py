@@ -427,18 +427,18 @@ def build_defense_pptx() -> None:
     ], font_size=11.8, space_after=6)
 
     # =========================================================================
-    # Slide 11: 备用与公网作品展示（Pyecharts 离线大屏 + Git 迭代）
+    # Slide 11: 6 页旗舰多页面网站与公网发布（Pyecharts 11 图 + 18 城雷达 PK + Git 迭代）
     # =========================================================================
     s11 = prs.slides.add_slide(blank)
-    _add_header(s11, "04 · 离线与公网发布", "Pyecharts 本地离线交互大屏、自动化验收与 Gitee 版本迭代", 11)
-    _add_picture_fit(s11, SCREENSHOTS_DIR / "pyecharts_tab1_overview.png", 0.55, 1.28, 6.02, 4.18)
-    _add_picture_fit(s11, SCREENSHOTS_DIR / "pyecharts_tab3_skills.png", 6.76, 1.28, 6.02, 4.18)
+    _add_header(s11, "04 · 多页面网站与公网", "6 页旗舰多页面 Web 门户：11 图联动、18 城雷达 PK 与全屏演播", 11)
+    _add_picture_fit(s11, SCREENSHOTS_DIR / "web_v3_home.png", 0.55, 1.28, 6.02, 4.18)
+    _add_picture_fit(s11, SCREENSHOTS_DIR / "web_v3_cities_radar.png", 6.76, 1.28, 6.02, 4.18)
 
     _add_rect(s11, 0.55, 5.64, 12.23, 1.24, C_WHITE, C_BORDER, radius=True)
     _add_bullets(s11, 0.80, 5.76, 11.75, 1.05, [
-        ("零断网风险工程设计", "主动排查默认 CDN 证书异常并离线捆绑 echarts/china/wordcloud 本地包，双击 HTML 秒开且同步支持 Gitee Pages 托管"),
-        ("规范迭代与自动化测试", "模块化架构 + 7 次语义化 Git Commit 完整记录研发轨迹 + Playwright 无头浏览器端到端验证零报错交付"),
-    ], font_size=11.8, space_after=6)
+        ("6 页独立互通 · 零依赖秒开", "涵盖纪实摄影官网首页、11图BI大屏（含双热力矩阵）、18城雷达PK、离线薪资模拟器、300DPI展厅与清洗方法论，支持 1–6 快捷键切页与暗/亮实时换肤"),
+        ("双端验收与规范版本迭代", "本地捆绑 ECharts/中国地图资产（断网秒开+Gitee Pages 直出），桌面/移动端 Playwright 双端 0 报错验证 + 十余次语义化 Git Commit"),
+    ], font_size=11.4, space_after=5)
 
     # =========================================================================
     # Slide 12: 总结与致谢页
@@ -446,25 +446,25 @@ def build_defense_pptx() -> None:
     s12 = prs.slides.add_slide(blank)
     _set_bg(s12, C_NAVY)
     _add_rect(s12, 0, 0, 13.333, 0.16, C_TEAL)
-    _add_textbox(s12, 0.9, 1.85, 11.5, 0.85, "感 谢 聆 听  ·  敬 请 指 正", font_size=38, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
-    _add_textbox(s12, 1.5, 2.95, 10.3, 0.70, "用真实可追溯的数据，为软件技术专业学子的职业选择点亮量化罗盘", font_size=16, color=RGBColor(148, 163, 184), align=PP_ALIGN.CENTER)
+    _add_textbox(s12, 0.9, 1.72, 11.5, 0.85, "感 谢 聆 听  ·  敬 请 指 正", font_size=38, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
+    _add_textbox(s12, 1.5, 2.78, 10.3, 0.65, "用真实可追溯的数据，为软件技术专业学子的职业选择点亮量化罗盘", font_size=16, color=RGBColor(148, 163, 184), align=PP_ALIGN.CENTER)
 
     summary_pills = [
         ("数据可追溯", "6,398 → 5,927 条\n缺失归零 · JSON 审计"),
-        ("图表全覆盖", "7 大类型 · 12+ 交互图\n6 张 300DPI 出版图"),
-        ("双端强交互", "Streamlit 主看板\nPyecharts 离线/公网"),
-        ("工程可交付", "规范注释 · 自动化验收\n多阶段 Git 迭代记录"),
+        ("图表全覆盖", "7 大类型 · 11 交互图\n6 张 300DPI 出版图"),
+        ("多页双引擎", "Streamlit 主看板\n6 页暗/亮双主题网站"),
+        ("工程可交付", "HiDPI 总控启动器\n多阶段 Git + 移动端适配"),
     ]
     for i, (ph, pb) in enumerate(summary_pills):
         x0 = 1.15 + i * 2.82
-        _add_rect(s12, x0, 4.15, 2.55, 1.45, RGBColor(30, 41, 59), C_TEAL, radius=True)
-        _add_textbox(s12, x0 + 0.15, 4.34, 2.25, 0.36, ph, font_size=14, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
-        _add_textbox(s12, x0 + 0.15, 4.78, 2.25, 0.65, pb, font_size=11.5, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.35)
+        _add_rect(s12, x0, 3.92, 2.55, 1.45, RGBColor(30, 41, 59), C_TEAL, radius=True)
+        _add_textbox(s12, x0 + 0.15, 4.10, 2.25, 0.36, ph, font_size=14, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
+        _add_textbox(s12, x0 + 0.15, 4.54, 2.25, 0.65, pb, font_size=11.5, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.35)
 
     _add_textbox(
-        s12, 0.9, 6.25, 11.5, 0.55,
-        "天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》\n现场可随时演示：Streamlit 联动下钻 / Pyecharts 离线大屏 / 技能薪资模拟器 / Git 迭代记录",
-        font_size=11.5, color=C_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.4,
+        s12, 0.9, 6.08, 11.5, 0.68,
+        "天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》\n现场可随时演示：6 页多页面网站（1–6 快捷键演播）/ 成都 vs 广州雷达 PK / Streamlit 主看板 / 薪资模拟器 / Git 迭代记录",
+        font_size=11.2, color=C_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.45,
     )
 
     prs.save(str(PPTX_OUTPUT_PATH))

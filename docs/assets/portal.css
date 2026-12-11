@@ -184,8 +184,85 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
+  white-space: nowrap;
 }
 .nav-btn:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+
+.nav-hamburger {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.site-footer kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  margin: 0 2px;
+  border-radius: 4px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: Consolas, monospace;
+  font-size: 10.5px;
+}
+
+/* 轻微丝滑入场动画 */
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-wrap > section {
+  animation: cardReveal 0.42s cubic-bezier(.22,1,.36,1) both;
+}
+.page-wrap > section:nth-child(2) { animation-delay: 0.05s; }
+.page-wrap > section:nth-child(3) { animation-delay: 0.10s; }
+.page-wrap > section:nth-child(4) { animation-delay: 0.15s; }
+
+/* 移动端竖屏深度适配（390px 手机扫码无溢出） */
+@media (max-width: 768px) {
+  .site-nav-inner { padding: 10px 14px; gap: 10px; }
+  .nav-brand-sub { display: none; }
+  .nav-hamburger { display: inline-flex; }
+  .nav-links {
+    display: none;
+    order: 4;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    gap: 4px;
+  }
+  .nav-links.mobile-open { display: flex; }
+  .nav-link { justify-content: flex-start; padding: 10px 14px; }
+  .nav-btn .btn-txt-hide-sm { display: none; }
+  .page-wrap { margin: 14px auto 28px; padding: 0 12px; gap: 14px; }
+  .visual-hero { min-height: 260px; border-radius: 16px; }
+  .visual-hero.compact { min-height: 185px; }
+  .hero-content { padding: 20px 18px; }
+  .visual-hero.compact .hero-content { padding: 18px 16px; }
+  .hero-content h1 { font-size: 21px; }
+  .hero-lead { font-size: 13px; }
+  .hero-cta-row { gap: 8px; }
+  .btn-primary, .btn-outline-light { height: 36px; padding: 0 14px; font-size: 12.5px; }
+  .card { padding: 14px 14px; border-radius: 14px; }
+  .kpi-card { padding: 12px 13px; }
+  .kpi-value { font-size: 22px; }
+  .chart-box { height: 320px; }
+  .chart-box.tall { height: 350px; }
+  .chart-box.short { height: 290px; }
+  .grid-2, .grid-3, .grid-4, .grid-5, .grid-6 { gap: 10px; }
+  .kbd-hint { display: none; }
+  .sim-controls, .sim-mini-grid { grid-template-columns: 1fr !important; }
+  .duel-row { grid-template-columns: 1fr 94px 1fr !important; font-size: 12px !important; padding: 8px 10px !important; }
+  .commit-row { grid-template-columns: 64px 1fr !important; gap: 6px !important; }
+}
 
 /* 主内容区容器 */
 .page-wrap {
@@ -367,6 +444,7 @@ a { color: inherit; text-decoration: none; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
 .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.card, .grid-2 > *, .grid-3 > *, .grid-4 > *, .grid-5 > *, .grid-6 > *, .funnel-grid > * { min-width: 0; }
 @media (max-width: 1120px) {
   .grid-5, .grid-6 { grid-template-columns: repeat(3, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
