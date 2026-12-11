@@ -187,7 +187,7 @@ def build_index_page(data: Dict[str, Any]) -> str:
   <main class="page-wrap">
     <!-- 沉浸式 AI 原创视觉 Hero -->
     <section class="visual-hero">
-      <img class="visual-hero-bg" src="./images/hero_ai_tech_city.jpg" alt="中国现代科技都市与全息数据脉络主视觉" />
+      <img class="visual-hero-bg" src="./images/hero_ai_tech_city.jpg?v=2" alt="中国现代科技商务区蓝调黄昏实景建筑摄影" />
       <div class="hero-content">
         <div class="eyebrow">天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化 CC010067》</div>
         <h1>中国互联网与 <span>AI 软件技术岗位</span><br/>招聘薪资及技能图谱洞察平台</h1>
@@ -247,7 +247,7 @@ def build_index_page(data: Dict[str, Any]) -> str:
       <div class="grid-2">
         <a class="story-card" href="./dashboard.html">
           <div class="story-media">
-            <img src="./images/scene_ai_engineer.jpg" alt="AI 软件工程师暗夜双屏数据分析工作台" />
+            <img src="./images/scene_ai_engineer.jpg?v=2" alt="午后自然光下的现代软件工程师实景工位" />
             <span class="story-badge">核心 BI 大屏 · 9 图联动</span>
           </div>
           <div class="story-body">
@@ -259,7 +259,7 @@ def build_index_page(data: Dict[str, Any]) -> str:
 
         <a class="story-card" href="./cities.html">
           <div class="story-media">
-            <img src="./images/scene_chengdu_hub.jpg" alt="成都天府软件园与双子塔数字经济枢纽夜景" />
+            <img src="./images/scene_chengdu_hub.jpg?v=2" alt="成都软件园傍晚实景园区与水景建筑摄影" />
             <span class="story-badge">本地枢纽专题 · 18 城雷达 PK</span>
           </div>
           <div class="story-body">
@@ -271,7 +271,7 @@ def build_index_page(data: Dict[str, Any]) -> str:
 
         <a class="story-card" href="./career.html">
           <div class="story-media">
-            <img src="./images/scene_career_growth.jpg" alt="软件技术职业阶梯跃迁 3D 玻璃视觉" />
+            <img src="./images/scene_career_growth.jpg?v=2" alt="软件工程师团队日常代码研讨实景纪实摄影" />
             <span class="story-badge">求职决策引擎 · 路线图 + 5,927 明细</span>
           </div>
           <div class="story-body">
@@ -283,7 +283,7 @@ def build_index_page(data: Dict[str, Any]) -> str:
 
         <a class="story-card" href="./methodology.html">
           <div class="story-media">
-            <img src="./images/scene_data_pipeline.jpg" alt="五阶段数据清洗棱镜流水线 3D 视觉" />
+            <img src="./images/scene_data_pipeline.jpg?v=2" alt="现代企业数据中心机房机柜通道实景摄影" />
             <span class="story-badge">可追溯工程 · 清洗漏斗 + Git 演进</span>
           </div>
           <div class="story-body">
@@ -667,7 +667,7 @@ def build_cities_page() -> str:
   <main class="page-wrap">
     <!-- 成都数字枢纽主题 Hero -->
     <section class="visual-hero compact">
-      <img class="visual-hero-bg" src="./images/scene_chengdu_hub.jpg" alt="成都天府软件园数字经济枢纽夜景" />
+      <img class="visual-hero-bg" src="./images/scene_chengdu_hub.jpg?v=2" alt="成都软件园区傍晚实景摄影" />
       <div class="hero-content">
         <div class="eyebrow">空间地理与区域经济专题 · 全国 18 科技城市全景对比</div>
         <h1>18 城科技生态与 <span>成都高性价比枢纽</span> 深度榜单</h1>
@@ -907,7 +907,7 @@ def build_career_page() -> str:
   <main class="page-wrap">
     <!-- 职业跃迁 3D 视觉 Hero -->
     <section class="visual-hero compact">
-      <img class="visual-hero-bg" src="./images/scene_career_growth.jpg" alt="软件技术职业阶梯跃迁 3D 玻璃视觉" />
+      <img class="visual-hero-bg" src="./images/scene_career_growth.jpg?v=2" alt="软件工程师日常协作实景纪实摄影" />
       <div class="hero-content">
         <div class="eyebrow">软件技术（大专）专属 · 个人估值模拟器 + 突围路线图</div>
         <h1>从 <span>技能树</span> 到 <span>高薪 Offer</span> 的量化决策中心</h1>
@@ -1153,7 +1153,7 @@ def build_gallery_page() -> str:
 
   <main class="page-wrap">
     <section class="visual-hero compact">
-      <img class="visual-hero-bg" src="./images/scene_ai_engineer.jpg" alt="出版级数据可视化视觉展厅" />
+      <img class="visual-hero-bg" src="./images/scene_ai_engineer.jpg?v=2" alt="自然光下的现代研发工作台实景摄影" />
       <div class="hero-content">
         <div class="eyebrow">出版级视觉资产展厅 · 点击任意图卡全屏灯箱检阅与原图下载</div>
         <h1>300DPI <span>Matplotlib 图表展厅</span> 与双引擎实机画廊</h1>
@@ -1298,7 +1298,7 @@ def build_methodology_page() -> str:
   <main class="page-wrap">
     <!-- 数据清洗棱镜 3D 视觉 Hero -->
     <section class="visual-hero compact">
-      <img class="visual-hero-bg" src="./images/scene_data_pipeline.jpg" alt="五阶段数据清洗棱镜流水线 3D 视觉" />
+      <img class="visual-hero-bg" src="./images/scene_data_pipeline.jpg?v=2" alt="现代数据中心服务器机柜走廊实景摄影" />
       <div class="hero-content">
         <div class="eyebrow">考核一 &amp; 考核二 &amp; 进阶三 · 全链路工程可追溯审计</div>
         <h1>5 步 <span>可追溯数据清洗</span> 与 7 类可视化选型规范</h1>
