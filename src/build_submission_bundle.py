@@ -575,23 +575,38 @@ def assemble_teacher_bundle() -> None:
     for d in [charts_dst, shots_dst, assets_dst]:
         d.mkdir(parents=True, exist_ok=True)
 
+    def _safe_run(label: str, fn) -> None:
+        try:
+            fn()
+        except PermissionError:
+            print(f"[WARN] {label} 正被 Word/WPS/Excel 等程序打开占用，已跳过覆盖（关闭对应文件后重跑即可同步）")
+
     # 1. 离线交互大屏 + 本地 ECharts 资源
-    shutil.copy2(PYECHARTS_HTML_PATH, BUNDLE_DIR / "01_交互式离线大屏_双击即看.html")
+    _safe_run("01_交互式离线大屏_双击即看.html", lambda: shutil.copy2(PYECHARTS_HTML_PATH, BUNDLE_DIR / "01_交互式离线大屏_双击即看.html"))
     for asset_file in (OUTPUTS_DIR / "assets").glob("*"):
         if asset_file.is_file():
             shutil.copy2(asset_file, assets_dst / asset_file.name)
 
     # 2. 正式 Word 综合报告
-    build_comprehensive_word_report(BUNDLE_DIR / "02_课程实践综合报告（含数据清洗与设计洞察）.docx")
+    _safe_run(
+        "02_课程实践综合报告（含数据清洗与设计洞察）.docx",
+        lambda: build_comprehensive_word_report(BUNDLE_DIR / "02_课程实践综合报告（含数据清洗与设计洞察）.docx"),
+    )
 
     # 3. 12 页高清答辩 PPTX
-    shutil.copy2(PPTX_OUTPUT_PATH, BUNDLE_DIR / "03_答辩汇报演示文稿.pptx")
+    _safe_run("03_答辩汇报演示文稿.pptx", lambda: shutil.copy2(PPTX_OUTPUT_PATH, BUNDLE_DIR / "03_答辩汇报演示文稿.pptx"))
 
     # 4. 4-Sheet 精排 Excel 数据总表
-    build_excel_workbook(BUNDLE_DIR / "04_数据集总表（原始vs清洗vs技能溢价）.xlsx")
+    _safe_run(
+        "04_数据集总表（原始vs清洗vs技能溢价）.xlsx",
+        lambda: build_excel_workbook(BUNDLE_DIR / "04_数据集总表（原始vs清洗vs技能溢价）.xlsx"),
+    )
 
     # 5. Word 版答辩逐字稿与 15 题 Q&A
-    build_qa_word_doc(BUNDLE_DIR / "05_现场演示与答辩逐字稿及15题QA.docx")
+    _safe_run(
+        "05_现场演示与答辩逐字稿及15题QA.docx",
+        lambda: build_qa_word_doc(BUNDLE_DIR / "05_现场演示与答辩逐字稿及15题QA.docx"),
+    )
 
     # 6. 高清 300DPI 图表集（中文命名更直观）
     chart_renames = {
