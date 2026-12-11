@@ -1,28 +1,32 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo [1/5] 生成原始招聘样本集...
+echo [1/6] 生成原始招聘样本集...
 python -m src.data_generator
 if errorlevel 1 goto :err
 
-echo [2/5] 执行可追溯数据清洗管道...
+echo [2/6] 执行可追溯数据清洗管道...
 python -m src.data_cleaning
 if errorlevel 1 goto :err
 
-echo [3/5] 生成 Pyecharts 离线交互大屏与 Gitee Pages 入口...
+echo [3/6] 生成 Pyecharts 离线交互大屏与 Gitee Pages 入口...
 python -m src.build_pyecharts_dashboard
 if errorlevel 1 goto :err
 
-echo [4/5] 批量导出 300DPI Matplotlib 出版级图表...
+echo [4/6] 批量导出 300DPI Matplotlib 出版级图表...
 python -m src.build_static_charts
 if errorlevel 1 goto :err
 
-echo [5/5] 自动生成答辩汇报 PPTX...
+echo [5/6] 自动生成 12 页高清答辩汇报 PPTX...
 python -m src.build_presentation
 if errorlevel 1 goto :err
 
+echo [6/6] 打包 Word 报告、Excel 总表与【01_老师阅卷_作品成品与文档】...
+python -m src.build_submission_bundle
+if errorlevel 1 goto :err
+
 echo.
-echo [SUCCESS] 全流程构建完成！可运行 run_dashboard.bat 启动交互式看板，或直接双击 outputs\dashboard_pyecharts.html。
+echo [SUCCESS] 全流程构建完成！可直接双击「00_图形界面启动器.pyw」或「00_一键启动_作品演示启动器.bat」。
 pause
 exit /b 0
 

@@ -5,6 +5,22 @@
 
 ---
 
+## 🎯 老师阅卷与一键演示入口（根目录双击直达）
+
+- **`00_图形界面启动器.pyw`**（推荐）：桌面图形控制中心，一键启动 Streamlit 交互大屏、秒开离线大屏、打开阅卷成品文件夹、打开 Word 综合报告 / PPT / Excel 总表，或一键全链路重跑。
+- **`00_一键启动_作品演示启动器.bat`**：Windows 通用数字菜单启动器，兼容任意无 `.pyw` 关联的电脑环境。
+- **`01_老师阅卷_作品成品与文档\`**：已将老师批改所需的全部可视化成果与规范文档统一整理至该文件夹，双击即可逐项检阅：
+  - `00_老师阅卷快速导览.txt` — 阅卷顺序与核心指标速查
+  - `01_交互式离线大屏_双击即看.html`（含 `assets/` 本地依赖）— 零依赖双击即看全交互大屏
+  - `02_课程实践综合报告（含数据清洗与设计洞察）.docx` — 完整排版 Word 综合报告（内嵌 6 张 300DPI 高清图 + 4 张实机截图）
+  - `03_答辩汇报演示文稿.pptx` — 12 页 16:9 宽屏答辩汇报 PPT
+  - `04_数据集总表（原始vs清洗vs技能溢价）.xlsx` — 4 工作表带样式总表（清洗审计 / 原始数据 / 清洗结果 / 技能溢价与城市性价比）
+  - `05_现场演示与答辩逐字稿及15题QA.docx` — 5 分钟演示脚本与 15 题高频答辩 QA
+  - `06_出版级高清图表集（300DPI）\` — 6 张独立 300DPI 中文命名高清统计图
+  - `07_交互看板实机运行效果图\` — 7 张双大屏多页面实机运行截图
+
+---
+
 ## ✨ 作品核心亮点（对标考核表基础 100 分 + 进阶 15 分）
 
 1. **全链路可追溯数据清洗（6,398 → 5,927 条有效样本，保留率 92.64%）**
@@ -55,7 +71,7 @@ python -m streamlit run app/dashboard.py
 ### 方式二：零依赖双击查看 Pyecharts 离线交互大屏
 直接双击打开：`outputs/dashboard_pyecharts.html`（或 `docs/index.html`），无需启动任何后端服务，断网环境下亦可流畅交互、筛选联动与点击下钻。
 
-### 方式三：全链路一键重跑（数据生成 → 清洗 → 图表 → 离线大屏 → PPT）
+### 方式三：全链路一键重跑（数据生成 → 清洗 → 图表 → 离线大屏 → PPT → 阅卷交付包）
 直接双击 `run_all_pipeline.bat`，或在终端执行：
 ```powershell
 python -m src.data_generator
@@ -63,6 +79,7 @@ python -m src.data_cleaning
 python -m src.build_pyecharts_dashboard
 python -m src.build_static_charts
 python -m src.build_presentation
+python -m src.build_submission_bundle
 python -m src.verify_dashboards
 ```
 
@@ -72,6 +89,17 @@ python -m src.verify_dashboards
 
 ```text
 d:\方瑞老师期末作业\
+├── 00_图形界面启动器.pyw                # 【推荐】桌面图形控制台（一键启动大屏/打开报告/PPT/阅卷包）
+├── 00_一键启动_作品演示启动器.bat       # 【通用】Windows 交互式数字菜单启动器
+├── 01_老师阅卷_作品成品与文档/          # 【核心交付包】全部老师要看的效果与Word/PPT/Excel成品汇总
+│   ├── 00_老师阅卷快速导览.txt
+│   ├── 01_交互式离线大屏_双击即看.html  # 绑定同目录 assets/ 本地 JS，离线零依赖秒开
+│   ├── 02_课程实践综合报告（含数据清洗与设计洞察）.docx
+│   ├── 03_答辩汇报演示文稿.pptx
+│   ├── 04_数据集总表（原始vs清洗vs技能溢价）.xlsx
+│   ├── 05_现场演示与答辩逐字稿及15题QA.docx
+│   ├── 06_出版级高清图表集（300DPI）/
+│   └── 07_交互看板实机运行效果图/
 ├── app/
 │   └── dashboard.py                    # 主作品：Streamlit + Plotly 五页交互式 BI 看板
 ├── src/
@@ -82,6 +110,7 @@ d:\方瑞老师期末作业\
 │   ├── build_pyecharts_dashboard.py    # Pyecharts 7 大类图表离线交互大屏生成器
 │   ├── build_static_charts.py          # Matplotlib/Seaborn 6 张 300DPI 出版级图表导出
 │   ├── build_presentation.py           # python-pptx 12 页答辩汇报 PPT 自动构建脚本
+│   ├── build_submission_bundle.py      # 一键生成 Word 报告/Excel 总表并归档老师阅卷成品包
 │   └── verify_dashboards.py            # Playwright 无头浏览器自动化端到端验收脚本
 ├── data/
 │   ├── raw/tech_jobs_raw.csv           # 原始采集样本集（6,398 行 × 14 列）
