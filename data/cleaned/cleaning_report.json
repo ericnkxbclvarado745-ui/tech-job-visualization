@@ -1,0 +1,263 @@
+{
+  "raw_rows": 6398,
+  "raw_cols": 14,
+  "cleaned_rows": 5927,
+  "cleaned_cols": 32,
+  "retention_rate_pct": 92.64,
+  "total_removed_rows": 471,
+  "skill_exploded_rows": 29104,
+  "unique_skills": 82,
+  "missing_before": {
+    "job_id": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "publish_date": {
+      "missing_count": 31,
+      "missing_rate_pct": 0.48
+    },
+    "job_title": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "role_category": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "industry": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "city": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "salary_raw": {
+      "missing_count": 92,
+      "missing_rate_pct": 1.44
+    },
+    "education": {
+      "missing_count": 203,
+      "missing_rate_pct": 3.17
+    },
+    "experience": {
+      "missing_count": 181,
+      "missing_rate_pct": 2.83
+    },
+    "company_size": {
+      "missing_count": 266,
+      "missing_rate_pct": 4.16
+    },
+    "financing_stage": {
+      "missing_count": 320,
+      "missing_rate_pct": 5.0
+    },
+    "skills_raw": {
+      "missing_count": 75,
+      "missing_rate_pct": 1.17
+    },
+    "jd_highlights": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "source_platform": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    }
+  },
+  "missing_after": {
+    "publish_date": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "city": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "salary_mid_k": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "education": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "experience": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "company_size": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "financing_stage": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    },
+    "skills_clean": {
+      "missing_count": 0,
+      "missing_rate_pct": 0.0
+    }
+  },
+  "salary_stats_before_outlier_removal": {
+    "min_k": 1.0,
+    "max_k": 275.0,
+    "mean_k": 20.41,
+    "median_k": 17.0,
+    "std_k": 19.05
+  },
+  "salary_stats_after_cleaning": {
+    "min_k": 5.0,
+    "max_k": 78.0,
+    "mean_k": 19.32,
+    "median_k": 17.0,
+    "std_k": 10.27,
+    "q25_k": 12.0,
+    "q75_k": 23.5
+  },
+  "outlier_samples": [
+    {
+      "job_id": "JOB2025013413",
+      "role_category": "Web前端与跨端开发",
+      "city": "广州",
+      "salary_raw": "1-2K",
+      "salary_mid_k": 1.5
+    },
+    {
+      "job_id": "JOB2025010873",
+      "role_category": "网络安全与渗透测试",
+      "city": "深圳",
+      "salary_raw": "1-2K",
+      "salary_mid_k": 1.5
+    },
+    {
+      "job_id": "JOB2026010297",
+      "role_category": "Java/Go后端开发",
+      "city": "厦门",
+      "salary_raw": "1-2K",
+      "salary_mid_k": 1.5
+    },
+    {
+      "job_id": "JOB2025014904",
+      "role_category": "AI应用与Agent工程",
+      "city": "广州",
+      "salary_raw": "0.5-1.5K",
+      "salary_mid_k": 1.0
+    },
+    {
+      "job_id": "JOB2026011249",
+      "role_category": "测试开发与自动化",
+      "city": "广州",
+      "salary_raw": "200-350K",
+      "salary_mid_k": 275.0
+    },
+    {
+      "job_id": "JOB2026013691",
+      "role_category": "数据分析与BI",
+      "city": "长沙",
+      "salary_raw": "180-280K·16薪",
+      "salary_mid_k": 230.0
+    },
+    {
+      "job_id": "JOB2025013836",
+      "role_category": "AI应用与Agent工程",
+      "city": "成都",
+      "salary_raw": "1-2K",
+      "salary_mid_k": 1.5
+    },
+    {
+      "job_id": "JOB2026014420",
+      "role_category": "AI大模型/算法开发",
+      "city": "深圳",
+      "salary_raw": "200-350K",
+      "salary_mid_k": 275.0
+    },
+    {
+      "job_id": "JOB2025011578",
+      "role_category": "Java/Go后端开发",
+      "city": "上海",
+      "salary_raw": "150-220K",
+      "salary_mid_k": 185.0
+    },
+    {
+      "job_id": "JOB2024013056",
+      "role_category": "Web前端与跨端开发",
+      "city": "苏州",
+      "salary_raw": "0.5-1.5K",
+      "salary_mid_k": 1.0
+    },
+    {
+      "job_id": "JOB2024014793",
+      "role_category": "Web前端与跨端开发",
+      "city": "南京",
+      "salary_raw": "200-350K",
+      "salary_mid_k": 275.0
+    },
+    {
+      "job_id": "JOB2025011485",
+      "role_category": "Python全栈开发",
+      "city": "北京",
+      "salary_raw": "1200-1800元/月",
+      "salary_mid_k": 1.5
+    }
+  ],
+  "steps": [
+    {
+      "step": "1. 重复记录清理",
+      "method": "按唯一键 job_id 保留首次抓取记录",
+      "rows_before": 6398,
+      "rows_after": 6200,
+      "affected_count": 198
+    },
+    {
+      "step": "2. 文本与日期格式标准化",
+      "method": "剥离城市后缀/商圈、归一化同义学历经验词、统一 YYYY-MM-DD 日期格式并剔除无效日期",
+      "rows_before": 6200,
+      "rows_after": 6169,
+      "affected_count": 2692,
+      "detail": {
+        "city_normalized": 1007,
+        "edu_synonym_fixed": 1002,
+        "exp_synonym_fixed": 652,
+        "invalid_date_dropped": 31
+      }
+    },
+    {
+      "step": "3. 薪资文本正则解析与缺失剔除",
+      "method": "正则统一解析 K/万/元 三类格式与 N 薪字段；剔除缺失值与'面议'样本（避免均值填充扭曲薪资分布）",
+      "rows_before": 6169,
+      "rows_after": 5995,
+      "affected_count": 174,
+      "detail": {
+        "salary_missing_dropped": 89,
+        "salary_negotiable_dropped": 85,
+        "salary_unparseable_dropped": 0
+      }
+    },
+    {
+      "step": "4. 离群异常薪资检测与剔除",
+      "method": "业务下界(<3K/月) + 分赛道 IQR 上界(Q3+2.5×IQR 且≥85K)双重判定，剔除明显录入错位与实习异常值",
+      "rows_before": 5995,
+      "rows_after": 5927,
+      "affected_count": 68,
+      "detail": {
+        "low_outliers_removed": 34,
+        "high_outliers_removed": 34
+      }
+    },
+    {
+      "step": "5. 分类字段缺失值语义修复",
+      "method": "学历/经验按同赛道众数插补；企业规模/融资阶段标记为'未披露'避免信息伪造",
+      "rows_before": 5927,
+      "rows_after": 5927,
+      "affected_count": 975,
+      "detail": {
+        "education": 193,
+        "experience": 167,
+        "company_size": 245,
+        "financing_stage": 296,
+        "skills_raw": 74
+      }
+    }
+  ]
+}
