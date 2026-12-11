@@ -108,12 +108,12 @@ def apply_plotly_theme(fig: go.Figure, title: str, subtitle: str = "", height: i
     """统一所有 Plotly 图表的出版级排版、标题层次与配色风格。"""
     full_title = f"<b>{title}</b><br><span style='font-size:12px;color:#64748B'>{subtitle}</span>" if subtitle else f"<b>{title}</b>"
     fig.update_layout(
-        title={"text": full_title, "x": 0.01, "xanchor": "left", "font": {"size": 15, "color": PALETTE["navy"]}},
+        title={"text": full_title, "x": 0.01, "y": 0.96, "xanchor": "left", "yanchor": "top", "font": {"size": 15, "color": PALETTE["navy"]}},
         font={"family": "Microsoft YaHei, PingFang SC, sans-serif", "color": PALETTE["navy"], "size": 12},
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         height=height,
-        margin={"t": 78, "l": 50, "r": 26, "b": 46},
+        margin={"t": 104, "l": 50, "r": 26, "b": 46},
         hoverlabel={"bgcolor": "#0F172A", "font": {"color": "#FFFFFF", "size": 12}},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.01, "xanchor": "right", "x": 1.0, "font": {"size": 11}},
     )

@@ -289,13 +289,14 @@ def build_hierarchy_sunburst_option(df: pd.DataFrame) -> Dict[str, Any]:
         .add(
             series_name="岗位层级结构",
             data_pair=tree,
-            radius=["16%", "88%"],
+            radius=["14%", "74%"],
+            center=["50%", "57%"],
             highlight_policy="ancestor",
             levels=[
                 {},
-                {"r0": "16%", "r": "40%", "label": {"rotate": "tangential", "fontSize": 11}},
-                {"r0": "40%", "r": "70%", "label": {"align": "right", "fontSize": 10}},
-                {"r0": "70%", "r": "88%", "label": {"position": "outside", "fontSize": 9, "silent": False}},
+                {"r0": "14%", "r": "36%", "label": {"rotate": "tangential", "fontSize": 11}},
+                {"r0": "36%", "r": "60%", "label": {"align": "right", "fontSize": 10}},
+                {"r0": "60%", "r": "74%", "label": {"position": "outside", "fontSize": 9, "silent": False}},
             ],
         )
         .set_global_opts(
