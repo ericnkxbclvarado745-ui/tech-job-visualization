@@ -18,3 +18,4 @@ Thumbs.db
 ~$*.pptx
 ~$*.xlsx
 ~$*.docx
+.launcher_runtime/
