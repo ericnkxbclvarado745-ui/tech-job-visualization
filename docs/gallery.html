@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" id="metaTheme" />
+  <title>300DPI 出版级图表展厅与实机画廊 · 中国互联网与AI软件技术岗位可视化平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B1221'/%3E%3Crect x='13' y='34' width='9' height='18' rx='3' fill='%233B82F6'/%3E%3Crect x='27.5' y='22' width='9' height='30' rx='3' fill='url(%23g)'/%3E%3Crect x='42' y='12' width='9' height='40' rx='3' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <script src="./assets/portal_common.js"></script>
+</head>
+<style>
+  .gal-card { background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-card); display:flex; flex-direction:column; cursor:pointer; transition:transform 0.22s ease, border-color 0.22s ease; }
+  .gal-card:hover { transform:translateY(-3px); border-color:rgba(59,130,246,0.52); }
+  .gal-img-box { aspect-ratio:16/10; background:#0B1221; overflow:hidden; position:relative; }
+  .gal-img-box.chart-frame { background:#FFFFFF; padding:6px; }
+  .gal-img-box img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:transform 0.35s ease; }
+  .gal-img-box.chart-frame img { object-fit:contain; object-position:center; }
+  .gal-card:hover .gal-img-box img { transform:scale(1.03); }
+  .gal-body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .gal-body h3 { font-size:14.5px; font-weight:700; }
+  .gal-body p { font-size:12.5px; color:var(--text-secondary); line-height:1.55; }
+</style>
+<body>
+  <header id="siteNav"></header>
+
+  <main class="page-wrap">
+    <section class="visual-hero compact">
+      <img class="visual-hero-bg" src="./images/scene_ai_engineer.jpg" alt="出版级数据可视化视觉展厅" />
+      <div class="hero-content">
+        <div class="eyebrow">出版级视觉资产展厅 · 点击任意图卡全屏灯箱检阅与原图下载</div>
+        <h1>300DPI <span>Matplotlib 图表展厅</span> 与双引擎实机画廊</h1>
+        <p class="hero-lead">
+          完整收录 6 张色盲友好、零基线规范的 300DPI 出版级统计图表（每张附可视化选型依据与避免误区说明），
+          以及 Streamlit + Plotly 主看板与 Pyecharts 离线大屏的 7 张高分辨率实机运行截图。
+        </p>
+      </div>
+    </section>
+
+    <!-- 展区一：6 张 300DPI 出版级静态图 -->
+    <section>
+      <div class="sec-header">
+        <div class="sec-heading">展区一：6 张 Matplotlib / Seaborn 300DPI 出版级统计图表</div>
+        <div class="sec-desc">点击卡片全屏放大，支持键盘 ← / → 方向键连续巡展</div>
+      </div>
+      <div class="grid-3" id="chartsGrid"></div>
+    </section>
+
+    <!-- 展区二：7 张双引擎实机运行截图 -->
+    <section>
+      <div class="sec-header">
+        <div class="sec-heading">展区二：双引擎交互看板实机运行效果图（Streamlit 5 页 + Pyecharts 2 页）</div>
+        <div class="sec-desc">无需本地部署 Python 即可在公网直接查验主/备双交互看板实机界面</div>
+      </div>
+      <div class="grid-3" id="shotsGrid"></div>
+    </section>
+  </main>
+
+  <!-- 全屏高清灯箱 -->
+  <div class="modal-backdrop" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <strong id="lbTitle" style="font-size:15px;">--</strong>
+          <span id="lbIndex" style="margin-left:10px;font-size:12px;color:var(--text-muted);">--</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="nav-btn" onclick="stepLightbox(-1)">← 上一张</button>
+          <button class="nav-btn" onclick="stepLightbox(1)">下一张 →</button>
+          <a class="nav-btn" id="lbDownload" href="#" download>⬇ 下载原图</a>
+          <button class="nav-btn" onclick="closeLightbox()">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-stage">
+        <img id="lbImg" src="" alt="高清预览大图" />
+        <p id="lbDesc" style="font-size:13px;color:var(--text-secondary);max-width:860px;text-align:center;"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const CHARTS = [
+      { src: './images/charts/fig01_cleaning_audit.png', tag: '数据审计 · 双子图', title: '图 1 · 数据清洗缺失率归零与薪资右偏分布验证', desc: '左图量化 7 个关键字段清洗前后缺失率清零过程；右图叠加 KDE 密度曲线与中位/均值基准线，揭示 17.0K 中位数与 19.3K 均值的右偏差异。' },
+      { src: './images/charts/fig02_monthly_trend.png', tag: '时间型 · 折线 + MA3', title: '图 2 · 2024–2026 三大技术群月度岗位演变趋势', desc: '叠绘原始月度波动与 3 个月滚动均值（MA3）平滑趋势，并标注历年“金三银四”春招潮汐与 AI 赛道占比逆势攀升（+6.8pp）。' },
+      { src: './images/charts/fig03_role_salary_dumbbell.png', tag: '比较型 · 零基线哑铃图', title: '图 3 · 十大技术赛道中位月薪 vs 平均月薪哑铃对比', desc: '严格从 0 基线起步杜绝截断夸大误区，直观展示各赛道均值被头部高薪拉升的幅度（AI 大模型赛道拉升差值最大）。' },
+      { src: './images/charts/fig04_exp_edu_boxplot.png', tag: '分布型 · 小提琴 + 箱线', title: '图 4 · 工作经验与学历维度月薪分布形态对比', desc: '同时呈现四分位盒须与概率密度分布，清晰量化工作经验（r=0.54）对薪酬跃迁的驱动力显著强于单一学历标签（r=0.36）。' },
+      { src: './images/charts/fig05_city_value_quadrant.png', tag: '关联型 · 四象限气泡图', title: '图 5 · 全国 18 城月生活成本与中位月薪性价比四象限', desc: '以参考月生活成本为横轴、中位月薪为纵轴、岗位规模为气泡面积，清晰定位成都、杭州、武汉位于“低成本高回报”优选区。' },
+      { src: './images/charts/fig06_skill_premium_and_college.png', tag: '文本衍生 + 比较型', title: '图 6 · 高薪技能溢价 TOP 12 与软件技术大专突围对比', desc: '过滤样本≥40 的高频技能避免小样本噪声，并量化对比专科与本科在 3–5 年经验后的薪资收敛赛道。' },
+    ];
+
+    const SHOTS = [
+      { src: './images/shots/streamlit_tab1_overview.png', tag: 'Streamlit 主看板 · Tab 1', title: '实机图 1 · 左侧 7 维全局联动筛选与动态 KPI 洞察', desc: '主交互式 BI 系统首页，支持年份、城市能级、城市、大类、赛道、学历与经验 7 维联动刷新全页指标。' },
+      { src: './images/shots/streamlit_tab1_charts.png', tag: 'Streamlit 主看板 · 地理与时序', title: '实机图 2 · 全国 18 城交互地图与月度趋势联动', desc: 'Plotly 交互式地图与时间折线联动视图，支持悬停精细读数与缩放聚焦。' },
+      { src: './images/shots/streamlit_tab3_skills.png', tag: 'Streamlit 主看板 · 旭日与技能', title: '实机图 3 · 旭日图层级下钻与技能溢价气泡图', desc: '展示「技术大类 → 赛道 → 学历」层级占比与技能需求渗透率×薪资溢价关联矩阵。' },
+      { src: './images/shots/streamlit_tab4_career_sim.png', tag: 'Streamlit 主看板 · 模拟器', title: '实机图 4 · 软件技术（大专）个人薪资预估模拟器', desc: '专为本专业学生定制的互动估值工具，实时测算目标城市+技能组合的薪酬区间与净留存。' },
+      { src: './images/shots/streamlit_tab5_audit.png', tag: 'Streamlit 主看板 · 审计导出', title: '实机图 5 · 数据清洗质量审计页与 CSV 明细导出', desc: '内置 5 步清洗留痕日志展示、相关性热力矩阵及筛选结果一键下载。' },
+      { src: './images/shots/pyecharts_tab1_overview.png', tag: 'Pyecharts 升级大屏 · Tab 1', title: '实机图 6 · 暗夜曜石版中国省份地图与趋势大屏', desc: '全新升级的双主题 Pyecharts 离线与公网大屏，支持一键演示场景、三向点击下钻与同步暗/亮换肤。' },
+      { src: './images/shots/pyecharts_tab3_skills.png', tag: 'Pyecharts 升级大屏 · Tab 3', title: '实机图 7 · 三级旭日图与 82 种高频技能词云', desc: '点击词云内任意技术关键词即可实时过滤全页关联岗位并刷新 KPI 与城市分布。' },
+    ];
+
+    const ALL_ITEMS = [...CHARTS, ...SHOTS];
+    let curIdx = 0;
+
+    function renderGrid(elId, items, offset, isChartFrame) {
+      document.getElementById(elId).innerHTML = items.map((it, idx) => `
+        <article class="gal-card" onclick="openLightbox(${offset + idx})">
+          <div class="gal-img-box ${isChartFrame ? 'chart-frame' : ''}"><img src="${it.src}" alt="${it.title}" loading="lazy" /></div>
+          <div class="gal-body">
+            <div><span class="pill-tag">${it.tag}</span></div>
+            <h3>${it.title}</h3>
+            <p>${it.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLightbox(idx) {
+      curIdx = (idx + ALL_ITEMS.length) % ALL_ITEMS.length;
+      const it = ALL_ITEMS[curIdx];
+      document.getElementById('lbTitle').textContent = it.title;
+      document.getElementById('lbIndex').textContent = `${curIdx + 1} / ${ALL_ITEMS.length} · ${it.tag}`;
+      document.getElementById('lbImg').src = it.src;
+      document.getElementById('lbDesc').textContent = it.desc;
+      document.getElementById('lbDownload').href = it.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function stepLightbox(d) { openLightbox(curIdx + d); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    PortalCommon.mountChrome('gallery');
+    renderGrid('chartsGrid', CHARTS, 0, true);
+    renderGrid('shotsGrid', SHOTS, CHARTS.length, false);
+  </script>
+</body>
+</html>

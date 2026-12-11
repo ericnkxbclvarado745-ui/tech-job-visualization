@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" id="metaTheme" />
+  <title>数据工程、清洗审计与方法论 · 中国互联网与AI软件技术岗位可视化平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B1221'/%3E%3Crect x='13' y='34' width='9' height='18' rx='3' fill='%233B82F6'/%3E%3Crect x='27.5' y='22' width='9' height='30' rx='3' fill='url(%23g)'/%3E%3Crect x='42' y='12' width='9' height='40' rx='3' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <script src="./assets/echarts.min.js"></script>
+  <script src="./assets/china.js"></script>
+  <script src="./assets/echarts-wordcloud.min.js"></script>
+  <script src="./assets/portal_data.js"></script>
+  <script src="./assets/portal_common.js"></script>
+</head>
+<style>
+  .funnel-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  @media (max-width:1080px) { .funnel-grid { grid-template-columns:1fr; } }
+  .funnel-step { position:relative; background:var(--bg-surface); border:1px solid var(--border-subtle); border-top:3px solid var(--f-col,#3B82F6); border-radius:14px; padding:15px 16px; box-shadow:var(--shadow-card); }
+  .funnel-num { font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; margin:6px 0 3px; }
+  .commit-row { display:grid; grid-template-columns:76px 92px 136px 1fr; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; background:var(--bg-input); border:1px solid var(--border-subtle); font-size:12.5px; }
+  .commit-tag { justify-self:start; padding:2px 9px; border-radius:6px; font-size:11px; font-weight:700; font-family:Consolas,monospace; }
+  .commit-tag.feat { background:rgba(59,130,246,0.16); color:#60A5FA; }
+  .commit-tag.docs { background:rgba(139,92,246,0.16); color:#A78BFA; }
+  .commit-tag.test { background:rgba(16,185,129,0.16); color:#34D399; }
+  .commit-tag.perf { background:rgba(20,184,166,0.16); color:#2DD4BF; }
+  .commit-tag.chore { background:rgba(245,158,11,0.16); color:#FBBF24; }
+  html[data-theme="light"] .commit-tag.feat { color:#1D4ED8; }
+  html[data-theme="light"] .commit-tag.docs { color:#6D28D9; }
+  html[data-theme="light"] .commit-tag.test { color:#047857; }
+  html[data-theme="light"] .commit-tag.perf { color:#0F766E; }
+  html[data-theme="light"] .commit-tag.chore { color:#B45309; }
+</style>
+<body>
+  <header id="siteNav"></header>
+
+  <main class="page-wrap">
+    <!-- 数据清洗棱镜 3D 视觉 Hero -->
+    <section class="visual-hero compact">
+      <img class="visual-hero-bg" src="./images/scene_data_pipeline.jpg" alt="五阶段数据清洗棱镜流水线 3D 视觉" />
+      <div class="hero-content">
+        <div class="eyebrow">考核一 &amp; 考核二 &amp; 进阶三 · 全链路工程可追溯审计</div>
+        <h1>5 步 <span>可追溯数据清洗</span> 与 7 类可视化选型规范</h1>
+        <p class="hero-lead">
+          所有原始数据清洗过程均由 Python 脚本自动化留痕并输出 <code style="color:#60A5FA;font-family:Consolas,monospace;">cleaning_report.json</code>，彻底杜绝手工黑盒篡改；
+          同步公开 18 个核心字段字典、7 大类图表选型依据与多阶段 Git 语义化研发演进时间线。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5 步可视化数据清洗漏斗 -->
+    <section>
+      <div class="sec-header">
+        <div class="sec-heading">五阶段全链路数据清洗漏斗（6,398 → 5,927，保留率 92.64%）</div>
+        <div class="sec-desc">从重复抓取、混合薪资文本到 IQR 离群值与语义缺失插补，每一步行数变化 100% 可复现</div>
+      </div>
+      <div class="funnel-grid" id="funnelGrid"></div>
+    </section>
+
+    <!-- 缺失率归零验证柱图 + 清洗审计表 -->
+    <section class="grid-2">
+      <div class="card"><div id="chartCleanAudit" class="chart-box"></div></div>
+      <div class="card">
+        <div class="card-title">清洗步骤量化留痕审计表</div>
+        <div class="card-sub">完整记录每步处理前后行数、受影响记录数及具体算法口径</div>
+        <div class="table-wrap"><table id="tblSteps"></table></div>
+      </div>
+    </section>
+
+    <!-- 18 核心字段交互筛选数据字典 -->
+    <section class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-heading">核心字段数据字典（18 字段全解）</div>
+          <div class="sec-desc">涵盖原始采集字段、清洗规范字段与分析衍生特征字段，支持按类型筛选查阅</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="chip-btn active" onclick="renderDict('ALL', this)">全部字段 (18)</button>
+          <button class="chip-btn" onclick="renderDict('原始', this)">原始采集字段</button>
+          <button class="chip-btn" onclick="renderDict('清洗', this)">清洗标准化字段</button>
+          <button class="chip-btn" onclick="renderDict('衍生', this)">特征工程衍生字段</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="tblDict"></table></div>
+    </section>
+
+    <!-- 7 大可视化类型选型矩阵 -->
+    <section class="card">
+      <div class="sec-header">
+        <div class="sec-heading">7 大类可视化图表选型依据与防误区矩阵</div>
+        <div class="sec-desc">严格对照考核评分表基础项 ②，每张图表均基于数据类型与业务分析目的精准匹配</div>
+      </div>
+      <div class="table-wrap"><table id="tblMatrix"></table></div>
+    </section>
+
+    <!-- Git 语义化版本迭代时间线 -->
+    <section class="card">
+      <div class="sec-header">
+        <div class="sec-heading">Git 多阶段语义化版本迭代时间线（进阶附加分查验）</div>
+        <div class="sec-desc">遵循 Conventional Commits 规范按研发里程碑逐步提交，绝非期末一次性打包</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;" id="gitList"></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const D = window.PORTAL_DATA;
+    const REPORT = D.report;
+    let auditChart = null;
+
+    const DICT_ROWS = [
+      ['job_id', '原始', '字符串', '岗位唯一主键，用于步骤 1 精确去重（剔除 198 条重复抓取）'],
+      ['publish_date', '清洗', '日期', '统一标准化为 YYYY-MM-DD，剔除无法解析的脏日期记录'],
+      ['year / year_month', '衍生', '时间维度', '拆解年份与年月字符串，驱动 2024–2026 月度需求趋势与春/秋招潮汐分析'],
+      ['role_group', '原始', '分类', '三大技术群：AI与数据智能 / 应用与工程研发 / 质量运维与安全'],
+      ['role_category', '原始', '分类', '十大细分技术赛道（AI大模型、AI应用/Agent、后端、DevOps、测开等）'],
+      ['city / province', '清洗', '地理', '剥离“市/高新区/软件园”等后缀与商圈噪声，归一化为 18 座标准科技城市'],
+      ['city_tier', '衍生', '有序分类', '映射为一线城市 / 新一线城市 / 二线城市三级能级标签'],
+      ['salary_raw', '原始', '混合文本', '含 15-25K·14薪、1.5-2.2万/月、8000-12000元/月、面议等复杂文本'],
+      ['salary_mid_k', '清洗', '数值(K/月)', '正则统一折算为月薪中位值（千元/月），剔除面议与 IQR 极端离群值'],
+      ['months_per_year', '清洗', '数值(薪)', '提取 13–16 薪年底双薪/多薪数，未标注默认按 12 薪保守折算'],
+      ['annual_package_w', '衍生', '数值(万/年)', '估算税前年包 = salary_mid_k × months_per_year / 10'],
+      ['living_cost_k', '衍生', '数值(K/月)', '引入 18 城青年单人租房+通勤+餐饮参考月生活成本基准（如成都 4.2K）'],
+      ['net_disposable_k', '衍生', '数值(K/月)', '扣除生活成本后的实际月净留存 = salary_mid_k - living_cost_k'],
+      ['salary_cost_ratio', '衍生', '倍率(x)', '城市性价比核心指标 = salary_mid_k / living_cost_k（成都达 3.45x）'],
+      ['education', '清洗', '有序分类', '归一化同义词（专科→大专、本科及以上→本科），缺失值按同赛道众数语义插补'],
+      ['experience', '清洗', '有序分类', '标准化为 6 档经验区间（应届/在校 → 10年以上），用于分布与相关性分析'],
+      ['is_ai_related / college_friendly', '衍生', '布尔(0/1)', '是否涉及大模型/RAG/Agent 技能标识；是否对大专/不限学历开放标识'],
+      ['skills_clean', '清洗', '展开列表', '统一大小写并保护 HTML/CSS、Vite/Webpack 复合词，展开为 29,104 条（82 种标准技能）'],
+    ];
+
+    const MATRIX_ROWS = [
+      ['地理空间型', '中国省份交互热力地图', '地理坐标 + 连续薪资', '直观揭示沿海与成渝/华中软件集群薪资梯度与区域落差', '拒绝无底图散点，省名精确映射 china.js 避免空洞'],
+      ['时间型', '月度折线图 + MA3 滚动均值', '33 个连续月度序列', '兼顾春/秋招季节双峰识别与 AI 长期结构性增长趋势', '搭配 DataZoom 时间轴，不强行用柱状图遮挡趋势线'],
+      ['比较型', '十大赛道中位 vs 均值横向柱/哑铃图', '10 分类 × 双指标', '长中文标签横向排布零旋转重叠，同步揭露均值右偏拉升', '严格保持 0 基线起步，绝不截断坐标轴制造视觉夸大'],
+      ['分布型', '工作经验 / 学历箱线与小提琴图', '有序分组 × 连续薪资', '完整呈现 P25/中位数/P75 与离散跨度，对比经验与学历权重', '不以单一平均值掩盖岗位内部巨大薪资极差'],
+      ['关联型', '18 城成本×薪资四象限气泡 + 相关性矩阵', '3–4 维连续数值', '同屏展示生活成本、月薪、岗位规模与四象限优选分区', '气泡按面积（sqrt）而非半径映射，避免大城视觉膨胀'],
+      ['比例与层级型', '技术大类 → 赛道 → 学历三级旭日图', '3 层树状层级占比', '交互点击逐层下钻，一层顶三张静态饼图且层次清晰', '禁止使用 3D 饼图或超 7 扇区扁平饼图导致角度误读'],
+      ['文本型', '82 技能高频词云 + 溢价排行 TOP 12', '非结构化 JD 技能标签', '词云展示需求热度，溢价横向条形图量化真实涨薪贡献', '溢价榜强制过滤样本≥40 技能，剔除小样本偶发高薪噪声'],
+    ];
+
+    function renderFunnel() {
+      const cols = ['#F43F5E', '#F59E0B', '#A78BFA', '#3B82F6', '#10B981'];
+      document.getElementById('funnelGrid').innerHTML = REPORT.steps.map((s, i) => `
+        <div class="funnel-step" style="--f-col:${cols[i % cols.length]};">
+          <div style="font-size:11.5px;font-weight:700;color:${cols[i % cols.length]};">${s.step}</div>
+          <div class="funnel-num">${s.rows_before.toLocaleString()} → ${s.rows_after.toLocaleString()}</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">处理 / 影响 <strong style="color:var(--text-primary);">${s.affected_count}</strong> 条</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">${s.method}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('tblSteps').innerHTML =
+        '<thead><tr><th>清洗步骤</th><th>前行数</th><th>后行数</th><th>处理数</th><th>方法说明</th></tr></thead><tbody>' +
+        REPORT.steps.map(s => `<tr><td><strong>${s.step}</strong></td><td>${s.rows_before}</td><td>${s.rows_after}</td><td style="color:var(--accent-rose);font-weight:700;">${s.affected_count}</td><td style="color:var(--text-secondary);">${s.method}</td></tr>`).join('') + '</tbody>';
+    }
+
+    function initAuditChart() {
+      auditChart = echarts.init(document.getElementById('chartCleanAudit'));
+      auditChart.setOption(structuredClone(D.initOptions.cleanAudit));
+      applyAuditTheme();
+    }
+
+    function applyAuditTheme() {
+      if (!auditChart) return;
+      const t = PortalCommon.themeTokens();
+      auditChart.setOption({
+        title: { textStyle: { color: t.title }, subtextStyle: { color: t.sub } },
+        tooltip: { backgroundColor: t.tooltipBg, borderColor: t.tooltipBorder, textStyle: { color: t.tooltipText } },
+        legend: { textStyle: { color: t.axisLabel } },
+        xAxis: [{ axisLabel: { color: t.axisLabel }, axisLine: { lineStyle: { color: t.axisLine } } }],
+        yAxis: [{ nameTextStyle: { color: t.axis }, axisLabel: { color: t.axisLabel }, splitLine: { lineStyle: { color: t.splitLine } } }],
+      });
+    }
+
+    function renderDict(kind, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const rows = DICT_ROWS.filter(r => kind === 'ALL' || r[1] === kind);
+      document.getElementById('tblDict').innerHTML =
+        '<thead><tr><th>字段名</th><th>来源阶段</th><th>数据类型</th><th>业务含义与清洗/计算口径</th></tr></thead><tbody>' +
+        rows.map(r => `<tr><td><code style="color:var(--accent-cyan);font-weight:700;">${r[0]}</code></td><td><span class="pill-tag">${r[1]}</span></td><td style="color:var(--text-secondary);">${r[2]}</td><td>${r[3]}</td></tr>`).join('') + '</tbody>';
+    }
+
+    function renderMatrix() {
+      document.getElementById('tblMatrix').innerHTML =
+        '<thead><tr><th>可视化大类</th><th>本项目选用图表</th><th>匹配数据结构</th><th>选型核心依据</th><th>规避的可视化误区</th></tr></thead><tbody>' +
+        MATRIX_ROWS.map(r => `<tr><td><strong>${r[0]}</strong></td><td style="color:var(--accent-cyan);font-weight:700;">${r[1]}</td><td style="color:var(--text-secondary);">${r[2]}</td><td>${r[3]}</td><td style="color:var(--accent-emerald);">${r[4]}</td></tr>`).join('') + '</tbody>';
+    }
+
+    function renderGit() {
+      document.getElementById('gitList').innerHTML = D.commits.map(c => {
+        const cls = ['feat','docs','test','perf','chore'].includes(c.type) ? c.type : 'chore';
+        const label = c.scope ? `${c.type}(${c.scope})` : c.type;
+        return `<div class="commit-row">
+          <span style="font-family:Consolas,monospace;font-weight:700;color:var(--accent-blue);">${c.sha}</span>
+          <span style="font-variant-numeric:tabular-nums;color:var(--text-muted);">${c.date}</span>
+          <span class="commit-tag ${cls}">${label}</span>
+          <span style="font-weight:500;">${c.title}</span>
+        </div>`;
+      }).join('');
+    }
+
+    PortalCommon.mountChrome('methodology', () => applyAuditTheme());
+    renderFunnel();
+    initAuditChart();
+    renderDict('ALL');
+    renderMatrix();
+    renderGit();
+    window.addEventListener('resize', () => auditChart && auditChart.resize());
+  </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" id="metaTheme" />
+  <title>大专求职决策模拟器与学习路线图 · 中国互联网与AI软件技术岗位可视化平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B1221'/%3E%3Crect x='13' y='34' width='9' height='18' rx='3' fill='%233B82F6'/%3E%3Crect x='27.5' y='22' width='9' height='30' rx='3' fill='url(%23g)'/%3E%3Crect x='42' y='12' width='9' height='40' rx='3' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <script src="./assets/portal_data.js"></script>
+  <script src="./assets/portal_common.js"></script>
+</head>
+<style>
+  .sim-layout { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; }
+  @media (max-width:1024px) { .sim-layout { grid-template-columns:1fr; } }
+  .sim-controls { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+  .sim-field label { display:block; font-size:11.5px; font-weight:600; color:var(--text-secondary); margin-bottom:5px; }
+  .sim-field select { width:100%; }
+  .skill-chip-pool { display:flex; flex-wrap:wrap; gap:7px; margin-top:6px; }
+  .skill-chip { padding:5px 11px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-input); color:var(--text-secondary); font-size:12px; font-weight:600; cursor:pointer; transition:all 0.16s ease; }
+  .skill-chip:hover { border-color:var(--accent-blue); color:var(--text-primary); }
+  .skill-chip.selected { background:rgba(59,130,246,0.2); border-color:var(--accent-blue); color:var(--accent-cyan); }
+  html[data-theme="light"] .skill-chip.selected { color:var(--accent-blue); }
+  .sim-result-box { background:linear-gradient(145deg, rgba(37,99,235,0.16), rgba(20,184,166,0.12)); border:1px solid rgba(59,130,246,0.34); border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+  .sim-big-num { font-size:40px; font-weight:800; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; background:linear-gradient(90deg,#60A5FA,#2DD4BF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1.1; }
+  html[data-theme="light"] .sim-big-num { background:linear-gradient(90deg,#1D4ED8,#0D9488); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .sim-mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .sim-mini-card { background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:11px; padding:11px 13px; }
+  .reco-pill { padding:5px 11px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.34); color:var(--accent-emerald); font-size:12px; font-weight:700; cursor:pointer; }
+  .roadmap-step { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:9px; background:var(--bg-input); border:1px solid var(--border-subtle); font-size:12.5px; }
+  .step-num { width:22px; height:22px; border-radius:6px; background:rgba(59,130,246,0.2); color:var(--accent-cyan); font-weight:800; font-size:11px; display:grid; place-items:center; flex-shrink:0; }
+</style>
+<body>
+  <header id="siteNav"></header>
+
+  <main class="page-wrap">
+    <!-- 职业跃迁 3D 视觉 Hero -->
+    <section class="visual-hero compact">
+      <img class="visual-hero-bg" src="./images/scene_career_growth.jpg" alt="软件技术职业阶梯跃迁 3D 玻璃视觉" />
+      <div class="hero-content">
+        <div class="eyebrow">软件技术（大专）专属 · 个人估值模拟器 + 突围路线图</div>
+        <h1>从 <span>技能树</span> 到 <span>高薪 Offer</span> 的量化决策中心</h1>
+        <p class="hero-lead">
+          勾选你的目标城市、学历、工作阶段与已掌握技能，系统将基于 5,927 条清洗样本实时测算个人市场估值、月净留存与下一步高溢价学习方向，
+          并配套四大工程型突围赛道的分阶段成长路线图与全量岗位明细检索。
+        </p>
+      </div>
+    </section>
+
+    <!-- 个人技能栈薪资预估模拟器 -->
+    <section class="sim-layout">
+      <div class="card">
+        <div class="card-title">交互式个人技能栈薪资预估模拟器</div>
+        <div class="card-sub">改变城市、学历、经验或点选右侧高溢价推荐技能，估值与月净留存即时刷新</div>
+        <div class="sim-controls">
+          <div class="sim-field"><label for="simCity">目标城市</label><select id="simCity" class="ctrl-select"></select></div>
+          <div class="sim-field"><label for="simEdu">个人学历</label><select id="simEdu" class="ctrl-select"><option value="大专" selected>大专（软件技术）</option><option value="本科">本科</option><option value="硕士">硕士</option><option value="不限">不限学历</option></select></div>
+          <div class="sim-field"><label for="simExp">目标经验阶段</label><select id="simExp" class="ctrl-select"><option value="应届/在校">应届/在校</option><option value="1-3年" selected>1-3年（毕业初期）</option><option value="3-5年">3-5年（骨干跃升期）</option><option value="5-10年">5-10年（资深/架构）</option></select></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;">勾选已掌握或计划主攻的核心技能（点击多选）：</div>
+        <div class="skill-chip-pool" id="simSkillPool"></div>
+      </div>
+
+      <div class="sim-result-box">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent-cyan);letter-spacing:0.04em;">实时估算目标月薪中位数</div>
+          <div class="sim-big-num" id="simEstSalary">-- K/月</div>
+          <div style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;" id="simEstRange">--</div>
+        </div>
+        <div class="sim-mini-grid">
+          <div class="sim-mini-card"><div style="font-size:11px;color:var(--text-muted);">预估年包 (含年终)</div><div style="font-size:17px;font-weight:800;margin-top:2px;" id="simEstAnnual">-- 万</div></div>
+          <div class="sim-mini-card"><div style="font-size:11px;color:var(--text-muted);">扣除成本月净留存</div><div style="font-size:17px;font-weight:800;margin-top:2px;color:var(--accent-emerald);" id="simEstNet">-- K</div></div>
+          <div class="sim-mini-card"><div style="font-size:11px;color:var(--text-muted);">同画像相似匹配岗</div><div style="font-size:17px;font-weight:800;margin-top:2px;" id="simEstMatch">-- 条</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">推荐下一步补齐的高溢价增值技能（点击直接加入测算）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="simRecoSkills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大软件技术（大专）高 ROI 突围赛道学习路线图 -->
+    <section>
+      <div class="sec-header">
+        <div class="sec-heading">软件技术（大专）四大高 ROI 突围赛道学习路线图</div>
+        <div class="sec-desc">精选大专开放率高、工程实践导向强、3–5 年薪资跃迁幅度最大的四条主攻方向</div>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15.5px;">路线 1 · 云计算与 DevOps 运维</strong><span class="pill-tag" style="background:rgba(16,185,129,0.16);color:var(--accent-emerald);">3–5 年中位 21.0K</span></div>
+          <div class="roadmap-step"><span class="step-num">1</span><div><strong>夯实底座</strong>：Linux 系统管理、Shell/Python 运维脚本、TCP/IP 网络排错与 Nginx 反向代理</div></div>
+          <div class="roadmap-step"><span class="step-num">2</span><div><strong>容器编排</strong>：Docker 镜像构建、Docker Compose 多服务编排、Kubernetes 核心部署与排障</div></div>
+          <div class="roadmap-step"><span class="step-num">3</span><div><strong>自动化作品</strong>：搭建 GitLab CI/CD + Prometheus/Grafana 监控告警实战平台写入简历</div></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15.5px;">路线 2 · AI 应用与 Agent 工程</strong><span class="pill-tag" style="background:rgba(167,139,250,0.16);color:var(--accent-violet);">3–5 年中位 23.5K</span></div>
+          <div class="roadmap-step"><span class="step-num">1</span><div><strong>工程语言</strong>：Python 异步编程、FastAPI 接口开发、PostgreSQL/Redis 与主流大模型 API 调用</div></div>
+          <div class="roadmap-step"><span class="step-num">2</span><div><strong>核心框架</strong>：Prompt 工程结构化输出、向量数据库（Milvus/Chroma）与企业知识库 RAG 检索增强</div></div>
+          <div class="roadmap-step"><span class="step-num">3</span><div><strong>Agent 作品</strong>：独立上线多工具调用 AI 智能体（含前端流式对话界面 + 评估日志）</div></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15.5px;">路线 3 · 自动化测试开发</strong><span class="pill-tag" style="background:rgba(59,130,246,0.16);color:var(--accent-cyan);">大专开放率 44%+</span></div>
+          <div class="roadmap-step"><span class="step-num">1</span><div><strong>测试基础</strong>：SQL 复杂联表校验、HTTP 抓包分析、Postman/Apifox 接口自动化断言</div></div>
+          <div class="roadmap-step"><span class="step-num">2</span><div><strong>代码自动化</strong>：Python + Pytest 框架封装 + Playwright 浏览器端到端 UI 自动化测试</div></div>
+          <div class="roadmap-step"><span class="step-num">3</span><div><strong>质量平台</strong>：JMeter/Locust 性能压测 + 定时回归测试报告平台，从功能测试跃迁测开</div></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15.5px;">路线 4 · Python / Web 全栈开发</strong><span class="pill-tag" style="background:rgba(245,158,11,0.16);color:var(--accent-amber);">3–5 年中位 18.0K</span></div>
+          <div class="roadmap-step"><span class="step-num">1</span><div><strong>前端交互</strong>：HTML5/CSS3、TypeScript、Vue3/React 组件化与 ECharts 数据可视化开发</div></div>
+          <div class="roadmap-step"><span class="step-num">2</span><div><strong>后端服务</strong>：Python FastAPI/Django RESTful 接口、JWT 鉴权、MySQL 索引优化与 Redis 缓存</div></div>
+          <div class="roadmap-step"><span class="step-num">3</span><div><strong>上线部署</strong>：完整前后端分离 SaaS/BI 系统 Docker 容器化公网部署（含 Git 规范提交）</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全量 5,927 条招聘明细检索与导出 -->
+    <section class="card">
+      <div class="sec-header" style="margin-bottom:12px;">
+        <div>
+          <div class="sec-heading">5,927 条清洗后招聘岗位明细检索器</div>
+          <div class="sec-desc" id="explorerCount">支持多关键词空格组合检索（例如：成都 大专 Python）并一键导出 CSV</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="jobSearch" class="ctrl-input" style="width:270px;" placeholder="输入城市 / 赛道 / 学历 / 技能关键词..." />
+          <select id="jobSort" class="ctrl-select">
+            <option value="sm_desc">按月薪从高到低</option>
+            <option value="cr_desc">按城市性价比从高到低</option>
+            <option value="ym_desc">按发布时间最新</option>
+          </select>
+          <button class="btn-ghost" onclick="PortalCommon.exportCSV(getExplorerRows(), '岗位明细检索结果.csv')">⬇ 导出检索 CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="tblJobs"></table></div>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--text-secondary);">
+        <span id="pagerInfo">第 1 页</span>
+        <button class="nav-btn" onclick="changePage(-1)">上一页</button>
+        <button class="nav-btn" onclick="changePage(1)">下一页</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const D = window.PORTAL_DATA;
+    const RAW_RECORDS = D.records;
+    let selectedSimSkills = new Set(['Python', 'Linux', 'Docker', 'SQL']);
+    let currentPage = 1;
+    const PAGE_SIZE = 12;
+
+    function initSimulator() {
+      document.getElementById('simCity').innerHTML = D.citiesList.map(c => `<option value="${c}" ${c === '成都' ? 'selected' : ''}>${c}</option>`).join('');
+      document.getElementById('simSkillPool').innerHTML = D.simSkills.map(sk =>
+        `<button type="button" class="skill-chip ${selectedSimSkills.has(sk) ? 'selected' : ''}" data-sk="${sk}" onclick="toggleSkill('${sk}', this)">${sk}</button>`
+      ).join('');
+      ['simCity','simEdu','simExp'].forEach(id => document.getElementById(id).addEventListener('change', computeSim));
+      computeSim();
+    }
+
+    function toggleSkill(sk, btn) {
+      if (selectedSimSkills.has(sk)) { selectedSimSkills.delete(sk); btn && btn.classList.remove('selected'); }
+      else { selectedSimSkills.add(sk); btn && btn.classList.add('selected'); }
+      computeSim();
+    }
+
+    function addRecoSkill(sk) {
+      selectedSimSkills.add(sk);
+      const chip = document.querySelector(`.skill-chip[data-sk="${CSS.escape(sk)}"]`);
+      if (chip) chip.classList.add('selected');
+      computeSim();
+    }
+
+    function computeSim() {
+      const city = document.getElementById('simCity').value;
+      const edu = document.getElementById('simEdu').value;
+      const exp = document.getElementById('simExp').value;
+      const mySkills = Array.from(selectedSimSkills);
+
+      let base = RAW_RECORDS.filter(r => r.ct === city && r.ex === exp && (edu === '大专' ? (r.ed === '大专' || r.ed === '不限') : r.ed === edu));
+      if (base.length < 15) base = RAW_RECORDS.filter(r => r.ct === city && r.ex === exp);
+      if (base.length < 15) base = RAW_RECORDS.filter(r => r.ct === city);
+
+      const cityMed = PortalCommon.median(RAW_RECORDS.filter(r => r.ct === city).map(r => r.sm));
+      const globalMed = PortalCommon.median(RAW_RECORDS.map(r => r.sm));
+      const lc = base.length ? base[0].lc : 4.2;
+      const baseSals = base.map(r => r.sm).sort((a, b) => a - b);
+      const baseP25 = PortalCommon.quantile(baseSals, 0.25);
+      const baseP50 = PortalCommon.quantile(baseSals, 0.50);
+      const baseP75 = PortalCommon.quantile(baseSals, 0.75);
+
+      let skillUplift = 0;
+      let hitJobs = base.length;
+      if (mySkills.length) {
+        const prems = mySkills.map(sk => {
+          const arr = RAW_RECORDS.filter(r => r.sk && r.sk.split(', ').includes(sk)).map(r => r.sm);
+          return arr.length >= 10 ? (PortalCommon.median(arr) - globalMed) : 0;
+        });
+        const pos = prems.filter(v => v > 0).sort((a, b) => b - a);
+        const topSum = pos.slice(0, 4).reduce((acc, v, i) => acc + v * Math.pow(0.55, i), 0);
+        skillUplift = Math.max(-0.5, Math.min(7.5, topSum * 0.42 + Math.min(1.6, mySkills.length * 0.22)));
+        hitJobs = base.filter(r => mySkills.some(s => r.sk && r.sk.split(', ').includes(s))).length || base.length;
+      }
+
+      const p25 = baseP25 + skillUplift * 0.82;
+      const p50 = baseP50 + skillUplift;
+      const p75 = baseP75 + skillUplift * 1.15;
+      const ann = p50 * 13.4 / 10;
+      const net = Math.max(0, p50 - lc);
+      const diffCity = (p50 - cityMed).toFixed(1);
+      const diffSign = Number(diffCity) >= 0 ? `+${diffCity}K` : `${diffCity}K`;
+
+      document.getElementById('simEstSalary').textContent = `${p50.toFixed(1)} K/月`;
+      document.getElementById('simEstRange').textContent = `定位基准 ${baseP50.toFixed(1)}K + 技能溢价 +${skillUplift.toFixed(1)}K ｜ 区间 ${p25.toFixed(1)}K–${p75.toFixed(1)}K（较${city}中位 ${diffSign}）`;
+      document.getElementById('simEstAnnual').textContent = `${ann.toFixed(1)} 万`;
+      document.getElementById('simEstNet').textContent = `${net.toFixed(1)} K`;
+      document.getElementById('simEstMatch').textContent = `${hitJobs} 条`;
+
+      const skStats = {};
+      RAW_RECORDS.forEach(r => { (r.sk ? r.sk.split(', ') : []).forEach(sk => { if (sk && !selectedSimSkills.has(sk)) (skStats[sk] = skStats[sk] || []).push(r.sm); }); });
+      const recos = Object.entries(skStats).filter(([, a]) => a.length >= 45).map(([sk, a]) => ({ sk, prem: (PortalCommon.median(a) - globalMed) * 0.45 })).filter(x => x.prem > 0.6).sort((a, b) => b.prem - a.prem).slice(0, 4);
+      document.getElementById('simRecoSkills').innerHTML = recos.length
+        ? recos.map(x => `<button type="button" class="reco-pill" onclick="addRecoSkill('${x.sk}')">+ ${x.sk}（预计 +${x.prem.toFixed(1)}K）</button>`).join('')
+        : '<span style="font-size:12px;color:var(--text-secondary);">当前技能组合已覆盖市场头部高溢价技能栈！</span>';
+    }
+
+    function getExplorerRows() {
+      const kw = (document.getElementById('jobSearch').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('jobSort').value;
+      let list = RAW_RECORDS;
+      if (kw) {
+        const terms = kw.split(/\s+/).filter(Boolean);
+        list = list.filter(r => terms.every(t => `${r.ct} ${r.rc} ${r.rg} ${r.ed} ${r.ex} ${r.sk}`.toLowerCase().includes(t)));
+      }
+      const copy = [...list];
+      if (sortBy === 'sm_desc') copy.sort((a, b) => b.sm - a.sm);
+      else if (sortBy === 'cr_desc') copy.sort((a, b) => b.cr - a.cr);
+      else copy.sort((a, b) => b.ym.localeCompare(a.ym));
+      return copy;
+    }
+
+    function renderExplorer() {
+      const list = getExplorerRows();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const slice = list.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+      document.getElementById('explorerCount').textContent = `当前检索命中 ${list.length.toLocaleString()} 条有效清洗记录`;
+      document.getElementById('pagerInfo').textContent = `第 ${currentPage} / ${totalPages} 页（共 ${list.length.toLocaleString()} 条）`;
+      document.getElementById('tblJobs').innerHTML =
+        '<thead><tr><th>月份</th><th>城市</th><th>赛道方向</th><th>月薪</th><th>年包</th><th>性价比</th><th>经验</th><th>学历</th><th>核心技能栈</th></tr></thead><tbody>' +
+        slice.map(r => `<tr><td style="color:var(--text-muted);">${r.ym}</td><td><strong>${r.ct}</strong></td><td>${r.rc}</td><td style="color:var(--accent-cyan);font-weight:700;">${r.sm}K</td><td>${r.an}万</td><td style="color:var(--accent-emerald);font-weight:700;">${r.cr}x</td><td>${r.ex}</td><td>${r.ed}</td><td style="color:var(--text-secondary);max-width:340px;">${r.sk}</td></tr>`).join('') + '</tbody>';
+    }
+
+    function changePage(d) { currentPage = Math.max(1, currentPage + d); renderExplorer(); }
+    document.getElementById('jobSearch').addEventListener('input', () => { currentPage = 1; renderExplorer(); });
+    document.getElementById('jobSort').addEventListener('change', () => { currentPage = 1; renderExplorer(); });
+
+    PortalCommon.mountChrome('career');
+    initSimulator();
+    renderExplorer();
+  </script>
+</body>
+</html>

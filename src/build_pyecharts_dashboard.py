@@ -2173,9 +2173,7 @@ def build_pyecharts_html_portal() -> None:
 """
 
     PYECHARTS_HTML_PATH.write_text(html, encoding="utf-8")
-    shutil.copy2(PYECHARTS_HTML_PATH, GITEE_PAGES_HTML_PATH)
-    print(f"[OK] 已生成升级版 Pyecharts 交互大屏: {PYECHARTS_HTML_PATH} ({PYECHARTS_HTML_PATH.stat().st_size / 1024:.1f} KB)")
-    print(f"[OK] 已同步 Gitee Pages 公网入口: {GITEE_PAGES_HTML_PATH}")
+    print(f"[OK] 已生成单文件备用 Pyecharts 交互大屏: {PYECHARTS_HTML_PATH} ({PYECHARTS_HTML_PATH.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

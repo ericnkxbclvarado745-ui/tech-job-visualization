@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" id="metaTheme" />
+  <title>18城科技生态与十大赛道专题 · 中国互联网与AI软件技术岗位可视化平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B1221'/%3E%3Crect x='13' y='34' width='9' height='18' rx='3' fill='%233B82F6'/%3E%3Crect x='27.5' y='22' width='9' height='30' rx='3' fill='url(%23g)'/%3E%3Crect x='42' y='12' width='9' height='40' rx='3' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <script src="./assets/echarts.min.js"></script>
+  <script src="./assets/china.js"></script>
+  <script src="./assets/echarts-wordcloud.min.js"></script>
+  <script src="./assets/portal_data.js"></script>
+  <script src="./assets/portal_common.js"></script>
+</head>
+<style>
+  .duel-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .vs-badge { padding:4px 12px; border-radius:999px; background:linear-gradient(135deg,#2563EB,#14B8A6); color:#FFF; font-weight:800; font-size:12px; }
+  .duel-metrics { display:grid; grid-template-columns:1fr; gap:10px; }
+  .duel-row { display:grid; grid-template-columns:1fr 120px 1fr; align-items:center; gap:10px; padding:10px 14px; border-radius:11px; background:var(--bg-input); border:1px solid var(--border-subtle); font-size:13px; }
+  .duel-left { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+  .duel-mid { text-align:center; font-size:11.5px; color:var(--text-muted); font-weight:600; }
+  .duel-right { text-align:left; font-weight:700; font-variant-numeric:tabular-nums; }
+  .win { color: var(--accent-emerald); }
+  .role-card { background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:15px; padding:16px 18px; box-shadow:var(--shadow-card); display:flex; flex-direction:column; gap:8px; }
+  .sk-mini { display:inline-block; padding:2px 8px; border-radius:6px; background:var(--bg-input); border:1px solid var(--border-subtle); font-size:11px; color:var(--text-secondary); margin:2px 4px 2px 0; }
+</style>
+<body>
+  <header id="siteNav"></header>
+
+  <main class="page-wrap">
+    <!-- 成都数字枢纽主题 Hero -->
+    <section class="visual-hero compact">
+      <img class="visual-hero-bg" src="./images/scene_chengdu_hub.jpg" alt="成都天府软件园数字经济枢纽夜景" />
+      <div class="hero-content">
+        <div class="eyebrow">空间地理与区域经济专题 · 全国 18 科技城市全景对比</div>
+        <h1>18 城科技生态与 <span>成都高性价比枢纽</span> 深度榜单</h1>
+        <p class="hero-lead">
+          一线城市名义月薪领先，但扣除房租与通勤成本后，以成都、杭州、武汉为代表的新一线城市展现出惊人的月净留存优势。
+          下方支持全国任意两城 6 维雷达实时 PK，并完整拆解十大软件技术赛道薪资带宽与核心技能栈。
+        </p>
+      </div>
+    </section>
+
+    <!-- 成都本地枢纽聚焦名片 -->
+    <section class="grid-5" id="chengduSpotlight"></section>
+
+    <!-- 城市双雄 PK 雷达对比器 -->
+    <section class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-heading">城市双雄 6 维雷达 PK 对比器</div>
+          <div class="sec-desc">默认对比「成都 vs 广州」，可任选全国 18 城直观评估名义月薪与扣除生活成本后的真实生活质量</div>
+        </div>
+        <div class="duel-bar" style="margin-bottom:0;">
+          <select id="cityA" class="ctrl-select"></select>
+          <span class="vs-badge">VS</span>
+          <select id="cityB" class="ctrl-select"></select>
+        </div>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div id="radarDuel" class="chart-box short"></div>
+        <div class="duel-metrics" id="duelTable"></div>
+      </div>
+    </section>
+
+    <!-- 18 城全维度可排序筛选榜单 -->
+    <section class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-heading">全国 18 座科技城市全维度排行榜</div>
+          <div class="sec-desc">按城市能级筛选，支持按中位月薪、扣除成本月净留存、薪资成本比、大专开放率即时排序</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="chip-btn active" onclick="filterCities('ALL', this)">全部 18 城</button>
+          <button class="chip-btn" onclick="filterCities('一线城市', this)">一线 (4)</button>
+          <button class="chip-btn" onclick="filterCities('新一线城市', this)">新一线 (10)</button>
+          <button class="chip-btn" onclick="filterCities('二线城市', this)">二线 (4)</button>
+          <select id="citySort" class="ctrl-select" onchange="renderCityTable()">
+            <option value="net_disposable">按月净留存排序</option>
+            <option value="cost_ratio">按薪资成本比排序</option>
+            <option value="median_salary">按中位月薪排序</option>
+            <option value="job_count">按招聘岗位数排序</option>
+            <option value="college_ratio_pct">按大专开放率排序</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="tblCities"></table></div>
+    </section>
+
+    <!-- 十大赛道全景深度百科 -->
+    <section>
+      <div class="sec-header">
+        <div class="sec-heading">十大软件技术赛道全景深度百科</div>
+        <div class="sec-desc">展示各赛道 P25–中位数–P75 真实薪资带宽、AI 属性、大专开放率与核心高频技术栈</div>
+      </div>
+      <div class="grid-2" id="roleCards"></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const D = window.PORTAL_DATA;
+    const CITIES = D.cities;
+    const ROLES = D.roles;
+    let activeTier = 'ALL';
+    let radarChart = null;
+
+    function renderChengduCard() {
+      const cd = CITIES.find(c => c.city === '成都') || CITIES[0];
+      const gz = CITIES.find(c => c.city === '广州') || CITIES[1];
+      document.getElementById('chengduSpotlight').innerHTML = `
+        <div class="kpi-card" style="--kpi-color:#14B8A6;"><div class="kpi-label">本地聚焦 · 成都招聘规模</div><div class="kpi-value">${cd.job_count} 岗</div><div class="kpi-sub">稳居全国第 5 · 西南第一大软件枢纽</div></div>
+        <div class="kpi-card" style="--kpi-color:#3B82F6;"><div class="kpi-label">成都中位月薪 / 年包</div><div class="kpi-value">${cd.median_salary.toFixed(1)}K</div><div class="kpi-sub">预估中位年包约 ${(cd.median_salary * 13.4 / 10).toFixed(1)} 万</div></div>
+        <div class="kpi-card" style="--kpi-color:#10B981;"><div class="kpi-label">成都扣除成本月净留存</div><div class="kpi-value">${cd.net_disposable.toFixed(2)}K</div><div class="kpi-sub">反超一线广州 (${gz.net_disposable.toFixed(2)}K)</div></div>
+        <div class="kpi-card" style="--kpi-color:#F59E0B;"><div class="kpi-label">成都薪资 / 生活成本比</div><div class="kpi-value">${cd.cost_ratio.toFixed(2)}x</div><div class="kpi-sub">月均参考生活成本仅 ${cd.living_cost_k}K</div></div>
+        <div class="kpi-card" style="--kpi-color:#A78BFA;"><div class="kpi-label">成都大专友好 / AI占比</div><div class="kpi-value">${cd.college_ratio_pct.toFixed(1)}%</div><div class="kpi-sub">AI 关联岗位占比 ${cd.ai_ratio_pct.toFixed(1)}%</div></div>
+      `;
+    }
+
+    function initDuel() {
+      const opts = CITIES.map(c => `<option value="${c.city}">${c.city}（${c.city_tier} · ${c.median_salary.toFixed(1)}K）</option>`).join('');
+      const selA = document.getElementById('cityA');
+      const selB = document.getElementById('cityB');
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = '成都';
+      selB.value = '广州';
+      selA.addEventListener('change', updateDuel);
+      selB.addEventListener('change', updateDuel);
+      radarChart = echarts.init(document.getElementById('radarDuel'));
+      updateDuel();
+    }
+
+    function updateDuel() {
+      const a = CITIES.find(c => c.city === document.getElementById('cityA').value);
+      const b = CITIES.find(c => c.city === document.getElementById('cityB').value);
+      if (!a || !b) return;
+      const t = PortalCommon.themeTokens();
+
+      radarChart.setOption({
+        tooltip: { backgroundColor: t.tooltipBg, borderColor: t.tooltipBorder, textStyle: { color: t.tooltipText } },
+        legend: { bottom: 0, textStyle: { color: t.axisLabel } },
+        radar: {
+          radius: '66%',
+          indicator: [
+            { name: '中位月薪(K)', max: 24 },
+            { name: '月净留存(K)', max: 16 },
+            { name: '性价比(倍)', max: 4.2 },
+            { name: '岗位规模', max: 900 },
+            { name: 'AI占比(%)', max: 55 },
+            { name: '大专友好(%)', max: 50 },
+          ],
+          axisName: { color: t.axisLabel, fontSize: 11.5 },
+          splitLine: { lineStyle: { color: t.splitLine } },
+          splitArea: { show: false },
+          axisLine: { lineStyle: { color: t.axisLine } },
+        },
+        series: [{
+          type: 'radar',
+          data: [
+            { name: a.city, value: [a.median_salary, a.net_disposable, a.cost_ratio, Math.min(900, a.job_count), a.ai_ratio_pct, a.college_ratio_pct], lineStyle: { color: '#14B8A6', width: 2.5 }, itemStyle: { color: '#14B8A6' }, areaStyle: { color: 'rgba(20,184,166,0.22)' } },
+            { name: b.city, value: [b.median_salary, b.net_disposable, b.cost_ratio, Math.min(900, b.job_count), b.ai_ratio_pct, b.college_ratio_pct], lineStyle: { color: '#3B82F6', width: 2.5 }, itemStyle: { color: '#3B82F6' }, areaStyle: { color: 'rgba(59,130,246,0.2)' } },
+          ],
+        }],
+      });
+
+      const rows = [
+        ['中位月薪', a.median_salary.toFixed(1) + 'K', b.median_salary.toFixed(1) + 'K', a.median_salary >= b.median_salary],
+        ['月参考生活成本 (低优)', a.living_cost_k.toFixed(2) + 'K', b.living_cost_k.toFixed(2) + 'K', a.living_cost_k <= b.living_cost_k],
+        ['扣除成本月净留存', a.net_disposable.toFixed(2) + 'K', b.net_disposable.toFixed(2) + 'K', a.net_disposable >= b.net_disposable],
+        ['薪资 / 成本性价比', a.cost_ratio.toFixed(2) + 'x', b.cost_ratio.toFixed(2) + 'x', a.cost_ratio >= b.cost_ratio],
+        ['岗位招聘规模', a.job_count + ' 个', b.job_count + ' 个', a.job_count >= b.job_count],
+        ['大专 / 不限开放率', a.college_ratio_pct.toFixed(1) + '%', b.college_ratio_pct.toFixed(1) + '%', a.college_ratio_pct >= b.college_ratio_pct],
+      ];
+      document.getElementById('duelTable').innerHTML =
+        `<div class="duel-row" style="background:transparent;border:none;padding:2px 14px;"><div class="duel-left" style="color:#14B8A6;font-size:15px;">${a.city}</div><div class="duel-mid">核心维度</div><div class="duel-right" style="color:#3B82F6;font-size:15px;">${b.city}</div></div>` +
+        rows.map(([label, va, vb, aWin]) =>
+          `<div class="duel-row"><div class="duel-left ${aWin ? 'win' : ''}">${va}</div><div class="duel-mid">${label}</div><div class="duel-right ${!aWin ? 'win' : ''}">${vb}</div></div>`
+        ).join('');
+    }
+
+    function filterCities(tier, btn) {
+      activeTier = tier;
+      document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCityTable();
+    }
+
+    function renderCityTable() {
+      const sortKey = document.getElementById('citySort').value;
+      const list = CITIES.filter(c => activeTier === 'ALL' || c.city_tier === activeTier)
+        .sort((a, b) => b[sortKey] - a[sortKey]);
+      document.getElementById('tblCities').innerHTML =
+        '<thead><tr><th>排名</th><th>城市</th><th>能级</th><th>岗位量</th><th>中位月薪</th><th>生活成本</th><th>月净留存</th><th>性价比</th><th>AI占比</th><th>大专开放率</th><th>高频热招技能</th></tr></thead><tbody>' +
+        list.map((c, i) => `<tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td><strong>${c.city}</strong>${c.city === '成都' ? ' <span class="pill-tag">本地枢纽</span>' : ''}</td>
+          <td style="color:var(--text-secondary);">${c.city_tier}</td>
+          <td>${c.job_count}</td>
+          <td style="color:var(--accent-cyan);font-weight:700;">${c.median_salary.toFixed(1)}K</td>
+          <td>${c.living_cost_k.toFixed(1)}K</td>
+          <td style="color:var(--accent-emerald);font-weight:700;">${c.net_disposable.toFixed(2)}K</td>
+          <td><strong>${c.cost_ratio.toFixed(2)}x</strong></td>
+          <td>${c.ai_ratio_pct.toFixed(1)}%</td>
+          <td>${c.college_ratio_pct.toFixed(1)}%</td>
+          <td>${c.top_skills.slice(0, 4).map(s => `<span class="sk-mini">${s}</span>`).join('')}</td>
+        </tr>`).join('') + '</tbody>';
+    }
+
+    function renderRoleCards() {
+      const sorted = [...ROLES].sort((a, b) => b.median_salary - a.median_salary);
+      document.getElementById('roleCards').innerHTML = sorted.map((r, idx) => `
+        <div class="role-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="pill-tag" style="margin-right:6px;">#${idx + 1} · ${r.role_group}</span>
+              <strong style="font-size:15.5px;">${r.role_category}</strong>
+            </div>
+            <strong style="font-size:18px;color:var(--accent-cyan);font-variant-numeric:tabular-nums;">${r.median_salary.toFixed(1)}K/月</strong>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);">
+            <span>薪资四分位：<strong>${r.p25_salary}K – ${r.p75_salary}K</strong></span>
+            <span>样本：<strong>${r.job_count} 岗</strong></span>
+            <span>大专开放率：<strong style="color:var(--accent-emerald);">${r.college_ratio_pct.toFixed(1)}%</strong></span>
+            <span>AI 相关：<strong style="color:var(--accent-violet);">${r.ai_ratio_pct.toFixed(1)}%</strong></span>
+          </div>
+          <div>${r.top_skills.map(s => `<span class="sk-mini">${s}</span>`).join('')}</div>
+        </div>
+      `).join('');
+    }
+
+    PortalCommon.mountChrome('cities', () => updateDuel());
+    renderChengduCard();
+    initDuel();
+    renderCityTable();
+    renderRoleCards();
+    window.addEventListener('resize', () => radarChart && radarChart.resize());
+  </script>
+</body>
+</html>

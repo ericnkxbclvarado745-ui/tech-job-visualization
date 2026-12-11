@@ -39,7 +39,8 @@ STREAMLIT_PORT = 8501
 STREAMLIT_URL = f"http://localhost:{STREAMLIT_PORT}"
 
 DELIVERABLES: dict[str, Path] = {
-    "pyecharts": BUNDLE / "01_交互式离线大屏_双击即看.html",
+    "pyecharts": BUNDLE / "01_完整多页面网站作品" / "index.html",
+    "pyecharts_single": BUNDLE / "01_交互式离线大屏_双击即看.html",
     "word_report": BUNDLE / "02_课程实践综合报告（含数据清洗与设计洞察）.docx",
     "pptx": BUNDLE / "03_答辩汇报演示文稿.pptx",
     "excel": BUNDLE / "04_数据集总表（原始vs清洗vs技能溢价）.xlsx",
@@ -1194,21 +1195,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         <div class="hero-card teal" onclick="openDeliverable('pyecharts')">
           <div class="hero-thumb">
-            <img src="/media/shots/06_Pyecharts%E7%A6%BB%E7%BA%BF%E5%A4%A7%E5%B1%8F_%E4%B8%AD%E5%9B%BD%E7%9C%81%E4%BB%BD%E5%9C%B0%E5%9B%BE%E4%B8%8E%E6%9C%88%E5%BA%A6%E8%B6%8B%E5%8A%BF.png" alt="Pyecharts 离线交互大屏实机效果" />
-            <span class="thumb-tag">OFFLINE · 零依赖秒开</span>
+            <img src="/media/shots/06_Pyecharts%E7%A6%BB%E7%BA%BF%E5%A4%A7%E5%B1%8F_%E4%B8%AD%E5%9B%BD%E7%9C%81%E4%BB%BD%E5%9C%B0%E5%9B%BE%E4%B8%8E%E6%9C%88%E5%BA%A6%E8%B6%8B%E5%8A%BF.png" alt="6 页多页面交互式网站实机效果" />
+            <span class="thumb-tag">6 页旗舰网站 · 离线秒开</span>
           </div>
           <div class="hero-body">
             <div>
               <div class="hero-top">
-                <span class="tag-chip teal">离线防翻车 · 公网同源</span>
+                <span class="tag-chip teal">6 独立页面 · 含 5 张原创图</span>
               </div>
-              <div class="hero-title">Pyecharts 离线交互大屏</div>
-              <div class="hero-desc">本地捆绑 ECharts 与中国地图，断网双击秒开，支持全局筛选联动、省份/赛道下钻与 82 技能词云。</div>
+              <div class="hero-title">多页面交互式 Web 门户网站</div>
+              <div class="hero-desc">首页 / 9图BI大屏 / 18城雷达PK / 大专模拟器 / 300DPI展厅 / 清洗审计 6 页畅通直达。</div>
             </div>
             <div class="hero-actions">
               <button class="cta-btn teal" onclick="event.stopPropagation(); openDeliverable('pyecharts')">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                <span>秒开离线交互大屏</span>
+                <span>打开 6 页交互式网站</span>
               </button>
             </div>
           </div>

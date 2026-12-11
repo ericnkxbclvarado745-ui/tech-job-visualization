@@ -15,7 +15,7 @@ echo   [0] 打开【图形界面总启动器】 (推荐：桌面卡片式按钮�
 echo.
 echo   --- 交互式看板演示 ---
 echo   [1] 启动 Streamlit 交互式 BI 主看板 (5页联动下钻 + 专科求职模拟器)
-echo   [2] 打开 Pyecharts 离线交互大屏 (零依赖断网秒开 · 7大类图表全覆盖)
+echo   [2] 打开 6 页旗舰多页面交互式网站 (含AI主题图/9图BI大屏/18城雷达PK/模拟器)
 echo.
 echo   --- 老师阅卷成品直达 ---
 echo   [3] 打开 12 页高清答辩汇报 PPT
@@ -60,8 +60,8 @@ pause
 goto :MENU
 
 :PYECHARTS
-echo 正在打开 Pyecharts 离线交互大屏...
-start "" "01_老师阅卷_作品成品与文档\01_交互式离线大屏_双击即看.html"
+echo 正在打开 6 页旗舰多页面交互式网站...
+start "" "01_老师阅卷_作品成品与文档\01_完整多页面网站作品\index.html"
 goto :MENU
 
 :PPTX

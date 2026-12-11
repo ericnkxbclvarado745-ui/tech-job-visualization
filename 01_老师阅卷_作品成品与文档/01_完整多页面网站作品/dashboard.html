@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" id="metaTheme" />
+  <title>交互 BI 数据大屏 · 中国互联网与AI软件技术岗位可视化平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B1221'/%3E%3Crect x='13' y='34' width='9' height='18' rx='3' fill='%233B82F6'/%3E%3Crect x='27.5' y='22' width='9' height='30' rx='3' fill='url(%23g)'/%3E%3Crect x='42' y='12' width='9' height='40' rx='3' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <script src="./assets/echarts.min.js"></script>
+  <script src="./assets/china.js"></script>
+  <script src="./assets/echarts-wordcloud.min.js"></script>
+  <script src="./assets/portal_data.js"></script>
+  <script src="./assets/portal_common.js"></script>
+</head>
+<style>
+  .control-panel { display:flex; flex-direction:column; gap:12px; }
+  .preset-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px solid var(--border-subtle); }
+  .preset-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .filter-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .filter-group { display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--text-secondary); }
+  .drill-banner {
+    background: linear-gradient(90deg, rgba(59,130,246,0.14), rgba(20,184,166,0.12));
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 13px; padding: 11px 16px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--text-secondary);
+  }
+  .drill-banner strong { color: var(--accent-cyan); }
+  html[data-theme="light"] .drill-banner strong { color: var(--accent-blue); }
+  .tabs-wrap { display:flex; align-items:center; gap:6px; padding:6px; border-radius:14px; background:var(--bg-surface); border:1px solid var(--border-subtle); box-shadow:var(--shadow-card); overflow-x:auto; }
+  .tab-btn { padding:9px 16px; border-radius:10px; border:1px solid transparent; background:transparent; color:var(--text-secondary); font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; transition:all 0.18s ease; }
+  .tab-btn:hover:not(.active) { background:rgba(148,163,184,0.1); color:var(--text-primary); }
+  .tab-btn.active { background:linear-gradient(135deg,#2563EB,#3B82F6); color:#FFF; box-shadow:0 8px 20px -6px rgba(59,130,246,0.65); }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .insight-card { background:var(--bg-input); border:1px solid var(--border-subtle); border-left:3px solid var(--ins-accent,#14B8A6); border-radius:12px; padding:14px 16px; }
+  .insight-tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; margin-bottom:7px; background:var(--ins-tint,rgba(20,184,166,0.16)); color:var(--ins-accent,#14B8A6); }
+  .insight-card h4 { font-size:14px; margin-bottom:5px; }
+  .insight-card p { font-size:12.5px; color:var(--text-secondary); }
+</style>
+<body>
+  <header id="siteNav"></header>
+
+  <main class="page-wrap">
+    <!-- 场景预设与多维筛选 -->
+    <section class="card control-panel">
+      <div class="preset-row">
+        <div class="preset-group">
+          <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-right:4px;">一键演示场景</span>
+          <button class="chip-btn active" data-preset="all" onclick="applyPreset('all', this)">全国全量视角 (5,927)</button>
+          <button class="chip-btn" data-preset="chengdu" onclick="applyPreset('chengdu', this)">聚焦本地 · 四川/成都</button>
+          <button class="chip-btn" data-preset="college" onclick="applyPreset('college', this)">软件技术(大专)突围</button>
+          <button class="chip-btn" data-preset="ai2026" onclick="applyPreset('ai2026', this)">2026 AI与数据智能爆发</button>
+          <button class="chip-btn" data-preset="newtier1" onclick="applyPreset('newtier1', this)">新一线高性价比阵营</button>
+        </div>
+        <button class="btn-ghost" onclick="PortalCommon.exportCSV(currentFiltered, 'BI大屏筛选明细_' + currentFiltered.length + '条.csv')">⬇ 导出当前筛选 CSV</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-group"><label for="fYear">年份</label><select id="fYear" class="ctrl-select"><option value="ALL">全部年份 (2024–2026)</option><option value="2024">2024 年</option><option value="2025">2025 年</option><option value="2026">2026 年</option></select></div>
+        <div class="filter-group"><label for="fTier">城市能级</label><select id="fTier" class="ctrl-select"><option value="ALL">全部城市能级</option><option value="一线城市">一线城市 (北上广深)</option><option value="新一线城市">新一线城市</option><option value="二线城市">二线软件城市</option></select></div>
+        <div class="filter-group"><label for="fEdu">学历门槛</label><select id="fEdu" class="ctrl-select"><option value="ALL">全部学历</option><option value="COLLEGE">大专 / 不限 (软件技术重点)</option><option value="本科">本科</option><option value="GRAD">硕士 / 博士</option></select></div>
+        <div class="filter-group"><label for="fGroup">技术大类</label><select id="fGroup" class="ctrl-select"><option value="ALL">全部三大技术群</option><option value="AI与数据智能">AI与数据智能</option><option value="应用与工程研发">应用与工程研发</option><option value="质量运维与安全">质量运维与安全</option></select></div>
+        <button class="btn-ghost" id="btnReset" style="margin-left:auto;">重置全部筛选</button>
+      </div>
+    </section>
+
+    <!-- 5 维动态 KPI -->
+    <section class="grid-5">
+      <div class="kpi-card" style="--kpi-color:#3B82F6;"><div class="kpi-label">当前匹配岗位量</div><div class="kpi-value" id="kpiTotal">5,927</div><div class="kpi-sub">原始 6,398 条清洗保留 92.6%</div></div>
+      <div class="kpi-card" style="--kpi-color:#14B8A6;"><div class="kpi-label">月薪中位数 / 均值</div><div class="kpi-value" id="kpiSalary">17.0K</div><div class="kpi-sub" id="kpiSalarySub">均值 19.3K（右偏分布）</div></div>
+      <div class="kpi-card" style="--kpi-color:#A78BFA;"><div class="kpi-label">AI 相关技术岗占比</div><div class="kpi-value" id="kpiAI">40.5%</div><div class="kpi-sub">含大模型 / Agent / RAG 工具链</div></div>
+      <div class="kpi-card" style="--kpi-color:#F59E0B;"><div class="kpi-label">大专/不限学历开放率</div><div class="kpi-value" id="kpiCollege">33.7%</div><div class="kpi-sub">软件技术专科生核心机会</div></div>
+      <div class="kpi-card" style="--kpi-color:#10B981;"><div class="kpi-label">估算中位年包 / 净留存</div><div class="kpi-value" id="kpiAnnual">21.4万</div><div class="kpi-sub" id="kpiNetSub">月净留存 11.2K</div></div>
+    </section>
+
+    <section class="drill-banner">
+      <div id="drillText"><strong>三向点击下钻已就绪：</strong>点击「中国地图省份」、「十大赛道柱条」或「技能词云 / 溢价柱条」可全页联动聚焦。</div>
+      <button class="btn-ghost" id="btnClearDrill" style="display:none;">返回全国 / 全赛道视图</button>
+    </section>
+
+    <nav class="tabs-wrap">
+      <button class="tab-btn active" data-tab="t1">① 地理空间与时序趋势</button>
+      <button class="tab-btn" data-tab="t2">② 赛道比较、经验分布与性价比四象限</button>
+      <button class="tab-btn" data-tab="t3">③ 三级旭日层级、82 技能词云与溢价榜</button>
+    </nav>
+
+    <section id="t1" class="tab-panel active">
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card"><div id="chartMap" class="chart-box tall"></div></div>
+        <div class="card"><div id="chartTrend" class="chart-box tall"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">实时动态决策洞察（随筛选条件与点击下钻自动计算）</div>
+        <div class="card-sub">完整呼应「18 城专题」与「大专求职决策模拟器」，将图表语言翻译为可执行的行动建议</div>
+        <div class="grid-2" id="dynamicInsights"></div>
+      </div>
+    </section>
+
+    <section id="t2" class="tab-panel">
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card"><div id="chartRoleBar" class="chart-box tall"></div></div>
+        <div class="card"><div id="chartExpBox" class="chart-box tall"></div></div>
+      </div>
+      <div class="card"><div id="chartCityScatter" class="chart-box"></div></div>
+    </section>
+
+    <section id="t3" class="tab-panel">
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card"><div id="chartSunburst" class="chart-box tall"></div></div>
+        <div class="card"><div id="chartWordcloud" class="chart-box tall"></div></div>
+      </div>
+      <div class="card"><div id="chartSkillPrem" class="chart-box"></div></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    const D = window.PORTAL_DATA;
+    const RAW_RECORDS = D.records;
+    const INIT_OPTIONS = D.initOptions;
+    const charts = {};
+    let drillFilter = { type: null, value: null };
+    let currentFiltered = RAW_RECORDS;
+
+    function applyChartTheme() {
+      const t = PortalCommon.themeTokens();
+      const baseTooltip = { backgroundColor: t.tooltipBg, borderColor: t.tooltipBorder, borderWidth: 1, textStyle: { color: t.tooltipText, fontSize: 12.5 } };
+      const titlePatch = { textStyle: { color: t.title }, subtextStyle: { color: t.sub } };
+      const legendPatch = { textStyle: { color: t.axisLabel } };
+      const axisPatch = { nameTextStyle: { color: t.axis }, axisLabel: { color: t.axisLabel }, axisLine: { lineStyle: { color: t.axisLine } }, splitLine: { lineStyle: { color: t.splitLine } } };
+
+      charts.map.setOption({ title: titlePatch, tooltip: baseTooltip, visualMap: { inRange: { color: t.mapRange }, textStyle: { color: t.axis } }, series: [{ itemStyle: { areaColor: t.mapArea, borderColor: t.mapBorder } }] });
+      charts.trend.setOption({ title: titlePatch, tooltip: baseTooltip, legend: legendPatch, xAxis: [axisPatch], yAxis: [axisPatch] });
+      charts.roleBar.setOption({ title: titlePatch, tooltip: baseTooltip, legend: legendPatch, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }], series: [{ label: { color: t.title } }, {}] });
+      charts.expBox.setOption({ title: titlePatch, tooltip: baseTooltip, xAxis: [axisPatch], yAxis: [axisPatch] });
+      charts.cityScatter.setOption({ title: titlePatch, tooltip: baseTooltip, legend: legendPatch, xAxis: [axisPatch], yAxis: [axisPatch], series: [{ label: { color: t.title } }, { label: { color: t.title } }, { label: { color: t.title } }] });
+      charts.sunburst.setOption({ title: titlePatch, tooltip: baseTooltip, series: [{ levels: [{}, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }] }] });
+      charts.wordcloud.setOption({ title: titlePatch, tooltip: baseTooltip, series: [{ textStyle: { fontFamily: 'Microsoft YaHei UI', fontWeight: 'bold', color: () => t.wcColors[Math.floor(Math.random() * t.wcColors.length)] } }] });
+      charts.skillPrem.setOption({ title: titlePatch, tooltip: baseTooltip, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
+    }
+
+    function initDashboard() {
+      charts.map = echarts.init(document.getElementById('chartMap'));
+      charts.trend = echarts.init(document.getElementById('chartTrend'));
+      charts.roleBar = echarts.init(document.getElementById('chartRoleBar'));
+      charts.expBox = echarts.init(document.getElementById('chartExpBox'));
+      charts.cityScatter = echarts.init(document.getElementById('chartCityScatter'));
+      charts.sunburst = echarts.init(document.getElementById('chartSunburst'));
+      charts.wordcloud = echarts.init(document.getElementById('chartWordcloud'));
+      charts.skillPrem = echarts.init(document.getElementById('chartSkillPrem'));
+
+      const mapOpt = structuredClone(INIT_OPTIONS.map);
+      mapOpt.tooltip.formatter = (p) => (!p.data || !p.data.cnt) ? `<strong>${p.name}</strong><br/>暂无采样岗位` :
+        `<div style="font-weight:700;margin-bottom:4px;">${p.name}（点击下钻）</div>中位月薪：<strong>${p.value}K/月</strong><br/>匹配岗位：<strong>${p.data.cnt} 个</strong><br/>薪资成本比：<strong>${p.data.cr}x</strong>`;
+      charts.map.setOption(mapOpt);
+
+      const trendOpt = structuredClone(INIT_OPTIONS.trend);
+      if (trendOpt.series && trendOpt.series[0]) {
+        trendOpt.series[0].areaStyle = { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(20,184,166,0.28)' }, { offset: 1, color: 'rgba(20,184,166,0.01)' }]) };
+      }
+      charts.trend.setOption(trendOpt);
+      charts.roleBar.setOption(structuredClone(INIT_OPTIONS.roleBar));
+      charts.expBox.setOption(structuredClone(INIT_OPTIONS.expBox));
+
+      const scOpt = structuredClone(INIT_OPTIONS.cityScatter);
+      scOpt.tooltip.formatter = (p) => `<div style="font-weight:700;margin-bottom:4px;">${p.name}（${p.seriesName}）</div>月生活成本：<strong>${p.value[0]}K</strong><br/>中位月薪：<strong>${p.value[1]}K</strong><br/>岗位规模：<strong>${p.value[2]} 个</strong><br/>薪资成本比：<strong>${p.value[3]}x</strong>`;
+      scOpt.series.forEach(s => { s.symbolSize = (val) => Math.max(15, Math.min(44, Math.sqrt(val[2]) * 1.45)); });
+      charts.cityScatter.setOption(scOpt);
+
+      charts.sunburst.setOption(structuredClone(INIT_OPTIONS.sunburst));
+      charts.wordcloud.setOption(structuredClone(INIT_OPTIONS.wordcloud));
+      charts.skillPrem.setOption(structuredClone(INIT_OPTIONS.skillPrem));
+
+      charts.map.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'prov', value: p.name }; clearPresets(); updateAll(); });
+      charts.roleBar.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'role', value: p.name }; clearPresets(); updateAll(); });
+      charts.wordcloud.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'skill', value: p.name }; clearPresets(); updateAll(); });
+      charts.skillPrem.on('click', (p) => { if (!p.name) return; drillFilter = { type: 'skill', value: p.name }; clearPresets(); updateAll(); });
+
+      applyChartTheme();
+      updateAll();
+    }
+
+    function clearPresets() { document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active')); }
+    function applyPreset(name, btn) {
+      clearPresets();
+      if (btn) btn.classList.add('active');
+      ['fYear','fTier','fEdu','fGroup'].forEach(id => document.getElementById(id).value = 'ALL');
+      drillFilter = { type: null, value: null };
+      if (name === 'chengdu') drillFilter = { type: 'prov', value: '四川' };
+      else if (name === 'college') document.getElementById('fEdu').value = 'COLLEGE';
+      else if (name === 'ai2026') { document.getElementById('fYear').value = '2026'; document.getElementById('fGroup').value = 'AI与数据智能'; }
+      else if (name === 'newtier1') document.getElementById('fTier').value = '新一线城市';
+      updateAll();
+    }
+
+    function getFiltered() {
+      const yr = document.getElementById('fYear').value;
+      const tier = document.getElementById('fTier').value;
+      const edu = document.getElementById('fEdu').value;
+      const grp = document.getElementById('fGroup').value;
+      return RAW_RECORDS.filter(r => {
+        if (yr !== 'ALL' && String(r.y) !== yr) return false;
+        if (tier !== 'ALL' && r.tr !== tier) return false;
+        if (edu === 'COLLEGE' && !(r.ed === '大专' || r.ed === '不限')) return false;
+        else if (edu === 'GRAD' && !(r.ed === '硕士' || r.ed === '博士')) return false;
+        else if (edu !== 'ALL' && edu !== 'COLLEGE' && edu !== 'GRAD' && r.ed !== edu) return false;
+        if (grp !== 'ALL' && r.rg !== grp) return false;
+        if (drillFilter.type === 'prov' && r.pv !== drillFilter.value) return false;
+        if (drillFilter.type === 'role' && r.rc !== drillFilter.value) return false;
+        if (drillFilter.type === 'skill' && !r.sk.split(', ').includes(drillFilter.value)) return false;
+        return true;
+      });
+    }
+
+    function updateAll() {
+      const rows = getFiltered();
+      currentFiltered = rows;
+      const sals = rows.map(r => r.sm);
+      const med = PortalCommon.median(sals);
+      const avg = PortalCommon.mean(sals);
+      const aiPct = rows.length ? rows.filter(r => r.ai).length / rows.length * 100 : 0;
+      const colPct = rows.length ? rows.filter(r => r.cf).length / rows.length * 100 : 0;
+      const ann = PortalCommon.median(rows.map(r => r.an));
+      const net = PortalCommon.median(rows.map(r => r.nt));
+
+      document.getElementById('kpiTotal').textContent = rows.length.toLocaleString();
+      document.getElementById('kpiSalary').textContent = med.toFixed(1) + 'K';
+      document.getElementById('kpiSalarySub').textContent = `均值 ${avg.toFixed(1)}K（右偏长尾分布）`;
+      document.getElementById('kpiAI').textContent = aiPct.toFixed(1) + '%';
+      document.getElementById('kpiCollege').textContent = colPct.toFixed(1) + '%';
+      document.getElementById('kpiAnnual').textContent = ann.toFixed(1) + '万';
+      document.getElementById('kpiNetSub').textContent = `扣除生活成本月净留存 ${net.toFixed(1)}K`;
+
+      const clearBtn = document.getElementById('btnClearDrill');
+      const drillTxt = document.getElementById('drillText');
+      if (drillFilter.type) {
+        clearBtn.style.display = 'inline-block';
+        const kind = { prov: '省份', role: '赛道', skill: '技能标签' }[drillFilter.type];
+        drillTxt.innerHTML = `<strong>已下钻聚焦至 ${kind}【${drillFilter.value}】：</strong>匹配 ${rows.length.toLocaleString()} 条岗位，中位月薪 ${med.toFixed(1)}K，AI占比 ${aiPct.toFixed(1)}%，大专友好占比 ${colPct.toFixed(1)}%。`;
+      } else {
+        clearBtn.style.display = 'none';
+        drillTxt.innerHTML = '<strong>三向点击下钻已就绪：</strong>点击「中国地图省份」、「十大赛道柱条」或「技能词云 / 溢价柱条」可全页联动聚焦。';
+      }
+
+      const provMap = {};
+      rows.forEach(r => { (provMap[r.pv] = provMap[r.pv] || []).push(r); });
+      charts.map.setOption({ series: [{ data: Object.entries(provMap).map(([k, arr]) => ({ name: k, value: Number(PortalCommon.median(arr.map(x => x.sm)).toFixed(1)), cnt: arr.length, cr: Number(PortalCommon.median(arr.map(x => x.cr)).toFixed(2)) })) }] });
+
+      const months = Array.from(new Set(RAW_RECORDS.map(r => r.ym))).sort();
+      const groups = ['AI与数据智能', '应用与工程研发', '质量运维与安全'];
+      charts.trend.setOption({ xAxis: [{ data: months }], series: groups.map(g => { const cm = {}; rows.filter(r => r.rg === g).forEach(r => { cm[r.ym] = (cm[r.ym] || 0) + 1; }); return { name: g, data: months.map(m => cm[m] || 0) }; }) });
+
+      const rg = {};
+      rows.forEach(r => { (rg[r.rc] = rg[r.rc] || []).push(r.sm); });
+      const rArr = Object.entries(rg).map(([k, v]) => ({ role: k, med: Number(PortalCommon.median(v).toFixed(1)), avg: Number(PortalCommon.mean(v).toFixed(1)) })).sort((a, b) => a.med - b.med);
+      charts.roleBar.setOption({ yAxis: [{ data: rArr.map(x => x.role) }], series: [{ name: '中位月薪(K)', data: rArr.map(x => x.med) }, { name: '平均月薪(K)', data: rArr.map(x => x.avg) }] });
+
+      const expOrder = ['应届/在校', '1年以内', '1-3年', '3-5年', '5-10年', '10年以上'];
+      charts.expBox.setOption({ xAxis: [{ data: expOrder }], series: [{ data: expOrder.map(e => { const arr = rows.filter(r => r.ex === e).map(r => r.sm).sort((a, b) => a - b); return arr.length ? [arr[0], PortalCommon.quantile(arr, 0.25), PortalCommon.quantile(arr, 0.5), PortalCommon.quantile(arr, 0.75), arr[arr.length - 1]].map(v => Number(v.toFixed(1))) : [0,0,0,0,0]; }) }] });
+
+      const tiers = ['一线城市', '新一线城市', '二线城市'];
+      charts.cityScatter.setOption({ series: tiers.map(t => { const cm = {}; rows.filter(r => r.tr === t).forEach(r => { (cm[r.ct] = cm[r.ct] || []).push(r); }); return { name: t, data: Object.entries(cm).map(([c, arr]) => ({ name: c, value: [arr[0].lc, Number(PortalCommon.median(arr.map(x => x.sm)).toFixed(1)), arr.length, Number(PortalCommon.median(arr.map(x => x.cr)).toFixed(2))] })) }; }) });
+
+      const skMap = {};
+      rows.forEach(r => { if (!r.sk) return; r.sk.split(', ').forEach(sk => { if (sk) (skMap[sk] = skMap[sk] || []).push(r.sm); }); });
+      const skArr = Object.entries(skMap).map(([k, v]) => ({ name: k, value: v.length, prem: Number((PortalCommon.median(v) - med).toFixed(1)) }));
+      charts.wordcloud.setOption({ series: [{ data: [...skArr].sort((a, b) => b.value - a.value).slice(0, 62) }] });
+      const minSk = Math.max(5, Math.floor(rows.length * 0.012));
+      const topPrem = skArr.filter(x => x.value >= minSk).sort((a, b) => b.prem - a.prem).slice(0, 12).reverse();
+      charts.skillPrem.setOption({ yAxis: [{ data: topPrem.map(x => x.name) }], series: [{ data: topPrem.map(x => x.prem) }] });
+
+      const insBox = document.getElementById('dynamicInsights');
+      if (rows.length < 5) {
+        insBox.innerHTML = '<div class="insight-card"><h4>当前筛选样本较少</h4><p>请放宽筛选或重置下钻。</p></div>';
+        return;
+      }
+      const topRole = rArr[rArr.length - 1];
+      const byCity = {};
+      rows.forEach(r => { (byCity[r.ct] = byCity[r.ct] || []).push(r); });
+      const bestCity = Object.entries(byCity).filter(([, a]) => a.length >= 5).map(([k, a]) => [k, PortalCommon.median(a.map(x => x.cr)), PortalCommon.median(a.map(x => x.sm)), a.length]).sort((a, b) => b[1] - a[1])[0];
+      insBox.innerHTML = `
+        <div class="insight-card" style="--ins-accent:#14B8A6;--ins-tint:rgba(20,184,166,0.16);"><span class="insight-tag">薪酬结构洞察</span><h4>「${topRole.role}」中位月薪 ${topRole.med}K 领跑当前切片</h4><p>匹配 ${rows.length.toLocaleString()} 个岗位，全切片中位月薪 ${med.toFixed(1)}K、均值 ${avg.toFixed(1)}K，中位数更能反映真实从业者水位。</p></div>
+        <div class="insight-card" style="--ins-accent:#3B82F6;--ins-tint:rgba(59,130,246,0.16);"><span class="insight-tag">城市性价比优选</span><h4>${bestCity ? `「${bestCity[0]}」薪资/成本比达 ${bestCity[1].toFixed(2)}x` : '多城梯度显著'}</h4><p>${bestCity ? `中位月薪 ${bestCity[2].toFixed(1)}K（样本 ${bestCity[3]} 条），扣除生活成本净留存优势突出。` : '建议扩大城市范围对比一线与新一线性价比。'}</p></div>
+        <div class="insight-card" style="--ins-accent:#A78BFA;--ins-tint:rgba(167,139,250,0.16);"><span class="insight-tag">AI 技术渗透趋势</span><h4>AI 相关岗位占比已达 ${aiPct.toFixed(1)}%</h4><p>RAG 检索增强、Agent 编排与 Python AI 工程化正成为常规业务研发核心增量技能。</p></div>
+        <div class="insight-card" style="--ins-accent:#F59E0B;--ins-tint:rgba(245,158,11,0.16);"><span class="insight-tag">软件技术专科建议</span><h4>大专/不限开放占比 ${colPct.toFixed(1)}%</h4><p>推荐结合「<a href="./career.html" style="color:var(--accent-cyan);text-decoration:underline;">大专求职模拟器</a>」精准锁定 DevOps、测试开发与 AI 应用工程赛道。</p></div>
+      `;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        setTimeout(() => Object.values(charts).forEach(c => c.resize()), 60);
+      });
+    });
+    ['fYear','fTier','fEdu','fGroup'].forEach(id => document.getElementById(id).addEventListener('change', () => { clearPresets(); updateAll(); }));
+    document.getElementById('btnReset').addEventListener('click', () => applyPreset('all', document.querySelector('.chip-btn[data-preset="all"]')));
+    document.getElementById('btnClearDrill').addEventListener('click', () => { drillFilter = { type: null, value: null }; updateAll(); });
+    window.addEventListener('resize', () => Object.values(charts).forEach(c => c.resize()));
+
+    PortalCommon.mountChrome('dashboard', () => applyChartTheme());
+    initDashboard();
+  </script>
+</body>
+</html>
