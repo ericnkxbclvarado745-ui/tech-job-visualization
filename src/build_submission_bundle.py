@@ -412,8 +412,8 @@ def build_comprehensive_word_report(out_path: Path) -> None:
 
     _add_para(
         doc,
-        "项目全流程使用 Playwright 驱动 Edge 无头浏览器完成桌面端（1440×920）与移动端（390×844）双端自动化端到端验收（零 JS 控制台报错、零破图、零横向溢出），并在 Git 仓库保留了十余次规范语义化分阶段版本迭代记录，支持一键推送 Gitee 与公网 Pages 部署。",
-        bold_prefix="质量验证与版本管理：",
+        "项目全流程使用 Playwright 驱动 Edge 无头浏览器完成桌面端（1440×920）与移动端（390×844）双端自动化端到端验收（零 JS 控制台报错、零破图、零横向溢出）。完整工程源码与 14 次规范语义化分阶段版本迭代记录已提交至公开 GitHub 仓库（https://github.com/ericnkxbclvarado745-ui/tech-job-visualization），并通过 GitHub Pages 发布公网交互网站（https://ericnkxbclvarado745-ui.github.io/tech-job-visualization/），支持电脑与手机扫码免环境在线查阅。",
+        bold_prefix="质量验证、公网部署与版本管理：",
     )
 
     doc.save(str(out_path))
@@ -652,6 +652,12 @@ def assemble_teacher_bundle() -> None:
   天府新区通用航空职业学院 ·《数据可视化（CC010067）》期末实践作品
   作品名称：中国互联网与 AI 软件技术岗位招聘薪资及技能图谱可视化分析系统
 ========================================================================
+
+【公网在线访问与源码版本记录（进阶要求③直验）】
+  - 公网 6 页旗舰交互网站（手机/电脑免环境直开）：
+    https://ericnkxbclvarado745-ui.github.io/tech-job-visualization/
+  - GitHub 公开源码仓库（含完整 14 次语义化版本迭代记录）：
+    https://github.com/ericnkxbclvarado745-ui/tech-job-visualization
 
 【老师阅卷快速导览】本文件夹已集中归档全部可直接查验的最终成品：
 

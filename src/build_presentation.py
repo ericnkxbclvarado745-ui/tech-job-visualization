@@ -18,7 +18,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 from src.analytics import compute_kpi_summary, load_cleaned_data
-from src.config import CHARTS_DIR, PPTX_OUTPUT_PATH, SCREENSHOTS_DIR
+from src.config import CHARTS_DIR, DOCS_DIR, PPTX_OUTPUT_PATH, SCREENSHOTS_DIR
 
 # =============================================================================
 # 统一视觉色板（与 Streamlit / Pyecharts 看板 100% 保持同源）
@@ -441,30 +441,55 @@ def build_defense_pptx() -> None:
     ], font_size=11.4, space_after=5)
 
     # =========================================================================
-    # Slide 12: 总结与致谢页
+    # Slide 12: 总结、公网在线直达二维码与致谢页
     # =========================================================================
     s12 = prs.slides.add_slide(blank)
     _set_bg(s12, C_NAVY)
     _add_rect(s12, 0, 0, 13.333, 0.16, C_TEAL)
-    _add_textbox(s12, 0.9, 1.72, 11.5, 0.85, "感 谢 聆 听  ·  敬 请 指 正", font_size=38, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
-    _add_textbox(s12, 1.5, 2.78, 10.3, 0.65, "用真实可追溯的数据，为软件技术专业学子的职业选择点亮量化罗盘", font_size=16, color=RGBColor(148, 163, 184), align=PP_ALIGN.CENTER)
+    _add_textbox(s12, 0.9, 0.68, 11.5, 0.80, "感 谢 聆 听  ·  敬 请 指 正", font_size=36, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
+    _add_textbox(s12, 1.5, 1.56, 10.3, 0.48, "用真实可追溯的数据，为软件技术专业学子的职业选择点亮量化罗盘", font_size=15, color=RGBColor(148, 163, 184), align=PP_ALIGN.CENTER)
 
     summary_pills = [
         ("数据可追溯", "6,398 → 5,927 条\n缺失归零 · JSON 审计"),
         ("图表全覆盖", "7 大类型 · 11 交互图\n6 张 300DPI 出版图"),
         ("多页双引擎", "Streamlit 主看板\n6 页暗/亮双主题网站"),
-        ("工程可交付", "HiDPI 总控启动器\n多阶段 Git + 移动端适配"),
+        ("公网可直验", "GitHub 源码迭代\n公网 Pages 扫码直达"),
     ]
     for i, (ph, pb) in enumerate(summary_pills):
         x0 = 1.15 + i * 2.82
-        _add_rect(s12, x0, 3.92, 2.55, 1.45, RGBColor(30, 41, 59), C_TEAL, radius=True)
-        _add_textbox(s12, x0 + 0.15, 4.10, 2.25, 0.36, ph, font_size=14, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
-        _add_textbox(s12, x0 + 0.15, 4.54, 2.25, 0.65, pb, font_size=11.5, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.35)
+        _add_rect(s12, x0, 2.24, 2.55, 1.38, RGBColor(30, 41, 59), C_TEAL, radius=True)
+        _add_textbox(s12, x0 + 0.15, 2.38, 2.25, 0.34, ph, font_size=13.5, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
+        _add_textbox(s12, x0 + 0.15, 2.78, 2.25, 0.68, pb, font_size=11.0, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.32)
+
+    # 公网在线访问 & GitHub 源码仓库 + 二维码卡片
+    public_url = "https://ericnkxbclvarado745-ui.github.io/tech-job-visualization/"
+    repo_url = "https://github.com/ericnkxbclvarado745-ui/tech-job-visualization"
+    _add_rect(s12, 1.15, 3.92, 11.01, 2.15, RGBColor(30, 41, 59), RGBColor(56, 189, 248), radius=True)
+    _add_rect(s12, 1.15, 3.92, 0.12, 2.15, RGBColor(56, 189, 248))
+    _add_textbox(s12, 1.48, 4.06, 8.20, 0.36, "公网在线交互访问 & Git 源码版本迭代（进阶满分直验）", font_size=13.5, bold=True, color=RGBColor(56, 189, 248))
+    _add_textbox(s12, 1.48, 4.48, 8.20, 0.38, f"公网 6 页旗舰网站：{public_url}", font_size=12.0, bold=True, color=C_WHITE)
+    _add_textbox(s12, 1.48, 4.92, 8.20, 0.36, f"GitHub 源码与完整迭代记录：{repo_url}", font_size=11.2, color=RGBColor(203, 213, 225))
+    _add_textbox(s12, 1.48, 5.36, 8.20, 0.52, "手机/平板扫码右侧二维码，或电脑浏览器直开网址，即可免环境体验 11 图联动、18 城雷达 PK 与薪资模拟器", font_size=10.2, color=RGBColor(148, 163, 184), line_spacing=1.30)
+
+    qr_path = DOCS_DIR / "images" / "public_url_qr.png"
+    try:
+        import qrcode  # type: ignore
+
+        qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=2)
+        qr.add_data(public_url)
+        qr.make(fit=True)
+        qr_img = qr.make_image(fill_color="#0F172A", back_color="#FFFFFF")
+        qr_path.parent.mkdir(parents=True, exist_ok=True)
+        qr_img.save(str(qr_path))
+        s12.shapes.add_picture(str(qr_path), Inches(10.18), Inches(4.06), width=Inches(1.56), height=Inches(1.56))
+        _add_textbox(s12, 9.88, 5.66, 2.16, 0.30, "扫码直达公网 6 页网站", font_size=9.5, bold=True, color=RGBColor(56, 189, 248), align=PP_ALIGN.CENTER)
+    except Exception as exc:
+        print(f"[WARN] 二维码生成跳过: {exc}")
 
     _add_textbox(
-        s12, 0.9, 6.08, 11.5, 0.68,
-        "天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》\n现场可随时演示：6 页多页面网站（1–6 快捷键演播）/ 成都 vs 广州雷达 PK / Streamlit 主看板 / 薪资模拟器 / Git 迭代记录",
-        font_size=11.2, color=C_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.45,
+        s12, 0.9, 6.32, 11.5, 0.68,
+        "天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》\n现场可随时演示：6 页公网交互网站（1–6 快捷键演播）/ 成都 vs 广州雷达 PK / Streamlit 主看板 / 薪资模拟器 / GitHub 迭代记录",
+        font_size=11.0, color=C_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.42,
     )
 
     prs.save(str(PPTX_OUTPUT_PATH))
