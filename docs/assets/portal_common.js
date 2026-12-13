@@ -148,6 +148,64 @@ window.PortalCommon = {
     }
 
     // 绑定答辩键盘快捷键（输入框聚焦时自动忽略）
+    // 隐藏快捷键：按 H 切换当前页隐身提词小卡片（页面上零可见按钮，Esc 或再按 H 秒关）
+    const CUE_MAP = {
+      index: [
+        '开场：林天磊（253020043），用全国18城 5,927 条招聘数据验证求职真相。',
+        '3 个重点数：中位 17K、AI 岗位涨至 43.9%、成都净留存 10.3K 反超广州。',
+        '反常识：经验相关性 r=0.54，技能数量仅 0.03（学深比堆名词管用）。',
+        '下一步：按 2 键进入 BI 大屏演示联动。',
+      ],
+      dashboard: [
+        '11 张交互图覆盖全部 7 类图表，支持筛选联动与点击下钻。',
+        '现场动作①：点地图上的「四川」或点预设看 KPI 与图表实时联动。',
+        '现场动作②：点第 4 个 Tab 展示「相关性热力图(0.54 vs 0.03)」与双热力矩阵。',
+        '下一步：按 3 键看成都 vs 广州雷达 PK。',
+      ],
+      cities: [
+        '默认就是「成都 vs 广州」6 维雷达对比：成都净留存(10.3K)与性价比(3.45x)胜出。',
+        '可顺手下拉切换北京/上海/武汉，展示实时动态对比。',
+        '下一步：按 4 键演示大专求职薪资模拟器。',
+      ],
+      career: [
+        '结合本专业做的小工具：先选大专 + 应届 + 成都（基础约 11.8K）。',
+        '现场动作：勾一下「RAG」或「LangChain/Agent」，看预估薪资实时上涨。',
+        '一句话总结：选准测试开发/DevOps/Python全栈/AI应用 + 1-2 个高溢价技能。',
+        '下一步：按 6 键亮一下清洗流程和 15 次 Git 记录。',
+      ],
+      gallery: [
+        '6 张 300DPI 出版级静态图 + 10 张实机截图，点任意图可灯箱放大。',
+        '一句话带过：所有图严守零基线、禁用 3D 饼图，已同步嵌入 Word 报告。',
+      ],
+      methodology: [
+        '清洗：原始 6,398 条去重/标准化/剔异常 → 保留 5,927 条(92.6%)，缺失归 0。',
+        '滚动到底部：亮出 15 次规范 Git 版本提交记录 + 已同步推送 GitHub。',
+        '收尾：切回 PPT 第 12 页亮公网扫码二维码结束！',
+      ],
+    };
+
+    const toggleCueCard = (forceHide = false) => {
+      let box = document.getElementById('__secretCueCard');
+      if (forceHide || box) {
+        if (box) box.remove();
+        return;
+      }
+      const lines = CUE_MAP[activePageId] || CUE_MAP.index;
+      box = document.createElement('div');
+      box.id = '__secretCueCard';
+      box.style.cssText = [
+        'position:fixed;left:14px;bottom:14px;z-index:99999;max-width:340px;',
+        'background:rgba(15,23,42,0.88);color:#E2E8F0;border:1px solid rgba(56,189,248,0.35);',
+        'border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;',
+        'backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,0.35);pointer-events:auto;',
+      ].join('');
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;color:#38BDF8;font-weight:700;font-size:11px;"><span>提词卡 · 当前页(${activePageId})</span><span style="opacity:.7;cursor:pointer" id="__closeCue">H/Esc 隐藏</span></div>`
+        + lines.map((t) => `<div style="margin:3px 0;">• ${t}</div>`).join('');
+      document.body.appendChild(box);
+      const btn = document.getElementById('__closeCue');
+      if (btn) btn.onclick = () => toggleCueCard(true);
+    };
+
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -158,6 +216,10 @@ window.PortalCommon = {
         this.toggleTheme(onThemeChange);
       } else if (e.key === 'f' || e.key === 'F') {
         this.toggleFullscreen();
+      } else if (e.key === 'h' || e.key === 'H') {
+        toggleCueCard(false);
+      } else if (e.key === 'Escape') {
+        toggleCueCard(true);
       }
     });
 
