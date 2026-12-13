@@ -3,99 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>答辩手卡 · 仅本人手机查看</title>
+  <title>答辩手卡 · 照着念就行</title>
   <style>
     :root { --bg:#0B1220; --card:#131E33; --border:#243451; --text:#F1F5F9; --sub:#94A3B8; --accent:#38BDF8; --teal:#2DD4BF; --amber:#FBBF24; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:"Microsoft YaHei",-apple-system,sans-serif; padding:14px 14px 48px; line-height:1.65; }
-    .top { position:sticky; top:0; background:rgba(11,18,32,.94); backdrop-filter:blur(8px); padding:10px 0 10px; border-bottom:1px solid var(--border); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; z-index:10; }
+    body { background:var(--bg); color:var(--text); font-family:"Microsoft YaHei",-apple-system,sans-serif; padding:14px 14px 56px; line-height:1.75; }
+    .top { position:sticky; top:0; background:rgba(11,18,32,.95); backdrop-filter:blur(8px); padding:10px 0; border-bottom:1px solid var(--border); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; z-index:10; }
     .top h1 { font-size:15px; color:var(--accent); }
     .btns { display:flex; gap:6px; }
-    .btns button { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:4px 9px; font-size:12px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:13px 14px; margin-bottom:11px; }
-    .step { display:inline-block; font-size:12px; font-weight:700; color:var(--bg); background:var(--accent); border-radius:99px; padding:2px 9px; margin-bottom:7px; }
+    .btns button { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 10px; font-size:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 15px; margin-bottom:12px; }
+    .step { display:inline-block; font-size:12px; font-weight:700; color:var(--bg); background:var(--accent); border-radius:99px; padding:2px 10px; margin-bottom:8px; }
     .step.teal { background:var(--teal); }
     .step.amber { background:var(--amber); }
     .cue { font-size:var(--fs, 16px); }
+    .cue p { margin-bottom:8px; }
     .cue b { color:#7DD3FC; }
-    .act { margin-top:7px; font-size:calc(var(--fs, 16px) - 2px); color:var(--teal); background:rgba(45,212,191,.09); padding:6px 9px; border-radius:8px; }
-    .qa-q { font-weight:700; color:var(--amber); margin-top:8px; font-size:calc(var(--fs, 16px) - 1px); }
-    .qa-a { color:#CBD5E1; font-size:calc(var(--fs, 16px) - 2px); margin-top:2px; }
-    .tip { font-size:12px; color:var(--sub); text-align:center; margin-top:14px; }
+    .act { margin-top:8px; font-size:calc(var(--fs, 16px) - 2px); color:var(--teal); background:rgba(45,212,191,.10); padding:8px 10px; border-radius:8px; font-weight:600; }
+    .qa-q { font-weight:700; color:var(--amber); margin-top:10px; font-size:calc(var(--fs, 16px) - 1px); }
+    .qa-a { color:#E2E8F0; font-size:calc(var(--fs, 16px) - 1.5px); margin-top:3px; }
+    .tip { font-size:12px; color:var(--sub); text-align:center; margin-top:16px; }
   </style>
 </head>
 <body>
   <div class="top">
-    <h1>林天磊 · 个人提词卡（仅手机看）</h1>
+    <h1>林天磊 · 照着念就能讲完的提词卡</h1>
     <div class="btns">
-      <button onclick="setFs(-1)">A-</button>
-      <button onclick="setFs(1)">A+</button>
+      <button onclick="setFs(-1)">字小</button>
+      <button onclick="setFs(1)">字大</button>
     </div>
   </div>
 
   <div class="card">
-    <span class="step">1 · 首页（按 1 键 · 40 秒）</span>
+    <span class="step">第 1 页 · 首页（按 1 键 · 约 45 秒）</span>
     <div class="cue">
-      方老师好，我是 2025 软件技术班<b>林天磊（253020043）</b>。<br/>
-      网上总说“不去北上深没发展、大专没机会、简历技能写越多越好”，我收集了全国 18 城 <b>6,398 条</b>招聘数据，做了这套交互分析系统来拿数据验证。
+      <p>「方老师好，各位同学好，我是 2025 软件技术班的<b>林天磊</b>，学号 <b>253020043</b>。我这次期末做的是《中国互联网与 AI 软件技术岗位招聘薪资及技能图谱分析平台》。」</p>
+      <p>「选这个题目挺实在的：我们学软件技术的，平时刷手机经常看到很多焦虑，比如“不去北上深就没发展”“大专不好找工作”“简历技能写得越多越好”。我就想用真实数据验证一下，到底是不是这样。」</p>
+      <p>「所以我整理了 2024 到 2026 年全国 18 个主要科技城市的 <b>6,398 条</b>招聘数据，清洗完保留 <b>5,927 条</b>干净数据。大家看屏幕中间这 6 个数字：全国软件岗中位月薪 <b>17K</b>，AI 相关岗位占 <b>40.5%</b>，大专开放岗位超过三分之一，咱们本地成都扣掉生活费每月还能攒 <b>10.3K</b>，甚至比广州还高一点。」</p>
     </div>
-    <div class="act">👉 顺手指 6 个大数字：5,927 条清洗样本、中位 17K、AI 占比涨到快 44%、成都净留存 10.3K。</div>
+    <div class="act">👉 鼠标动作：顺手指一下中间 6 个数字卡片。讲完按键盘【2】键。</div>
   </div>
 
   <div class="card">
-    <span class="step teal">2 · BI 大屏（按 2 键 · 50 秒）</span>
+    <span class="step teal">第 2 页 · BI 大屏（按 2 键 · 约 60 秒）</span>
     <div class="cue">
-      这里做了 <b>11 张交互图</b>，把地图、趋势、分布、热力图和词云这 <b>7 大类</b>全覆盖了，而且能实时联动筛选。
+      <p>「接下来看核心的交互 BI 数据大屏。我在这里一共做了 <b>11 张交互图表</b>，把地图、时间趋势、对比、分布、热力图、层级旭日图和技能词云这 <b>7 种类型</b>全部覆盖了。」</p>
+      <p>「而且这些图全都可以联动筛选。比如我现在点一下地图里的<b>四川</b>（或点上方预设），大家看——上面这排 KPI 数字、旁边的月度趋势和岗位薪资排行都会跟着实时刷新，马上就能看到成都本地的数据。」</p>
+      <p>「再点一下第 4 个标签<b>【相关性与热力矩阵】</b>，这里有个特别反常识的发现：左边这张相关性图里，工作经验跟薪资相关系数有 <b>0.54</b>，影响最大；而“技能数量”相关性只有 <b>0.03</b>，几乎没关系！说明简历堆十几个名词没用，把一两项核心技能学深才真正涨薪。」</p>
     </div>
-    <div class="act">👉 点一下地图「四川」或点预设，看上方数字跟着变；再切第 4 个 Tab 亮「相关性热力图」：经验 0.54，技能数量只有 0.03（堆名词没用，学深才涨薪）。</div>
+    <div class="act">👉 鼠标动作：① 点地图「四川」看数字联动；② 切第 4 个 Tab 指一下 0.54 和 0.03。讲完按键盘【3】键。</div>
   </div>
 
   <div class="card">
-    <span class="step teal">3 · 18 城雷达 PK（按 3 键 · 30 秒）</span>
+    <span class="step teal">第 3 页 · 18 城雷达 PK（按 3 键 · 约 35 秒）</span>
     <div class="cue">
-      默认是咱们本地<b>成都 vs 广州</b>：成都岗位排全国第 5，中位 14.5K，扣完生活费每月还能攒 <b>10.3K</b>，反超广州（10.15K），性价比 <b>3.45 倍</b>。
+      <p>「很多同学纠结毕业去不去北上深，所以我专门做了这个 18 城对比页，内置了一个双城 6 维雷达 PK 器。」</p>
+      <p>「默认对比的就是咱们本地的<b>成都</b>和一线城市<b>广州</b>。大家看雷达图：虽然广州名义月薪高一点，但房租开销也贵；扣掉生活成本后，成都每个月净留存 <b>10.3K</b>，反超广州的 <b>10.15K</b>，性价比 <b>3.45 倍</b>。所以留成都发展性价比非常高。」</p>
+      <p>「右上角下拉框还可以随时换北京、上海、武汉等任意两个城市动态对比。」</p>
     </div>
-    <div class="act">👉 可随便点下拉框换一个一线城市对比一下。</div>
+    <div class="act">👉 鼠标动作：指一下雷达图，可顺手切换一次右侧城市下拉框。讲完按键盘【4】键。</div>
   </div>
 
   <div class="card">
-    <span class="step teal">4 · 大专求职模拟器（按 4 键 · 40 秒）</span>
+    <span class="step teal">第 4 页 · 大专求职模拟器（按 4 键 · 约 45 秒）</span>
     <div class="cue">
-      这是结合咱们专业做的小工具，用 5,927 条真实数据按学历、经验、城市和技能溢价实时算预估薪资。
+      <p>「为了解决咱们专业同学“不知道学什么技术最值钱”这个问题，我做了一个个人薪资预估模拟器。它是直接拿 5,927 条真实数据，按你选的城市、学历和经验算出基准薪资，再叠加对应技能的真实涨薪幅度。」</p>
+      <p>「我现在现场试一下：选<b>大专 + 应届 + 成都</b>，基础预估大概 <b>11.8K</b>。如果我勾上两个高溢价技能，比如 <b>RAG</b> 或者 <b>LangChain/Agent</b>——大家看右边，预估月薪立刻往上跳，涨了好几千！」</p>
+      <p>「下面我还整理了 4 条最适合大专同学突围的路线：测试开发、DevOps、Python 全栈和 AI 应用工程。」</p>
     </div>
-    <div class="act">👉 选「大专 + 应届 + 成都（约 11.8K）」，现场勾一下 <b>RAG</b> 或 <b>Agent</b>，让老师看着薪资实时往上跳！</div>
+    <div class="act">👉 鼠标动作：现场勾选「RAG」「LangChain/Agent」标签，让老师看右边数字跳涨！讲完按键盘【5】或【6】键。</div>
   </div>
 
   <div class="card">
-    <span class="step">5 · 展厅 &amp; 清洗审计（按 5 → 6 键 · 40 秒）</span>
+    <span class="step">第 5 页 · 300DPI 图集展厅（按 5 键 · 约 15 秒）</span>
     <div class="cue">
-      展厅放了 6 张 300DPI 高清图；最后一页记录了 5 步清洗过程（<b>6,398 → 5,927 条，保留率 92.6%，缺失归 0</b>），最底下能看到开发过程中的 <b>15 次 Git 提交记录</b>。
+      <p>「这页放了我用 Python 导出的 6 张 300DPI 高清统计图和 10 张实机运行截图，点任意一张都能放大看，也都放进了 Word 报告和 PPT 里。」</p>
     </div>
-    <div class="act">👉 滚到底部亮一下 Git 迭代时间线。</div>
+    <div class="act">👉 鼠标动作：随便点开 1 张图看 2 秒关掉，按键盘【6】键。</div>
   </div>
 
   <div class="card">
-    <span class="step amber">6 · 收尾（切 PPT 第 12 页 · 15 秒）</span>
+    <span class="step">第 6 页 · 清洗审计与 Git 迭代（按 6 键 · 约 35 秒）</span>
     <div class="cue">
-      网页已经发到公网，源码也传到 GitHub 了，老师手机扫右下角二维码就能直接点着看。汇报结束，谢谢方老师！
+      <p>「最后一页是数据清洗和工程记录。上面 5 步清洗漏斗能看到，数据怎么从原始的 <b>6,398 条</b>一步步去重、统一“15-25K·14薪”和“面议”这些杂乱写法、去掉异常值，最后得到 <b>5,927 条</b>零缺失数据。」</p>
+      <p>「滚到最下面，这里记录了我整个开发过程的 <b>Git 版本迭代记录</b>，从建工程、清洗、画图到部署上线每一步都有记录，源码也全部上传到了 GitHub。」</p>
+    </div>
+    <div class="act">👉 鼠标动作：滚到底部亮出 Git 迭代时间线。讲完按 Alt+Tab 切回 PPT 第 12 页收尾！</div>
+  </div>
+
+  <div class="card">
+    <span class="step amber">收尾（PPT 第 12 页 · 约 15 秒）</span>
+    <div class="cue">
+      <p>「另外这套网站已经发布到公网上了，平时断网也能直接双击本地打开。老师有兴趣的话，手机扫一下 PPT 右下角这个二维码就能直接在手机上点着体验。我的汇报到此结束，请方老师批评指正，谢谢老师！」</p>
     </div>
   </div>
 
   <div class="card">
-    <span class="step amber">老师可能顺口问（5 句速答）</span>
-    <div class="qa-q">Q1：用什么做的？</div>
-    <div class="qa-a">全用 Python：Matplotlib/Seaborn 做高清图，交互做了 Streamlit 和 Pyecharts 两套，网页版离线也能开。</div>
-    <div class="qa-q">Q2：为什么用中位数不用平均数？</div>
-    <div class="qa-a">高薪专家岗会把均值拉虚高（均值 19.3K、中位 17K），中位数更贴近普通人真实水平，对比图里两个都画了。</div>
-    <div class="qa-q">Q3：模拟器怎么算的？</div>
-    <div class="qa-a">按 5,927 条真实数据对应条件先算基准，再叠加勾选技能在数据里的真实涨薪幅度。</div>
-    <div class="qa-q">Q4：图多怎么保证不乱？</div>
-    <div class="qa-a">拆成 6 个专题页一页讲一件事，还做了暗夜和投影亮色一键换肤（T 键）。</div>
-    <div class="qa-q">Q5：对你自己找工作有什么启发？</div>
-    <div class="qa-a">不焦虑学历也不硬凑简历名词，选测试开发/Python全栈/AI应用，扎根成都把核心技术做深。</div>
+    <span class="step amber">老师如果提问，照着这 5 句自然答</span>
+    <div class="qa-q">Q1：你这些图和网页是用什么工具做的？</div>
+    <div class="qa-a">「全都是用 Python 做的。静态高清图用 Matplotlib 和 Seaborn；交互做了两套，一套是 Streamlit 加 Plotly，另一套是 Pyecharts 导出的 6 页离线和公网网站，教室没网也能秒开。」</div>
+    <div class="qa-q">Q2：为什么看薪资主要用中位数，不用平均数？</div>
+    <div class="qa-a">「因为互联网有少数五六万的高薪专家岗，会把平均数拉虚高（均值 19.3K，中位数 17K），看中位数更贴近大多数普通人的真实情况。我在对比图里其实两个数都画出来了。」</div>
+    <div class="qa-q">Q3：薪资模拟器是怎么算出来的？</div>
+    <div class="qa-a">「不是随便估的，是根据清洗完的 5,927 条真实数据，按选定的城市、学历和经验先算基准薪资，再叠加勾选技能在真实数据里的涨薪幅度。」</div>
+    <div class="qa-q">Q4：这么多图怎么保证看着不乱？</div>
+    <div class="qa-a">「我没有堆在一页里，而是拆成了 6 个专题页，每页只讲一件事；还做了深色和亮色一键切换，教室开灯投影怕看不清就切亮色。」</div>
+    <div class="qa-q">Q5：做完这个项目对你自己找工作有什么启发？</div>
+    <div class="qa-a">「心态踏实多了。没必要盲目焦虑学历，也不用往简历里硬凑一堆名词，选准测试开发、Python 全栈或者 AI 应用方向，留在成都这种高性价比城市，把一两项核心技能做扎实就很有机会。」</div>
   </div>
 
-  <div class="tip">本页未挂在主站导航栏，仅限本人手机扫码/收藏查看 · 上台前调好字号即可</div>
+  <div class="tip">本页未挂在主站导航栏，仅限本人手机收藏查看 · 点右上角可随时调字号</div>
   <script>
     let fs = 16;
     function setFs(d){ fs = Math.min(22, Math.max(13, fs + d)); document.documentElement.style.setProperty('--fs', fs + 'px'); }

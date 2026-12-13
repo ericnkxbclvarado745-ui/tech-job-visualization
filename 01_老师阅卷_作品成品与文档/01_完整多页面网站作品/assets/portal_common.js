@@ -148,40 +148,59 @@ window.PortalCommon = {
     }
 
     // 绑定答辩键盘快捷键（输入框聚焦时自动忽略）
-    // 隐藏快捷键：按 H 切换当前页隐身提词小卡片（页面上零可见按钮，Esc 或再按 H 秒关）
+    // 隐藏快捷键：按 H 切换当前页完整口语提词卡（页面上零可见按钮，Esc 或再按 H 秒关）
     const CUE_MAP = {
-      index: [
-        '开场：林天磊（253020043），用全国18城 5,927 条招聘数据验证求职真相。',
-        '3 个重点数：中位 17K、AI 岗位涨至 43.9%、成都净留存 10.3K 反超广州。',
-        '反常识：经验相关性 r=0.54，技能数量仅 0.03（学深比堆名词管用）。',
-        '下一步：按 2 键进入 BI 大屏演示联动。',
-      ],
-      dashboard: [
-        '11 张交互图覆盖全部 7 类图表，支持筛选联动与点击下钻。',
-        '现场动作①：点地图上的「四川」或点预设看 KPI 与图表实时联动。',
-        '现场动作②：点第 4 个 Tab 展示「相关性热力图(0.54 vs 0.03)」与双热力矩阵。',
-        '下一步：按 3 键看成都 vs 广州雷达 PK。',
-      ],
-      cities: [
-        '默认就是「成都 vs 广州」6 维雷达对比：成都净留存(10.3K)与性价比(3.45x)胜出。',
-        '可顺手下拉切换北京/上海/武汉，展示实时动态对比。',
-        '下一步：按 4 键演示大专求职薪资模拟器。',
-      ],
-      career: [
-        '结合本专业做的小工具：先选大专 + 应届 + 成都（基础约 11.8K）。',
-        '现场动作：勾一下「RAG」或「LangChain/Agent」，看预估薪资实时上涨。',
-        '一句话总结：选准测试开发/DevOps/Python全栈/AI应用 + 1-2 个高溢价技能。',
-        '下一步：按 6 键亮一下清洗流程和 15 次 Git 记录。',
-      ],
-      gallery: [
-        '6 张 300DPI 出版级静态图 + 10 张实机截图，点任意图可灯箱放大。',
-        '一句话带过：所有图严守零基线、禁用 3D 饼图，已同步嵌入 Word 报告。',
-      ],
-      methodology: [
-        '清洗：原始 6,398 条去重/标准化/剔异常 → 保留 5,927 条(92.6%)，缺失归 0。',
-        '滚动到底部：亮出 15 次规范 Git 版本提交记录 + 已同步推送 GitHub。',
-        '收尾：切回 PPT 第 12 页亮公网扫码二维码结束！',
-      ],
+      index: {
+        title: '第 1 页 · 项目首页（约 45 秒 · 直接照着念）',
+        say: [
+          '「方老师好，各位同学好，我是 2025 软件技术班的林天磊，学号 253020043。我这次期末做的是《中国互联网与 AI 软件技术岗位招聘薪资及技能图谱分析平台》。」',
+          '「选这个题目挺实在的：我们学软件技术的，平时刷手机经常看到很多焦虑，比如“不去北上深就没发展”“大专不好找工作”“简历技能写得越多越好”。我就想用真实数据验证一下，到底是不是这样。」',
+          '「所以我整理了 2024 到 2026 年全国 18 个主要科技城市的 6,398 条招聘数据，清洗完保留 5,927 条干净数据。大家可以看屏幕中间这 6 个核心指标：全国软件岗中位月薪 17K，AI 相关岗位已经涨到 40.5%，对大专开放的岗位超过三分之一，咱们本地成都扣掉生活费每个月还能攒下 10.3K，甚至比广州还高一点。」',
+        ],
+        act: '👉 鼠标动作：说话时顺手指一下中间 6 个数字卡片即可。说完按键盘【2】键进入第 2 页「交互 BI 大屏」。',
+      },
+      dashboard: {
+        title: '第 2 页 · 交互 BI 大屏（约 60 秒 · 边点边念）',
+        say: [
+          '「接下来看核心的交互 BI 数据大屏。我在这里一共做了 11 张交互图表，把考核要求的地图、时间趋势、对比、分布、热力图、层级旭日图和技能词云这 7 种类型全部覆盖了。」',
+          '「而且这些图不是死的，全都可以联动筛选。比如我现在点一下地图里的【四川】（或点上方【成都/新一线】预设按钮），大家看——上面这排 KPI 数字、旁边的月度趋势和岗位薪资排行都会跟着实时刷新，马上就能看到成都本地的数据。」',
+          '「另外我点一下上面第 4 个标签【相关性与热力矩阵】，这里有个特别反常识的发现：大家看左边这张相关性热力图，工作经验跟薪资的相关系数是 0.54，影响最大；而“岗位要求写的技能数量”跟薪资的相关性只有 0.03，几乎没关系！这说明简历上堆十几个名词没用，把一两项核心技能学深才真正涨薪。」',
+        ],
+        act: '👉 鼠标动作：① 点地图「四川」或点预设看数字联动；② 切到第 4 个 Tab「相关性与热力矩阵」指一下 0.54 和 0.03。说完按键盘【3】键。',
+      },
+      cities: {
+        title: '第 3 页 · 18 城与赛道榜（约 35 秒 · 边点边念）',
+        say: [
+          '「很多同学纠结毕业去不去北上深，所以我专门做了这个 18 城对比页，内置了一个双城 6 维雷达 PK 器。」',
+          '「默认对比的就是咱们本地的【成都】和一线城市【广州】。大家看雷达图：虽然广州名义月薪稍微高一点，但房租和生活成本也贵；扣掉日常开销之后，成都每个月净留存 10.3K，反而超过广州的 10.15K，薪资生活成本比高达 3.45 倍。所以对软件技术同学来说，留成都发展性价比非常高。」',
+          '「这个下拉框还可以随时切换北京、上海、杭州、武汉任意两个城市实时对比。」',
+        ],
+        act: '👉 鼠标动作：指一下雷达图里蓝绿两条线，可顺手点一下右侧下拉框换成「北京」展示动态切换。说完按键盘【4】键。',
+      },
+      career: {
+        title: '第 4 页 · 大专求职模拟器（约 45 秒 · 现场演示涨薪）',
+        say: [
+          '「为了解决咱们软件技术专业同学“不知道学什么最值钱”这个真实问题，我做了一个个人求职薪资预估模拟器。它不是拍脑袋算的，而是直接拿 5,927 条真实清洗数据，按你选的城市、学历和经验算出基准薪资，再叠加不同技能在真实市场里的涨薪幅度。」',
+          '「我现在现场试一下：选【大专】、【应届/1年以内】、【成都】，可以看到基础预估月薪大概在 11.8K 左右。如果我顺手勾选下面两个高溢价技能，比如【RAG】或者【LangChain/Agent】——大家看右边，预估月薪立刻往上跳，一下子涨了好几千！」',
+          '「往下滑我还整理了 4 条最适合大专同学突围的路线：测试开发、DevOps、Python 全栈和 AI 应用工程，每条路线都写好了学习步骤。」',
+        ],
+        act: '👉 鼠标动作：先指一下右侧默认预估月薪，再现场点选「RAG」「LangChain/Agent」标签，让老师亲眼看数字跳涨！说完按键盘【5】或【6】键。',
+      },
+      gallery: {
+        title: '第 5 页 · 300DPI 图集展厅（约 15 秒 · 快速带过）',
+        say: [
+          '「这一页是高清图集展厅，放了我用 Python Matplotlib 导出的 6 张 300DPI 出版级高清统计图，和 10 张系统实机运行截图。点任意一张图都能全屏放大，这些高清图也全部排版放进了提交的 Word 报告和答辩 PPT 里。」',
+        ],
+        act: '👉 鼠标动作：随便点开 1 张图放大看 2 秒再点关闭，马上按键盘【6】键进入最后一页。',
+      },
+      methodology: {
+        title: '第 6 页 · 清洗审计与 Git 迭代（约 35 秒 · 收尾前奏）',
+        say: [
+          '「最后一页展示的是整个项目的严谨过程：上面这个 5 步清洗漏斗能清楚看到数据怎么从原始的 6,398 条一步步去重、统一“15-25K·14薪”和“面议”这些杂乱格式、剔掉异常值，最后得到 5,927 条零缺失的干净数据。」',
+          '「我滚到页面最下面——这里直接记录了我整个开发过程中提交的 Git 版本迭代记录，从最开始建工程、写清洗、画图、做双引擎看板到上线部署，每一步都有规范记录，完整源码也已经公开上传到了 GitHub。」',
+        ],
+        act: '👉 鼠标动作：滚到页面最底部展示 Git 迭代记录。说完按 Alt+Tab 切回 PPT 第 12 页亮二维码收尾！',
+      },
     };
 
     const toggleCueCard = (forceHide = false) => {
@@ -190,17 +209,20 @@ window.PortalCommon = {
         if (box) box.remove();
         return;
       }
-      const lines = CUE_MAP[activePageId] || CUE_MAP.index;
+      const cfg = CUE_MAP[activePageId] || CUE_MAP.index;
       box = document.createElement('div');
       box.id = '__secretCueCard';
       box.style.cssText = [
-        'position:fixed;left:14px;bottom:14px;z-index:99999;max-width:340px;',
-        'background:rgba(15,23,42,0.88);color:#E2E8F0;border:1px solid rgba(56,189,248,0.35);',
-        'border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;',
-        'backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,0.35);pointer-events:auto;',
+        'position:fixed;left:14px;bottom:14px;z-index:99999;width:min(460px, calc(100vw - 28px));max-height:72vh;overflow-y:auto;',
+        'background:rgba(15,23,42,0.93);color:#F1F5F9;border:1px solid rgba(56,189,248,0.45);',
+        'border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.7;',
+        'backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,0.45);pointer-events:auto;',
       ].join('');
-      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;color:#38BDF8;font-weight:700;font-size:11px;"><span>提词卡 · 当前页(${activePageId})</span><span style="opacity:.7;cursor:pointer" id="__closeCue">H/Esc 隐藏</span></div>`
-        + lines.map((t) => `<div style="margin:3px 0;">• ${t}</div>`).join('');
+      box.innerHTML =
+        `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);color:#38BDF8;font-weight:700;font-size:12.5px;">`
+        + `<span>${cfg.title}</span><span style="opacity:.8;cursor:pointer;font-weight:400" id="__closeCue">按 H / Esc 隐藏</span></div>`
+        + cfg.say.map((t) => `<p style="margin:0 0 8px 0;">${t}</p>`).join('')
+        + `<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(45,212,191,0.12);color:#5EEAD4;font-size:12.5px;font-weight:600;">${cfg.act}</div>`;
       document.body.appendChild(box);
       const btn = document.getElementById('__closeCue');
       if (btn) btn.onclick = () => toggleCueCard(true);
