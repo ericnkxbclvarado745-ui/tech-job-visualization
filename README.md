@@ -1,6 +1,7 @@
 # 📊 中国互联网与 AI 软件技术岗位招聘薪资及技能图谱可视化分析系统
 
 > **天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》期末实践作品**  
+> **作者**：林天磊（学号：`253020043`）｜**指导教师**：方瑞老师  
 > 完整覆盖「原始数据采集口径 → 5 步可追溯清洗管道 → 7 大类可视化图表 → 双形态交互式 BI 仪表板 → 全套设计/答辩文档与 PPT → 自动化验收与公网发布」。
 >
 > - 🌐 **公网在线交互 6 页旗舰网站**：[https://ericnkxbclvarado745-ui.github.io/tech-job-visualization/](https://ericnkxbclvarado745-ui.github.io/tech-job-visualization/)

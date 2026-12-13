@@ -193,7 +193,7 @@ def build_index_page(data: Dict[str, Any]) -> str:
     <section class="visual-hero">
       <img class="visual-hero-bg" src="./images/hero_ai_tech_city.jpg?v=2" alt="中国现代科技商务区蓝调黄昏实景建筑摄影" />
       <div class="hero-content">
-        <div class="eyebrow">天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化 CC010067》</div>
+        <div class="eyebrow">天府新区通用航空职业学院 · 2025软件技术1-3班 · 林天磊（253020043）·《数据可视化 CC010067》</div>
         <h1>中国互联网与 <span>AI 软件技术岗位</span><br/>招聘薪资及技能图谱洞察平台</h1>
         <p class="hero-lead">
           基于 2024–2026 年全国 18 座核心科技城市 <strong>6,398 条原始采样 → 5,927 条高质量清洗样本</strong>，

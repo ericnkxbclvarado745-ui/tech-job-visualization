@@ -139,7 +139,7 @@ window.PortalCommon = {
       footerEl.className = 'site-footer';
       footerEl.innerHTML = `
         <div class="site-footer-inner">
-          <div>天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》期末实践作品（n=5,927 · 7 大类型 11 交互图）｜答辩快捷键：<kbd>1</kbd>–<kbd>6</kbd> 切页 · <kbd>T</kbd> 换肤 · <kbd>F</kbd> 全屏</div>
+          <div>天府新区通用航空职业学院 · 2025软件技术1-3班 · 林天磊（253020043）·《数据可视化（CC010067）》期末作品（n=5,927 · 7 大类型 11 交互图）｜答辩快捷键：<kbd>1</kbd>–<kbd>6</kbd> 切页 · <kbd>T</kbd> 换肤 · <kbd>F</kbd> 全屏</div>
           <div class="footer-links">
             ${this.PAGES.map((p) => `<a href="${p.href}">${p.label}</a>`).join('')}
           </div>

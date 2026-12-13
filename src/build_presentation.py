@@ -206,7 +206,7 @@ def build_defense_pptx() -> None:
     _add_textbox(s1, 0.85, 3.78, 8.2, 0.85, "基于 Python（Pandas / Plotly / Pyecharts / Matplotlib / Streamlit）构建的\n全链路可追溯清洗、7 大类交互图表与软件技术求职决策 BI 系统", font_size=14.5, color=RGBColor(203, 213, 225), line_spacing=1.35)
 
     _add_rect(s1, 0.85, 5.15, 7.8, 1.45, RGBColor(30, 41, 59), RGBColor(51, 65, 85), radius=True)
-    _add_textbox(s1, 1.10, 5.32, 7.3, 1.15, "学  院：天府新区通用航空职业学院\n班  级：2025软件技术1-3班          课程学分：4 学分 / 64 学时\n汇报人：【请填写姓名】              学  号：【请填写学号】", font_size=13.5, color=C_WHITE, line_spacing=1.5)
+    _add_textbox(s1, 1.10, 5.32, 7.3, 1.15, "学  院：天府新区通用航空职业学院\n班  级：2025软件技术1-3班          课程学分：4 学分 / 64 学时\n汇报人：林天磊                      学  号：253020043", font_size=13.5, color=C_WHITE, line_spacing=1.5)
 
     # =========================================================================
     # Slide 2: 目录与框架总览
@@ -488,7 +488,7 @@ def build_defense_pptx() -> None:
 
     _add_textbox(
         s12, 0.9, 6.32, 11.5, 0.68,
-        "天府新区通用航空职业学院 · 2025软件技术1-3班 ·《数据可视化（CC010067）》\n现场可随时演示：6 页公网交互网站（1–6 快捷键演播）/ 成都 vs 广州雷达 PK / Streamlit 主看板 / 薪资模拟器 / GitHub 迭代记录",
+        "天府新区通用航空职业学院 · 2025软件技术1-3班 · 林天磊（253020043）·《数据可视化（CC010067）》\n现场可随时演示：6 页公网交互网站（1–6 快捷键演播）/ 成都 vs 广州雷达 PK / Streamlit 主看板 / 薪资模拟器 / GitHub 迭代记录",
         font_size=11.0, color=C_MUTED, align=PP_ALIGN.CENTER, line_spacing=1.42,
     )
 
