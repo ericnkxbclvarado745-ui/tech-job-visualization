@@ -18,8 +18,16 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
+
+_THIS = Path(__file__).resolve()
+for _cand in [_THIS.parent, _THIS.parent.parent, _THIS.parent.parent / "99_项目完整源码与数据工程"]:
+    if (_cand / "src" / "config.py").exists():
+        if str(_cand) not in sys.path:
+            sys.path.insert(0, str(_cand))
+        break
 
 from src.analytics import (
     compute_city_metrics,
@@ -1625,16 +1633,22 @@ def build_all_web_pages() -> None:
         out.write_text(content, encoding="utf-8")
         print(f"[OK] 生成独立网页: {out.name} ({out.stat().st_size / 1024:.1f} KB)")
 
-    # 同步整个 6 页网站到老师阅卷文件夹 `01_老师阅卷_作品成品与文档/01_完整多页面网站作品/`
-    bundle_site = PROJECT_ROOT / "01_老师阅卷_作品成品与文档" / "01_完整多页面网站作品"
-    if bundle_site.exists():
-        shutil.rmtree(bundle_site)
-    bundle_site.mkdir(parents=True, exist_ok=True)
-    for fname in pages:
-        shutil.copy2(DOCS_DIR / fname, bundle_site / fname)
-    shutil.copytree(DOCS_DIR / "assets", bundle_site / "assets")
-    shutil.copytree(DOCS_DIR / "images", bundle_site / "images")
-    print(f"[OK] 已镜像完整 6 页多页面网站至: {bundle_site}")
+    # 同步整个 6 页网站到对应展示目录（兼容 D 盘主工程与桌面答辩版布局）
+    mirror_targets = []
+    if (PROJECT_ROOT / "01_老师阅卷_作品成品与文档").exists():
+        mirror_targets.append(PROJECT_ROOT / "01_老师阅卷_作品成品与文档" / "01_完整多页面网站作品")
+    if (PROJECT_ROOT.parent / "01_多页面交互网站作品").exists():
+        mirror_targets.append(PROJECT_ROOT.parent / "01_多页面交互网站作品")
+
+    for target_site in mirror_targets:
+        if target_site.exists():
+            shutil.rmtree(target_site)
+        target_site.mkdir(parents=True, exist_ok=True)
+        for fname in pages:
+            shutil.copy2(DOCS_DIR / fname, target_site / fname)
+        shutil.copytree(DOCS_DIR / "assets", target_site / "assets")
+        shutil.copytree(DOCS_DIR / "images", target_site / "images")
+        print(f"[OK] 已镜像完整 6 页多页面网站至: {target_site}")
 
 
 if __name__ == "__main__":

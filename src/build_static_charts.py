@@ -7,6 +7,16 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+_THIS = Path(__file__).resolve()
+for _cand in [_THIS.parent, _THIS.parent.parent, _THIS.parent.parent / "99_项目完整源码与数据工程"]:
+    if (_cand / "src" / "config.py").exists():
+        if str(_cand) not in sys.path:
+            sys.path.insert(0, str(_cand))
+        break
+
 import matplotlib
 matplotlib.use("Agg")
 

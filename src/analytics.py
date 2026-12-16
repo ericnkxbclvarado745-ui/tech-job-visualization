@@ -7,7 +7,16 @@
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
 from typing import Any, Dict, List, Tuple
+
+_THIS = Path(__file__).resolve()
+for _cand in [_THIS.parent, _THIS.parent.parent, _THIS.parent.parent / "99_项目完整源码与数据工程"]:
+    if (_cand / "src" / "config.py").exists():
+        if str(_cand) not in sys.path:
+            sys.path.insert(0, str(_cand))
+        break
 
 import numpy as np
 import pandas as pd
@@ -302,3 +311,27 @@ def generate_dynamic_insights(df: pd.DataFrame, df_skills: pd.DataFrame) -> List
         })
 
     return insights
+
+
+if __name__ == "__main__":
+    df_c, df_s, rep = load_cleaned_data()
+    kpi = compute_kpi_summary(df_c)
+    cities = compute_city_metrics(df_c)
+    skills = compute_skill_premium(df_c, df_s, min_count=40)
+    corr = compute_correlation_matrix(df_c)
+    college = compute_college_breakthrough(df_c)
+
+    print("=" * 68)
+    print("  中国互联网与 AI 软件技术岗位多维数据分析引擎 · 运行结果总览")
+    print("=" * 68)
+    print(f"有效清洗样本: {kpi['total_jobs']:,} 条（保留率 {rep['retention_rate_pct']}%）")
+    print(f"全国月薪中位: {kpi['median_salary']:.1f}K ｜ 均值: {kpi['mean_salary']:.1f}K ｜ AI占比: {kpi['ai_share_pct']:.1f}% ｜ 大专开放率: {kpi['college_share_pct']:.1f}%")
+    print("\n【18 城月净留存 TOP 6（扣除生活成本）】")
+    print(cities[["city", "city_tier", "job_count", "median_salary", "living_cost_k", "net_disposable", "cost_ratio"]].head(6).to_string(index=False))
+    print("\n【高薪技能溢价 TOP 8（样本≥40）】")
+    print(skills[["skill", "demand_count", "median_salary", "salary_premium_k"]].head(8).to_string(index=False))
+    print("\n【月薪核心影响因素皮尔逊相关系数】")
+    print(corr["月薪中位数(K)"].round(3).to_string())
+    print("\n【软件技术（大专）高 ROI 突围赛道 TOP 4】")
+    print(college[["role_category", "open_rate_pct", "college_median_k", "college_3to5y_k", "bachelor_median_k"]].head(4).to_string(index=False))
+    print("\n[OK] 数据分析引擎运行成功！")

@@ -24,10 +24,15 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-# 确保从任意工作目录启动都能正确导入 src 包
-ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+# 确保从任意工作目录（含 PyCharm 直接运行）都能正确导入 src 包
+_THIS = Path(__file__).resolve()
+ROOT_DIR = _THIS.parent.parent
+for _cand in [_THIS.parent, _THIS.parent.parent, _THIS.parent.parent / "99_项目完整源码与数据工程"]:
+    if (_cand / "src" / "config.py").exists():
+        ROOT_DIR = _cand
+        if str(_cand) not in sys.path:
+            sys.path.insert(0, str(_cand))
+        break
 
 from src.analytics import (
     compute_city_metrics,
@@ -867,4 +872,27 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        from streamlit import runtime
+
+        in_streamlit = runtime.exists()
+    except Exception:
+        in_streamlit = False
+
+    if in_streamlit:
+        main()
+    else:
+        # 兼容在 PyCharm 中直接点击绿色 ▶ Run 按钮运行本文件：自动拉起 Streamlit 服务并打开浏览器
+        import subprocess
+        import webbrowser
+
+        target_script = ROOT_DIR / "app" / "dashboard.py"
+        if not target_script.exists():
+            target_script = Path(__file__).resolve()
+        print("[PyCharm 直启模式] 正在启动 Streamlit 交互式 BI 主看板 -> http://localhost:8501 ...")
+        webbrowser.open("http://localhost:8501")
+        subprocess.run(
+            [sys.executable, "-m", "streamlit", "run", str(target_script), "--server.port", "8501", "--server.headless", "true"],
+            cwd=str(ROOT_DIR),
+            check=False,
+        )
