@@ -141,6 +141,7 @@
 
       radarChart.setOption({
         tooltip: { backgroundColor: t.tooltipBg, borderColor: t.tooltipBorder, textStyle: { color: t.tooltipText } },
+        toolbox: { right: 8, top: 2, iconStyle: { borderColor: t.axisLabel }, feature: { saveAsImage: { pixelRatio: 2, title: '保存2倍高清PNG', backgroundColor: PortalCommon.getTheme() === 'dark' ? '#0B1221' : '#FFFFFF' } } },
         legend: { bottom: 0, textStyle: { color: t.axisLabel } },
         radar: {
           radius: '66%',

@@ -116,12 +116,29 @@ def fig02_monthly_trend(df: pd.DataFrame) -> None:
         ax.plot(x, sub["ma3_jobs"], color=color, linewidth=2.8, linestyle=ls, label=f"{grp}（3个月滚动均值）")
 
     ymax = max(ax.get_ylim()[1], 125)
-    ax.set_ylim(0, ymax * 1.12)
+    ax.set_ylim(0, ymax * 1.15)
     for m_label in ["2024-03", "2025-03", "2026-03"]:
         if m_label in months:
             idx = months.index(m_label)
-            ax.axvspan(idx - 0.4, idx + 1.2, color="#FEF3C7", alpha=0.45, zorder=0)
-            ax.text(idx + 0.4, ymax * 1.04, "春招高峰", ha="center", fontsize=9, color="#B45309", fontweight="bold")
+            ax.axvspan(idx - 0.4, idx + 1.2, color="#FEF3C7", alpha=0.48, zorder=0)
+            ax.text(idx + 0.4, ymax * 1.07, "春招高峰", ha="center", fontsize=8.8, color="#B45309", fontweight="bold")
+
+    for m_label in ["2024-09", "2025-09"]:
+        if m_label in months:
+            idx = months.index(m_label)
+            ax.axvspan(idx - 0.35, idx + 1.15, color="#E0F2FE", alpha=0.45, zorder=0)
+            ax.text(idx + 0.4, ymax * 1.07, "秋招高峰", ha="center", fontsize=8.8, color="#0369A1", fontweight="bold")
+
+    # 关键洞察注释浮标
+    ax.annotate(
+        "AI 相关岗位占比\n2024→2026: 37.2% → 43.9% (+6.8 pp)",
+        xy=(len(months) - 1, trend[trend["role_group"] == "AI与数据智能"].set_index("year_month").loc[months[-1], "ma3_jobs"]),
+        xytext=(len(months) - 10.5, ymax * 0.90),
+        fontsize=9.2, fontweight="bold", color=PALETTE["teal"],
+        bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDFA", ec=PALETTE["teal"], lw=1.1),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["teal"], lw=1.5, connectionstyle="arc3,rad=-0.12"),
+        zorder=6,
+    )
 
     ax.set_xticks(x[::2])
     ax.set_xticklabels(months[::2], rotation=30, ha="right")
@@ -149,13 +166,24 @@ def fig03_role_dumbbell(df: pd.DataFrame) -> None:
     ax.scatter(rm["median_salary"], y, s=110, color=PALETTE["primary"], zorder=3, label="月薪中位数 (K)")
     ax.scatter(rm["mean_salary"], y, s=110, color=PALETTE["amber"], marker="D", zorder=3, label="月薪平均值 (K)")
 
+    nat_med = float(df["salary_mid_k"].median())
+    ax.axvline(nat_med, color=PALETTE["teal"], linestyle="--", linewidth=1.4, alpha=0.8, zorder=0)
+    ax.text(nat_med + 0.25, 0.35, f"全国全样本中位线 {nat_med:.1f}K", fontsize=9, color=PALETTE["teal"], fontweight="bold")
+
     for i, (_, row) in enumerate(rm.iterrows()):
         ax.text(row["median_salary"] - 0.5, i, f"{row['median_salary']:.1f}K", ha="right", va="center", fontsize=9.5, color=PALETTE["primary"], fontweight="bold")
-        ax.text(row["mean_salary"] + 0.5, i, f"{row['mean_salary']:.1f}K  (n={int(row['job_count'])})", ha="left", va="center", fontsize=9, color="#B45309")
+        extra = "  ★ 大专开放32.8%·蓝海" if "Agent" in row["role_category"] else ""
+        ax.text(
+            row["mean_salary"] + 0.5, i,
+            f"{row['mean_salary']:.1f}K  (n={int(row['job_count'])}){extra}",
+            ha="left", va="center", fontsize=9,
+            color=PALETTE["teal"] if extra else "#B45309",
+            fontweight="bold" if extra else "normal",
+        )
 
     ax.set_yticks(y)
     ax.set_yticklabels(rm["role_category"], fontsize=10.5, fontweight="bold")
-    ax.set_xlim(0, rm["mean_salary"].max() + 7)
+    ax.set_xlim(0, rm["mean_salary"].max() + 8.5)
     ax.set_xlabel("月薪水平 (千元/月，X轴从0起始避免截断误导)", fontsize=10.5, color=PALETTE["navy"])
     ax.set_title("十大软件技术赛道薪酬梯度：AI大模型/Agent稳居第一梯队，全赛道均呈右偏特征", fontsize=13, fontweight="bold", color=PALETTE["navy"], pad=12)
     ax.grid(axis="x")
@@ -184,6 +212,9 @@ def fig04_exp_edu_distribution(df: pd.DataFrame) -> None:
     ax1.set_ylim(0, 75)
     ax1.grid(axis="y")
     ax1.tick_params(axis="x", rotation=15)
+    for idx_e, exp_name in enumerate(EXP_ORDER):
+        med_v = df[df["experience"] == exp_name]["salary_mid_k"].median()
+        ax1.text(idx_e, med_v + 1.4, f"{med_v:.1f}K", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=PALETTE["coral"], bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec="none", alpha=0.82))
     _style_ax(ax1)
 
     sns.boxplot(
@@ -192,6 +223,20 @@ def fig04_exp_edu_distribution(df: pd.DataFrame) -> None:
         boxprops={"edgecolor": PALETTE["teal"], "linewidth": 1.6},
         medianprops={"color": PALETTE["amber"], "linewidth": 2.2},
     )
+    bach_med = float(df[df["education"] == "本科"]["salary_mid_k"].median())
+    ax2.axhline(bach_med, color=PALETTE["coral"], linestyle="--", linewidth=1.35, alpha=0.85, zorder=2)
+    ax2.annotate(
+        f"本科中位基准线 ({bach_med:.1f}K)\n大专 Q3 与高分段已显著跨越",
+        xy=(1.22, bach_med),
+        xytext=(0.15, 58.5),
+        fontsize=8.8, fontweight="bold", color=PALETTE["coral"],
+        bbox=dict(boxstyle="round,pad=0.28", fc="#FFF1F2", ec=PALETTE["coral"], lw=0.9),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["coral"], lw=1.3, connectionstyle="arc3,rad=0.14"),
+        zorder=6,
+    )
+    for idx_d, edu_name in enumerate(EDU_ORDER):
+        med_v = df[df["education"] == edu_name]["salary_mid_k"].median()
+        ax2.text(idx_d, med_v + 1.4, f"{med_v:.1f}K", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#B45309", bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec="none", alpha=0.85))
     ax2.set_title("学历维度薪资分布：大专区间上限显著覆盖本科中位数", fontsize=12, fontweight="bold", color=PALETTE["navy"], pad=10)
     ax2.set_xlabel("学历要求", fontsize=10.5)
     ax2.set_ylabel("月薪 (千元/月)", fontsize=10.5)
@@ -222,49 +267,59 @@ def fig05_city_value_quadrant(df: pd.DataFrame) -> None:
 
     x_mid = cm["living_cost_k"].mean()
     y_mid = cm["median_salary"].mean()
-    ax.axvline(x_mid, color="#94A3B8", linestyle="--", linewidth=1.2)
-    ax.axhline(y_mid, color="#94A3B8", linestyle="--", linewidth=1.2)
+    ax.axvline(x_mid, color="#94A3B8", linestyle="--", linewidth=1.15, alpha=0.8)
+    ax.axhline(y_mid, color="#94A3B8", linestyle="--", linewidth=1.15, alpha=0.8)
 
-    ax.text(3.40, 22.0, "高薪低成本蓝海象限", fontsize=10, color=PALETTE["teal"], fontweight="bold", bbox=dict(boxstyle="round,pad=0.3", fc="#F0FDFA", ec=PALETTE["teal"]))
-    ax.text(6.60, 22.0, "高薪高成本一线核心区", fontsize=10, color=PALETTE["coral"], fontweight="bold", bbox=dict(boxstyle="round,pad=0.3", fc="#FFF1F2", ec=PALETTE["coral"]))
-    ax.text(5.25, 11.45, "低成本高性价比集群：成都 / 武汉 / 西安 / 长沙", fontsize=9.5, color=PALETTE["primary"], fontweight="bold", bbox=dict(boxstyle="round,pad=0.3", fc="#EFF6FF", ec=PALETTE["primary"]))
+    # 等净留存参考线：月薪 - 生活成本 = 10.0K（在线上方代表月净留存超过1万元）
+    xs_ref = np.linspace(3.3, 8.3, 50)
+    ax.plot(xs_ref, xs_ref + 10.0, color=PALETTE["teal"], linestyle=":", linewidth=1.4, alpha=0.75, zorder=1)
+    ax.text(6.15, 16.45, "月净留存 = 10.0K 参考线 ↗", fontsize=8.8, color=PALETTE["teal"], fontweight="bold", rotation=17, alpha=0.9)
 
-    # 为每个城市设置专属非重叠标注偏移量
-    offsets = {
-        "北京": (0.14, 0.55),
-        "上海": (-0.28, 0.60),
-        "深圳": (0.16, 0.45),
-        "杭州": (0.16, 0.35),
-        "广州": (0.16, 0.35),
-        "南京": (-0.30, 0.42),
-        "苏州": (0.14, 0.38),
-        "武汉": (0.16, 0.45),
-        "成都": (-0.75, 1.35),
-        "长沙": (-0.28, 0.45),
-        "西安": (0.12, 0.32),
-        "重庆": (-0.30, -0.45),
-        "合肥": (0.14, 0.12),
-        "郑州": (-0.28, -0.45),
-        "青岛": (0.12, 0.15),
-        "厦门": (0.12, -0.35),
-        "大连": (-0.28, -0.50),
-        "珠海": (0.14, 0.05),
+    ax.text(3.38, 22.15, "高薪低成本蓝海象限", fontsize=9.8, color=PALETTE["teal"], fontweight="bold", bbox=dict(boxstyle="round,pad=0.28", fc="#F0FDFA", ec=PALETTE["teal"]))
+    ax.text(6.60, 22.15, "高薪高成本一线核心区", fontsize=9.8, color=PALETTE["coral"], fontweight="bold", bbox=dict(boxstyle="round,pad=0.28", fc="#FFF1F2", ec=PALETTE["coral"]))
+    ax.text(5.28, 11.25, "低成本高性价比集群：成都 / 武汉 / 西安 / 长沙", fontsize=9.3, color=PALETTE["primary"], fontweight="bold", bbox=dict(boxstyle="round,pad=0.28", fc="#EFF6FF", ec=PALETTE["primary"]))
+
+    # 为每个城市精确设置零重叠标注坐标（xytext 绝对坐标，彻底避免压点/压线）
+    abs_pos = {
+        "北京": (8.02, 21.15),
+        "上海": (7.38, 21.35),
+        "深圳": (6.92, 20.95),
+        "杭州": (6.05, 18.05),
+        "广州": (5.72, 16.45),
+        "苏州": (5.24, 16.02),
+        "南京": (4.64, 16.05),
+        "武汉": (4.48, 15.65),
+        "成都": (3.36, 16.55),
+        "长沙": (3.42, 14.78),
+        "西安": (4.06, 13.72),
+        "重庆": (3.55, 13.68),
+        "合肥": (4.24, 13.18),
+        "郑州": (3.45, 12.48),
+        "青岛": (4.54, 12.68),
+        "厦门": (5.06, 14.32),
+        "大连": (3.65, 11.55),
+        "珠海": (4.94, 11.78),
     }
 
     for _, r in cm.iterrows():
         city = r["city"]
         is_cd = city == "成都"
-        dx, dy = offsets.get(city, (0.12, 0.35))
+        tx, ty = abs_pos.get(city, (r["living_cost_k"] + 0.14, r["median_salary"] + 0.35))
+        use_arrow = is_cd or city in ("西安", "重庆", "大连")
         ax.annotate(
-            f"成都 ({r['median_salary']:.1f}K | 性价比{r['cost_ratio']:.2f}x)" if is_cd else city,
+            f"成都 ({r['median_salary']:.1f}K | 净留存{r['net_disposable']:.1f}K 反超广州 | {r['cost_ratio']:.2f}x)" if is_cd else city,
             xy=(r["living_cost_k"], r["median_salary"]),
-            xytext=(r["living_cost_k"] + dx, r["median_salary"] + dy),
-            fontsize=10.5 if is_cd else 9.5,
-            fontweight="bold" if is_cd or city in ("北京", "上海", "深圳", "杭州", "武汉") else "normal",
+            xytext=(tx, ty),
+            fontsize=10.0 if is_cd else 9.3,
+            fontweight="bold" if is_cd or city in ("北京", "上海", "深圳", "杭州", "武汉", "广州") else "normal",
             color=PALETTE["coral"] if is_cd else PALETTE["navy"],
-            arrowprops=dict(arrowstyle="->", color=PALETTE["coral"], lw=1.5) if is_cd else None,
-            bbox=dict(boxstyle="round,pad=0.25", fc="#FFF1F2", ec=PALETTE["coral"], lw=1.0) if is_cd else None,
-            zorder=5,
+            arrowprops=(
+                dict(arrowstyle="->", color=PALETTE["coral"], lw=1.6)
+                if is_cd
+                else (dict(arrowstyle="-", color="#94A3B8", lw=0.8) if use_arrow else None)
+            ),
+            bbox=dict(boxstyle="round,pad=0.26", fc="#FFF1F2", ec=PALETTE["coral"], lw=1.1) if is_cd else None,
+            zorder=6 if is_cd else 5,
         )
 
     ax.set_xlim(3.25, 8.45)
@@ -303,11 +358,19 @@ def fig06_skill_premium_and_college(df: pd.DataFrame, df_skills: pd.DataFrame) -
     ax1.set_yticks(y1)
     ax1.set_yticklabels(sp["skill"], fontsize=9.8, fontweight="bold")
     ax1.set_xlabel("相对全样本中位月薪溢价 (千元/月)", fontsize=10)
-    ax1.set_title("高薪技能溢价 TOP 12（AI与云原生霸榜）", fontsize=12, fontweight="bold", color=PALETTE["navy"], pad=12)
+    ax1.set_title("高薪技能溢价 TOP 12（AI与云原生霸榜）", fontsize=12, fontweight="bold", color=PALETTE["navy"], pad=28)
     ax1.set_xlim(0, sp["salary_premium_k"].max() + 4.5)
     ax1.grid(axis="x")
     for b, val in zip(bars1, sp["salary_premium_k"]):
         ax1.text(val + 0.3, b.get_y() + b.get_height() / 2, f"+{val:.1f}K", va="center", fontsize=9, fontweight="bold", color=PALETTE["navy"])
+    from matplotlib.patches import Patch
+    ax1.legend(
+        handles=[
+            Patch(facecolor=PALETTE["violet"], label="大模型底层算法类 (≥+10K·硕博为主)"),
+            Patch(facecolor=PALETTE["teal"], label="AI应用工程类 (+4~7K·大专可切入)"),
+        ],
+        loc="upper center", bbox_to_anchor=(0.48, 1.09), ncol=2, frameon=False, fontsize=8.6,
+    )
     _style_ax(ax1)
 
     # 右：大专突围赛道（大专整体 vs 大专3-5年 vs 本科整体）
@@ -325,6 +388,7 @@ def fig06_skill_premium_and_college(df: pd.DataFrame, df_skills: pd.DataFrame) -
     ax2.legend(loc="upper center", bbox_to_anchor=(0.48, 1.09), ncol=3, frameon=False, fontsize=9.2)
     for i, (_, r) in enumerate(col_df.iterrows()):
         ax2.text(r["college_3to5y_k"] + 0.35, i + h, f"{r['college_3to5y_k']:.1f}K", va="center", fontsize=9.0, fontweight="bold", color=PALETTE["teal"])
+        ax2.text(r["bachelor_median_k"] + 0.30, i, f"{r['bachelor_median_k']:.1f}K", va="center", fontsize=8.0, color="#B45309")
     _style_ax(ax2)
 
     fig.suptitle("从市场洞察到求职行动：掌握高溢价工程技能可在 3–5 年实现跨学历薪酬跃升", fontsize=13.8, fontweight="bold", color=PALETTE["navy"], y=0.98)

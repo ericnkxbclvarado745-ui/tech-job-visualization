@@ -379,6 +379,14 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
   .insight-tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; margin-bottom:7px; background:var(--ins-tint,rgba(20,184,166,0.16)); color:var(--ins-accent,#14B8A6); }
   .insight-card h4 { font-size:14px; margin-bottom:5px; }
   .insight-card p { font-size:12.5px; color:var(--text-secondary); }
+  .chart-takeaway {
+    margin-top: 10px; padding: 9px 12px; border-radius: 9px;
+    background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--accent-cyan);
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;
+  }
+  .chart-takeaway strong { color: var(--accent-cyan); }
+  html[data-theme="light"] .chart-takeaway { background: rgba(37, 99, 235, 0.06); border-left-color: var(--accent-blue); }
+  html[data-theme="light"] .chart-takeaway strong { color: var(--accent-blue); }
 </style>
 <body>
   <header id="siteNav"></header>
@@ -429,8 +437,14 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
 
     <section id="t1" class="tab-panel active">
       <div class="grid-2" style="margin-bottom:16px;">
-        <div class="card"><div id="chartMap" class="chart-box tall"></div></div>
-        <div class="card"><div id="chartTrend" class="chart-box tall"></div></div>
+        <div class="card">
+          <div id="chartMap" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>岗位与高薪高度聚集京津冀、长三角、大湾区与成渝四大枢纽；<strong>四川（成都 523 岗）</strong>位列全国第 5、西南第 1，点击任意省份可下钻聚焦。</div>
+        </div>
+        <div class="card">
+          <div id="chartTrend" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>每年 3–4 月春招与 9–10 月秋招呈现明显双峰潮汐；<strong>AI 与数据智能</strong>曲线持续上扬，2024→2026 年岗位占比净增 <strong>+6.8 个百分点（37.2%→43.9%）</strong>。</div>
+        </div>
       </div>
       <div class="card">
         <div class="card-title">实时动态决策洞察（随筛选条件与点击下钻自动计算）</div>
@@ -441,24 +455,48 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
 
     <section id="t2" class="tab-panel">
       <div class="grid-2" style="margin-bottom:16px;">
-        <div class="card"><div id="chartRoleBar" class="chart-box tall"></div></div>
-        <div class="card"><div id="chartExpBox" class="chart-box tall"></div></div>
+        <div class="card">
+          <div id="chartRoleBar" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>AI 大模型算法（31.0K）居首但门槛高；<strong>AI 应用/Agent 工程（21.0K）</strong>大专开放率达 32.8% 且全部赛道均值高于中位数（右偏分布），点击柱条可按赛道下钻。</div>
+        </div>
+        <div class="card">
+          <div id="chartExpBox" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>工作经验呈非线性跃升，<strong>3–5 年是核心分水岭</strong>（中位月薪从应届 10.5K 跃至 20.0K，5–10 年达 25.0K），经验积累对收入的拉动强于学历门槛。</div>
+        </div>
       </div>
-      <div class="card"><div id="chartCityScatter" class="chart-box"></div></div>
+      <div class="card">
+        <div id="chartCityScatter" class="chart-box"></div>
+        <div class="chart-takeaway"><strong>数据解读：</strong>右上角北上深绝对薪资领跑但生活成本高达 7.0–7.8K；左下方<strong>成都（14.5K / 成本 4.2K / 性价比 3.45x）</strong>扣成本后月净留存 <strong>10.3K 反超广州（10.15K）</strong>。</div>
+      </div>
     </section>
 
     <section id="t3" class="tab-panel">
       <div class="grid-2" style="margin-bottom:16px;">
-        <div class="card"><div id="chartSunburst" class="chart-box tall"></div></div>
-        <div class="card"><div id="chartWordcloud" class="chart-box tall"></div></div>
+        <div class="card">
+          <div id="chartSunburst" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>从内到外依次呈现「技术大类 → 细分赛道 → 学历门槛」三层占比结构，点击任意扇区可平滑放大，直观识别大专/不限友好赛道（测开 49%、DevOps 43%、Python 全栈 42%）。</div>
+        </div>
+        <div class="card">
+          <div id="chartWordcloud" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>词云面积反映 82 种核心技能在 5,927 条招聘中的出现热度，<strong>Linux（34%）、Python（27%）、Docker（26%）、MySQL、Git</strong> 构成软件技术通用入场底座，点击词汇可筛选该技能岗位。</div>
+        </div>
       </div>
-      <div class="card"><div id="chartSkillPrem" class="chart-box"></div></div>
+      <div class="card">
+        <div id="chartSkillPrem" class="chart-box"></div>
+        <div class="chart-takeaway"><strong>数据解读：</strong>高频技能决定“能不能进门”，稀缺技能决定“能拿多高薪”——<strong>LangChain/Agent（+7.0K）、RAG（+5.0K）、向量数据库（+4.5K）、Kubernetes（+3.0K）</strong> 是软件技术专科生最易切入的高溢价组合。</div>
+      </div>
     </section>
 
     <section id="t4" class="tab-panel">
       <div class="grid-2">
-        <div class="card"><div id="chartCorrHeat" class="chart-box tall"></div></div>
-        <div class="card"><div id="chartCityRoleHeat" class="chart-box tall"></div></div>
+        <div class="card">
+          <div id="chartCorrHeat" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读（核心反常识）：</strong>与月薪相关度最高的是<strong>工作经验（r = +0.54）</strong>，其次是学历（+0.36）与城市能级；而<strong>“要求技能数量”相关系数仅 +0.03</strong>——简历盲目堆砌名词几乎不涨薪，稀缺技术深度才是关键！</div>
+        </div>
+        <div class="card">
+          <div id="chartCityRoleHeat" class="chart-box tall"></div>
+          <div class="chart-takeaway"><strong>数据解读：</strong>横向看同一城市不同赛道差距可达 2 倍以上，纵向看同一赛道北京/上海/深圳领跑、<strong>杭州/成都/武汉</strong>紧随其后，可按「目标城市 × 目标赛道」直接定位真实月薪区间。</div>
+        </div>
       </div>
     </section>
   </main>
@@ -479,17 +517,18 @@ def build_dashboard_page(data: Dict[str, Any]) -> str:
       const titlePatch = { textStyle: { color: t.title }, subtextStyle: { color: t.sub } };
       const legendPatch = { textStyle: { color: t.axisLabel } };
       const axisPatch = { nameTextStyle: { color: t.axis }, axisLabel: { color: t.axisLabel }, axisLine: { lineStyle: { color: t.axisLine } }, splitLine: { lineStyle: { color: t.splitLine } } };
+      const tbPatch = { right: 10, top: 6, iconStyle: { borderColor: t.axisLabel }, feature: { saveAsImage: { pixelRatio: 2, title: '保存2倍高清PNG', backgroundColor: PortalCommon.getTheme() === 'dark' ? '#0B1221' : '#FFFFFF' } } };
 
-      charts.map.setOption({ title: titlePatch, tooltip: baseTooltip, visualMap: { inRange: { color: t.mapRange }, textStyle: { color: t.axis } }, series: [{ itemStyle: { areaColor: t.mapArea, borderColor: t.mapBorder } }] });
-      charts.trend.setOption({ title: titlePatch, tooltip: baseTooltip, legend: legendPatch, xAxis: [axisPatch], yAxis: [axisPatch] });
-      charts.roleBar.setOption({ title: titlePatch, tooltip: baseTooltip, legend: legendPatch, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }], series: [{ label: { color: t.title } }, {}] });
-      charts.expBox.setOption({ title: titlePatch, tooltip: baseTooltip, xAxis: [axisPatch], yAxis: [axisPatch] });
-      charts.cityScatter.setOption({ title: titlePatch, tooltip: baseTooltip, legend: legendPatch, xAxis: [axisPatch], yAxis: [axisPatch], series: [{ label: { color: t.title } }, { label: { color: t.title } }, { label: { color: t.title } }] });
-      charts.sunburst.setOption({ title: titlePatch, tooltip: baseTooltip, series: [{ levels: [{}, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }] }] });
-      charts.wordcloud.setOption({ title: titlePatch, tooltip: baseTooltip, series: [{ textStyle: { fontFamily: 'Microsoft YaHei UI', fontWeight: 'bold', color: () => t.wcColors[Math.floor(Math.random() * t.wcColors.length)] } }] });
-      charts.skillPrem.setOption({ title: titlePatch, tooltip: baseTooltip, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
-      charts.corrHeat.setOption({ title: titlePatch, tooltip: baseTooltip, visualMap: { inRange: { color: t.corrRange }, textStyle: { color: t.axis } }, xAxis: [{ axisLabel: { color: t.axisLabel } }], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
-      charts.cityRoleHeat.setOption({ title: titlePatch, tooltip: baseTooltip, visualMap: { inRange: { color: t.heatRange }, textStyle: { color: t.axis } }, xAxis: [{ axisLabel: { color: t.axisLabel } }], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
+      charts.map.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, visualMap: { inRange: { color: t.mapRange }, textStyle: { color: t.axis } }, series: [{ itemStyle: { areaColor: t.mapArea, borderColor: t.mapBorder } }] });
+      charts.trend.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, legend: legendPatch, xAxis: [axisPatch], yAxis: [axisPatch] });
+      charts.roleBar.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, legend: legendPatch, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }], series: [{ label: { color: t.title } }, {}] });
+      charts.expBox.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, xAxis: [axisPatch], yAxis: [axisPatch] });
+      charts.cityScatter.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, legend: legendPatch, xAxis: [axisPatch], yAxis: [axisPatch], series: [{ label: { color: t.title } }, { label: { color: t.title } }, { label: { color: t.title } }] });
+      charts.sunburst.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, series: [{ levels: [{}, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }, { itemStyle: { borderColor: t.sunBorder } }] }] });
+      charts.wordcloud.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, series: [{ textStyle: { fontFamily: 'Microsoft YaHei UI', fontWeight: 'bold', color: () => t.wcColors[Math.floor(Math.random() * t.wcColors.length)] } }] });
+      charts.skillPrem.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, xAxis: [axisPatch], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
+      charts.corrHeat.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, visualMap: { inRange: { color: t.corrRange }, textStyle: { color: t.axis } }, xAxis: [{ axisLabel: { color: t.axisLabel } }], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
+      charts.cityRoleHeat.setOption({ title: titlePatch, tooltip: baseTooltip, toolbox: tbPatch, visualMap: { inRange: { color: t.heatRange }, textStyle: { color: t.axis } }, xAxis: [{ axisLabel: { color: t.axisLabel } }], yAxis: [{ axisLabel: { color: t.axisLabel } }] });
     }
 
     function initDashboard() {
@@ -827,6 +866,7 @@ def build_cities_page() -> str:
 
       radarChart.setOption({
         tooltip: { backgroundColor: t.tooltipBg, borderColor: t.tooltipBorder, textStyle: { color: t.tooltipText } },
+        toolbox: { right: 8, top: 2, iconStyle: { borderColor: t.axisLabel }, feature: { saveAsImage: { pixelRatio: 2, title: '保存2倍高清PNG', backgroundColor: PortalCommon.getTheme() === 'dark' ? '#0B1221' : '#FFFFFF' } } },
         legend: { bottom: 0, textStyle: { color: t.axisLabel } },
         radar: {
           radius: '66%',
@@ -1405,6 +1445,27 @@ def build_methodology_page() -> str:
         <div class="sec-desc">严格对照考核评分表基础项 ②，每张图表均基于数据类型与业务分析目的精准匹配</div>
       </div>
       <div class="table-wrap"><table id="tblMatrix"></table></div>
+    </section>
+
+    <!-- Python 全栈源码模块对照表（老师查代码直达） -->
+    <section class="card">
+      <div class="sec-header">
+        <div class="sec-heading">Python 全栈源码架构（本网站、全部图表与主看板均由 Python 代码自动生成）</div>
+        <div class="sec-desc">所有核心源码均已单独归档至桌面「06_核心Python源码直达（老师查代码看这里）」与 GitHub 公开仓库，随时可逐行查验</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Python 源码模块</th><th>核心技术栈</th><th>生成内容与职责</th></tr></thead>
+          <tbody>
+            <tr><td><code style="color:var(--accent-cyan);font-weight:700;">src/data_cleaning.py</code></td><td>Pandas / NumPy / Regex</td><td>5 步自动化清洗管道（6,398→5,927）、薪资正则解析、IQR 异常拦截、82 技能展开与审计 JSON</td></tr>
+            <tr><td><code style="color:var(--accent-cyan);font-weight:700;">src/analytics.py</code></td><td>Pandas / SciPy 统计</td><td>18 城性价比、十大赛道薪酬、技能溢价 TOP 排行、皮尔逊相关性矩阵（r=0.54 vs 0.03）与大专 ROI</td></tr>
+            <tr><td><code style="color:var(--accent-cyan);font-weight:700;">src/build_static_charts.py</code></td><td>Matplotlib / Seaborn</td><td>批量渲染 6 张 300DPI 出版级静态统计图（带双峰标注、中位参考线与零重叠四象限）</td></tr>
+            <tr><td><code style="color:var(--accent-cyan);font-weight:700;">src/build_pyecharts_dashboard.py</code></td><td>Python Pyecharts</td><td>构建中国地图、时序趋势、哑铃/箱线、旭日图、82 技能词云、相关性与城市×赛道双热力图配置</td></tr>
+            <tr><td><code style="color:var(--accent-cyan);font-weight:700;">src/build_web_portal.py</code></td><td>Python 静态站点生成器</td><td>由 Python 编程动态组装全部 6 个独立网页 HTML、数据 JSON 脚本与 18 城双雄雷达 PK 交互引擎</td></tr>
+            <tr><td><code style="color:var(--accent-cyan);font-weight:700;">app/dashboard.py</code></td><td>Streamlit / Plotly</td><td>纯 Python 实时交互 BI 主看板（5 页 7 维联动筛选、下钻分析、求职模拟器与 CSV 导出）</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Git 语义化版本迭代时间线 -->
