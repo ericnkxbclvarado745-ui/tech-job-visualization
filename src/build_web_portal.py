@@ -1641,15 +1641,19 @@ def build_all_web_pages() -> None:
         mirror_targets.append(PROJECT_ROOT.parent / "01_多页面交互网站作品")
 
     for target_site in mirror_targets:
-        if target_site.exists():
-            shutil.rmtree(target_site)
         target_site.mkdir(parents=True, exist_ok=True)
         for fname in pages:
             shutil.copy2(DOCS_DIR / fname, target_site / fname)
-        shutil.copytree(DOCS_DIR / "assets", target_site / "assets")
-        shutil.copytree(DOCS_DIR / "images", target_site / "images")
+        shutil.copytree(DOCS_DIR / "assets", target_site / "assets", dirs_exist_ok=True)
+        shutil.copytree(DOCS_DIR / "images", target_site / "images", dirs_exist_ok=True)
         print(f"[OK] 已镜像完整 6 页多页面网站至: {target_site}")
 
 
 if __name__ == "__main__":
+    import webbrowser
+
     build_all_web_pages()
+    index_html = DOCS_DIR / "index.html"
+    if "--no-open" not in sys.argv and index_html.exists():
+        print(f"[自动弹出] 正在浏览器中打开 6 页交互式旗舰网站: {index_html}")
+        webbrowser.open(index_html.as_uri())

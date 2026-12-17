@@ -2301,4 +2301,9 @@ def build_pyecharts_html_portal() -> None:
 
 
 if __name__ == "__main__":
+    import webbrowser
+
     build_pyecharts_html_portal()
+    if "--no-open" not in sys.argv and PYECHARTS_HTML_PATH.exists():
+        print(f"[自动弹出] 正在浏览器中打开 Pyecharts 交互大屏: {PYECHARTS_HTML_PATH}")
+        webbrowser.open(PYECHARTS_HTML_PATH.as_uri())

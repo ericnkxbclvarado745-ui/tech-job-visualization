@@ -421,4 +421,20 @@ def build_all_static_charts() -> None:
 
 
 if __name__ == "__main__":
+    import shutil
+    import webbrowser
+    from src.config import DOCS_DIR
+
     build_all_static_charts()
+    charts_web = DOCS_DIR / "images" / "charts"
+    charts_web.mkdir(parents=True, exist_ok=True)
+    for png in CHARTS_DIR.glob("*.png"):
+        shutil.copy2(png, charts_web / png.name)
+    if "--no-open" not in sys.argv:
+        gallery_html = DOCS_DIR / "gallery.html"
+        if gallery_html.exists():
+            print(f"[自动弹出] 正在浏览器中打开 6 张 300DPI 图表展厅: {gallery_html}")
+            webbrowser.open(gallery_html.as_uri())
+        else:
+            import os
+            os.startfile(str(CHARTS_DIR))
